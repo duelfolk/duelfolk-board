@@ -166,6 +166,7 @@ export function handlePageSwap(ev: VTEventLike, win: Window, doc: Document): voi
   settleCleanup(vt, doc);
   if (!isViewTransitionPath(win.location.pathname, win.location.search)) {
     clearViewTransitionNames(doc);
+    safeSkip(vt);
     return;
   }
   const rawDest = resolveDestUrl(ev);
@@ -174,6 +175,7 @@ export function handlePageSwap(ev: VTEventLike, win: Window, doc: Document): voi
       const u = new URL(rawDest, win.location.href);
       if (!isViewTransitionPath(u.pathname, u.search)) {
         clearViewTransitionNames(doc);
+        safeSkip(vt);
         return;
       }
     } catch { /* URL 解析失败按保守策略：仍只给当前白名单页命名，浏览器对端 opt-in 自动兜底 */ }
@@ -192,7 +194,7 @@ export function handlePageReveal(ev: VTEventLike, win: Window, doc: Document): v
   const vt = ev ? ev.viewTransition : null;
   if (!vt) return;
   settleCleanup(vt, doc);
-  if (!isViewTransitionPath(win.location.pathname, win.location.search)) return;
+  if (!isViewTransitionPath(win.location.pathname, win.location.search)) { safeSkip(vt); return; }
   if (isReducedMotion(doc, win)) {
     safeSkip(vt);
     return;
@@ -223,8 +225,10 @@ export function initViewTransitions(win?: Window, doc?: Document): boolean {
   const w = (win || (typeof window !== 'undefined' ? window : null)) as WindowWithFlag | null;
   const d = doc || (typeof document !== 'undefined' ? document : null);
   if (!w || !d) return false;
-  if (w.__bdT8ViewTransitionWired) return true;
-  if (!isViewTransitionPath(w.location.pathname, w.location.search)) return false;
+  // 即使 URL 带 ?mode/?room/?join 被 query 白名单排除，本页 HTML 仍可能静态内联了
+  // <style data-vt-opt-in>（如首页 ?mode=battle 深链）。因此守卫与 pageswap skip 监听
+  // 必须照常挂载；返回值仅表示「当前 URL 是否启用命名动画」。
+  if (w.__bdT8ViewTransitionWired) return isViewTransitionPath(w.location.pathname, w.location.search);
 
   w.addEventListener('pageswap', (ev) => handlePageSwap(ev as unknown as VTEventLike, w, d));
   w.addEventListener('pagereveal', (ev) => handlePageReveal(ev as unknown as VTEventLike, w, d));
@@ -237,5 +241,5 @@ export function initViewTransitions(win?: Window, doc?: Document): boolean {
   w.addEventListener('reveal', () => clearViewTransitionNames(d));
   w.addEventListener('unhandledrejection', onUnhandledRejection);
   w.__bdT8ViewTransitionWired = true;
-  return true;
+  return isViewTransitionPath(w.location.pathname, w.location.search);
 }

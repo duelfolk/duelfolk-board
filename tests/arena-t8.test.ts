@@ -146,10 +146,10 @@ test('T8 pageswap/pagereveal/bfcache persisted 清理与低动效 skipTransition
   assert.equal(doc._els.main._props['view-transition-name'] || '', '');
   await new Promise((r) => setTimeout(r, 20)); // 若 ready/finished 未挂拒绝兜底，此处触发 unhandledRejection 使测试失败
 
-  // 非白名单页 init 不挂监听；白名单页幂等挂监听且无点击拦截器
+  // 非白名单页 init 返回 false（不启用动画）但仍挂跳过与兜底守卫；白名单页幂等挂监听且无点击拦截器
   const nonWl = fakeWin('/games/chess/', '?mode=ai');
   assert.equal(initViewTransitions(nonWl, doc), false);
-  assert.equal(Object.keys(nonWl._handlers).length, 0);
+  assert.deepEqual(Object.keys(nonWl._handlers).sort(), ['pagehide', 'pageswap', 'pagereveal', 'reveal', 'unhandledrejection'].sort());
 
   const wlWin = fakeWin('/', '');
   assert.equal(initViewTransitions(wlWin, doc), true);
