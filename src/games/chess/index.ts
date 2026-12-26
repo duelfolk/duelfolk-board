@@ -5,6 +5,7 @@ import '../../styles/arena-ios-feel.css';
 import { applyMotionPref, getMotionPref, setMotionPref } from '../../shared/motion-pref';
 import { setArenaMode } from '../../shared/arena-mode';
 import { mountArenaShell, type ArenaSheetItem } from '../../shared/arena-match';
+import { createBoardCapabilitySheetItems } from '../../shared/arena-board-shell';
 import '../../styles/arena-shell.css';
 import '../../styles/arena-stage.css';
 
@@ -1259,19 +1260,7 @@ arenaShell = mountArenaShell({
         onSelect: () => setMotionPref(getMotionPref() === 'reduced' ? 'full' : 'reduced'),
       },
     ];
-    if (document.fullscreenEnabled) {
-      items.push({
-        id: 'fullscreen',
-        icon: 'fullscreen',
-        label: () => window.t('arena.fullscreen'),
-        checked: Boolean(document.fullscreenElement),
-        closeOnSelect: false,
-        onSelect: () => {
-          if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-          else document.documentElement.requestFullscreen().catch(() => {});
-        },
-      });
-    }
+    items.push(...createBoardCapabilitySheetItems({ doc: document, win: window, t: (k: string) => window.t(k) }));
     items.push(
       {
         id: 'rules',
