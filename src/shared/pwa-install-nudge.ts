@@ -231,6 +231,36 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
     return doc.documentElement.getAttribute('lang') || 'en';
   };
 
+  const paintBannerText = (): void => {
+    if (!banner || !banner.isConnected) return;
+    const b = banner;
+    const canPrompt = Boolean(deferred) && !promptBusy;
+    const copy = getInstallNudgeCopy(getLang(), canPrompt, isIosDevice(win.navigator));
+    const msgEl = b.querySelector('.pwa-nudge-msg') as HTMLElement | null;
+    if (msgEl && msgEl.textContent !== copy.message) msgEl.textContent = copy.message;
+    if (b.getAttribute('aria-label') !== copy.regionLabel) b.setAttribute('aria-label', copy.regionLabel);
+    const cb = b.querySelector('.pwa-nudge-close') as HTMLButtonElement | null;
+    if (cb && cb.getAttribute('aria-label') !== copy.closeLabel) {
+      cb.setAttribute('aria-label', copy.closeLabel); cb.title = copy.closeLabel;
+    }
+    const oldAct = b.querySelector('.pwa-nudge-install') as HTMLButtonElement | null;
+    if (canPrompt) {
+      if (!oldAct) {
+        const act = doc.createElement('button');
+        act.type = 'button';
+        act.className = 'pwa-nudge-install';
+        act.setAttribute('data-t9-pwa-action', 'install');
+        act.textContent = copy.actionLabel;
+        act.addEventListener('click', () => { void runInstall(); });
+        if (cb && cb.parentNode === b) b.insertBefore(act, cb); else b.appendChild(act);
+      } else if (oldAct.textContent !== copy.actionLabel) {
+        oldAct.textContent = copy.actionLabel;
+      }
+    } else if (oldAct) {
+      oldAct.remove();
+    }
+  };
+
   const refresh = (): void => {
     if (destroyed || !doc.body) return;
     let host: PwaResultHost | null = null;
@@ -238,7 +268,7 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
 
     if (banner) {
       if (!host || banner.parentElement !== host.appendTarget || mountedContainer !== host.container) removeBanner();
-      else return; /* 已挂载且仍在当前结算卡底部 */
+      else { paintBannerText(); return; } /* 已挂载且仍在当前结算卡底部：幂等同步晚到的 BIP 按钮 */
     }
     if (!host || installedThisSession) return;
 
