@@ -255,3 +255,15 @@ test('T8 unhandledrejection 精准兜底仅拦截跨页 VT 中止异常，其他
   fns[0]({ reason: { name: 'InvalidStateError', message: 'Some other state error' }, preventDefault() { prevented++; } });
   assert.equal(prevented, 2);
 });
+
+test('T8 resolveDestUrl 优先读取真实 Chromium PageSwapEvent.activation.entry.url 并对非白名单目的 skip', () => {
+  let skipped = 0;
+  const fakeWin = { location: { pathname: '/games/chess/lobby/', search: '', href: 'https://www.boardduel.com/games/chess/lobby/' }, matchMedia: () => ({ matches: false }) };
+  const fakeDoc = { defaultView: fakeWin, documentElement: { getAttribute: () => null }, body: { classList: { contains: () => false } }, querySelectorAll: () => [] };
+  const evObj = {
+    viewTransition: { ready: Promise.resolve(), finished: Promise.resolve(), skipTransition() { skipped++; } },
+    activation: { entry: { url: 'https://www.boardduel.com/games/chess/' } },
+  };
+  handlePageSwap(evObj, fakeWin, fakeDoc);
+  assert.equal(skipped, 1, 'activation.entry.url 为非白名单时源 pageswap 必须主动 skipTransition');
+});
