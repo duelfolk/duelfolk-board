@@ -10,7 +10,7 @@ import { createBoardCapabilitySheetItems } from '../src/shared/arena-board-shell
 import {
   PWA_INSTALL_DISMISS_KEY, PWA_INSTALL_DISMISS_MS,
   isStandaloneMode, isProtectedInviteLanding, isDismissedRecently,
-  shouldShowInstallPrompt, getInstallNudgeCopy,
+  shouldShowInstallPrompt, getInstallNudgeCopy, initPwaInstallNudge,
 } from '../src/shared/pwa-install-nudge.ts';
 
 const read = (rel: string) => fs.readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
@@ -149,4 +149,103 @@ test('T9 BD 安装提示文案：无 beforeinstallprompt 给静态说明而非�
     assert.ok(!/[\u{1F300}-\u{1FAFF}]/u.test(withEv.message + noEv.message + withEv.actionLabel), `${lang} 无彩色 emoji`);
   }
   assert.equal(PWA_INSTALL_DISMISS_KEY, 'arena-pwa-install-dismissed-at');
+});
+
+test('T9 BD 行为回归：横幅先挂载后晚到 beforeinstallprompt 幂等补安装按钮且无自循环', async () => {
+  const listeners = new Map<string, Array<(e: unknown) => void>>();
+  const observers = new Set<{ cb: (rs: Array<{ target: unknown }>) => void; targets: unknown[] }>();
+  class FakeMO {
+    cb: (rs: Array<{ target: unknown }>) => void; targets: unknown[] = [];
+    constructor(cb: (rs: Array<{ target: unknown }>) => void) { this.cb = cb; observers.add(this as never); }
+    observe(t: unknown) { this.targets.push(t); }
+    disconnect() { observers.delete(this as never); }
+  }
+  const notify = (target: unknown) => {
+    for (const mo of Array.from(observers)) {
+      if (mo.targets.some((t) => t === target || (t as { contains: (n: unknown) => boolean }).contains(target))) mo.cb([{ target }]);
+    }
+  };
+  const mk = (tag: string): Record<string, unknown> => {
+    const el: Record<string, unknown> = {
+      tagName: tag.toUpperCase(), nodeType: 1, children: [] as Record<string, unknown>[], parentNode: null, parentElement: null,
+      attrs: {} as Record<string, string>, hidden: false, isConnected: true, type: '', title: '',
+      _cls: '', _txt: '', _listeners: {} as Record<string, Array<(e: unknown) => void>>,
+    };
+    Object.defineProperty(el, 'className', { get() { return el._cls; }, set(v) { el._cls = String(v); notify(el); } });
+    Object.defineProperty(el, 'textContent', { get() { return el._txt; }, set(v) { el._txt = String(v); notify(el); } });
+    el.setAttribute = (k: string, v: string) => { (el.attrs as Record<string, string>)[k] = String(v); if (k === 'class') el._cls = String(v); notify(el); };
+    el.getAttribute = (k: string) => (el.attrs as Record<string, string>)[k] ?? null;
+    el.addEventListener = (k: string, fn: (e: unknown) => void) => { const m = el._listeners as Record<string, Array<(e: unknown) => void>>; (m[k] ||= []).push(fn); };
+    el.appendChild = (c: Record<string, unknown>) => { c.parentNode = el; c.parentElement = el; (el.children as unknown[]).push(c); notify(el); return c; };
+    el.append = (...cs: Array<Record<string, unknown>>) => { cs.forEach((c) => (el.appendChild as (x: unknown) => void)(c)); };
+    el.insertBefore = (c: Record<string, unknown>, ref: Record<string, unknown>) => {
+      const arr = el.children as Record<string, unknown>[]; const i = arr.indexOf(ref);
+      if (i < 0) arr.push(c); else arr.splice(i, 0, c);
+      c.parentNode = el; c.parentElement = el; notify(el); return c;
+    };
+    el.removeChild = (c: Record<string, unknown>) => { el.children = (el.children as unknown[]).filter((x) => x !== c); c.parentNode = null; notify(el); return c; };
+    el.remove = () => { if (el.parentNode) (el.parentNode as Record<string, unknown> & { removeChild: (n: unknown) => void }).removeChild(el); };
+    el.contains = (n: unknown) => n === el || (el.children as Array<Record<string, unknown>>).some((c) => (c.contains as (x: unknown) => boolean)(n));
+    el.click = () => { const m = el._listeners as Record<string, Array<(e: unknown) => void>>; (m.click || []).forEach((f) => f({ stopPropagation() {} })); };
+    const match = (n: Record<string, unknown>, sel: string) => {
+      if (sel.startsWith('.')) return String(n._cls).split(/\s+/).includes(sel.slice(1));
+      const am = sel.match(/^([a-z]+)?\[([^\]]+)\]$/i);
+      if (am) return (!am[1] || n.tagName === am[1].toUpperCase()) && (am[2] in (n.attrs as Record<string, string>));
+      return n.tagName === sel.toUpperCase();
+    };
+    el.querySelectorAll = (sel: string) => {
+      const out: unknown[] = [];
+      const walk = (n: Record<string, unknown>) => { (n.children as Array<Record<string, unknown>>).forEach((c) => { if (match(c, sel)) out.push(c); walk(c); }); };
+      walk(el); return out;
+    };
+    el.querySelector = (sel: string) => (el.querySelectorAll as (s: string) => unknown[])(sel)[0] || null;
+    return el;
+  };
+  const htmlEl = mk('html'); htmlEl.getAttribute = (k: string) => (k === 'lang' ? 'zh' : null);
+  const doc = {
+    documentElement: htmlEl, head: mk('head'), body: mk('body'), defaultView: null,
+    createElement: (tag: string) => mk(tag),
+    querySelector: (sel: string) => (doc.head.querySelector as (s: string) => unknown)(sel),
+  };
+  (doc.defaultView as unknown) = null;
+  const store = new Map<string, string>();
+  const win = {
+    document: doc, location: { search: '', pathname: '/games/tictactoe/' },
+    localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, String(v)) },
+    navigator: { userAgent: 'node-test' }, matchMedia: () => ({ matches: false }), MutationObserver: FakeMO,
+    addEventListener: (k: string, fn: (e: unknown) => void) => { (listeners.get(k) || listeners.set(k, []).get(k)!).push(fn); },
+    removeEventListener: () => {},
+  };
+  const card = mk('div'); (doc.body.appendChild as (c: unknown) => void)(card);
+  const prevMO = (globalThis as Record<string, unknown>).MutationObserver;
+  (globalThis as Record<string, unknown>).MutationObserver = FakeMO;
+  const handle = initPwaInstallNudge({ win: win as never, doc: doc as never, resolveHost: () => ({ container: card as never, appendTarget: card as never }) });
+  (globalThis as Record<string, unknown>).MutationObserver = prevMO;
+  await new Promise((r) => setTimeout(r, 10));
+  assert.equal(handle.isShown(), true);
+  assert.equal(handle.hasDeferredPrompt(), false);
+  assert.equal((card.querySelector as (s: string) => unknown)('.pwa-nudge-install'), null, '无 BIP 时无安装按钮');
+
+  // 晚到 beforeinstallprompt：横幅已挂载，应补出安装按钮
+  let promptCalls = 0;
+  const fakeEv = { preventDefault() {}, prompt: () => { promptCalls++; return Promise.resolve(); }, userChoice: Promise.resolve({ outcome: 'accepted' }) };
+  for (const fn of listeners.get('beforeinstallprompt') || []) fn(fakeEv);
+  await new Promise((r) => setTimeout(r, 20));
+  const installBtn = (card.querySelector as (s: string) => unknown)('.pwa-nudge-install') as { click: () => void; textContent: string } | null;
+  assert.ok(installBtn && installBtn.textContent === '安装', '晚到 BIP 后应出现中文安装按钮');
+  assert.equal(promptCalls, 0, '未点击不调 prompt');
+
+  // 幂等与无自循环
+  const bEl = (card.querySelector as (s: string) => unknown)('[data-t9-pwa-nudge]') as Record<string, unknown>;
+  let internal = 0;
+  const probe = { cb: (rs: Array<{ target: unknown }>) => { internal += rs.filter((r) => (bEl.contains as (x: unknown) => boolean)(r.target)).length; }, targets: [] as unknown[] };
+  observers.add(probe); probe.targets.push(bEl);
+  for (let i = 0; i < 30; i++) handle.refresh();
+  await new Promise((r) => setTimeout(r, 30));
+  assert.equal(internal, 0, '已挂载横幅 30 次 refresh 内部 mutation 必须为 0');
+
+  installBtn!.click();
+  await new Promise((r) => setTimeout(r, 30));
+  assert.equal(promptCalls, 1, '点击一次只调一次 prompt');
+  handle.destroy();
 });
