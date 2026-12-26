@@ -335,21 +335,7 @@ html[data-arena="match"] body.home-v2 .go-hintcard {
   border-color: var(--arena-glass-border) !important;
 }
 
-/* Cookie 合规层避让：移到顶部 HUD 下方（绝不压底部 Dock，也绝不盖棋盘几何中心） */
-html[data-arena="match"] .duel-consent {
-  top: calc(68px + var(--arena-safe-top));
-  bottom: auto !important;
-  left: 12px;
-  right: 12px;
-  background: var(--arena-bg-elev) !important;
-  color: var(--arena-text) !important;
-  border-radius: 16px;
-  border: 1px solid var(--arena-glass-border);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
-}
-html[data-arena="match"] .duel-consent .dc-inner { padding: 8px 12px; gap: 10px; max-width: none; }
-html[data-arena="match"] .duel-consent .dc-text { color: var(--arena-text-muted) !important; font-size: 12px !important; line-height: 1.35 !important; -webkit-line-clamp: 2; }
-html[data-arena="match"] .duel-consent .dc-actions button { min-height: 36px; padding: 6px 12px !important; font-size: 12px !important; }
+/* Cookie 胶囊样式已统一收敛至 /public/css/consent-pill.css（E2-01 消除跨文件 !important 覆盖），此处不再重复定义 */
 
 @media (max-height: 520px) {
   html[data-arena="match"] body.home-v2 .go-clock { min-height: 40px !important; padding: 3px 10px !important; }
