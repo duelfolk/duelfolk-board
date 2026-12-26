@@ -7,6 +7,11 @@
 import { sfxOn } from './sfx.ts';
 import { getMotionPref, setMotionPref } from './motion-pref.ts';
 import { mountArenaShell, type ArenaDockItem, type ArenaSheetItem, type ArenaShellHandle } from './arena-match.ts';
+import {
+  canUseArenaFullscreen, toggleArenaFullscreen,
+  canUseHaptics, isHapticsEnabled, setHapticsEnabled, hapticTick,
+  resolveCapabilityLang, getCapabilityStrings,
+} from './arena-capabilities.ts';
 
 export interface BoardArenaSheetOptions {
   soundBtn: HTMLElement;
@@ -49,19 +54,7 @@ export function createBoardArenaSheetItems(opts: BoardArenaSheetOptions): ArenaS
       onSelect: () => setMotionPref(getMotionPref() === 'reduced' ? 'full' : 'reduced'),
     },
   ];
-  if (doc.fullscreenEnabled) {
-    items.push({
-      id: 'fullscreen',
-      icon: 'fullscreen',
-      label: () => t('arena.fullscreen'),
-      checked: Boolean(doc.fullscreenElement),
-      closeOnSelect: false,
-      onSelect: () => {
-        if (doc.fullscreenElement) doc.exitFullscreen().catch(() => {});
-        else doc.documentElement.requestFullscreen().catch(() => {});
-      },
-    });
-  }
+  items.push(...createBoardCapabilitySheetItems({ doc, win, t }));
   items.push(
     {
       id: 'rules',
@@ -81,11 +74,43 @@ export function createBoardArenaSheetItems(opts: BoardArenaSheetOptions): ArenaS
   return items;
 }
 
+/** Fullscreen 与触感反馈：仅特性检测通过时返回对应 Sheet 项，不支持平台不渲染（不置灰） */
+export function createBoardCapabilitySheetItems(opts: { doc: Document; win: Window; t: (k: string) => string }): ArenaSheetItem[] {
+  const { doc, win, t } = opts;
+  const items: ArenaSheetItem[] = [];
+  if (canUseArenaFullscreen(doc)) {
+    items.push({
+      id: 'fullscreen',
+      icon: 'fullscreen',
+      label: () => t('arena.fullscreen'),
+      checked: Boolean(doc.fullscreenElement),
+      closeOnSelect: false,
+      onSelect: () => { toggleArenaFullscreen(doc); },
+    });
+  }
+  if (canUseHaptics(win)) {
+    const label = () => getCapabilityStrings(resolveCapabilityLang(win, doc)).haptics;
+    items.push({
+      id: 'haptics',
+      icon: 'haptics',
+      label,
+      checked: isHapticsEnabled(win),
+      closeOnSelect: false,
+      onSelect: () => {
+        const next = !isHapticsEnabled(win);
+        setHapticsEnabled(win, next);
+        if (next) hapticTick(win, 12, doc);
+      },
+    });
+  }
+  return items;
+}
+
 export function mountBoardArenaShell(opts: BoardArenaShellOptions): ArenaShellHandle {
   const doc = opts.doc ?? document;
   const win = opts.win ?? doc.defaultView ?? window;
   const t = (key: string): string => win.t(key);
-  return mountArenaShell({
+  const handle = mountArenaShell({
     doc,
     win,
     isActive: opts.isActive,
@@ -110,4 +135,6 @@ export function mountBoardArenaShell(opts: BoardArenaShellOptions): ArenaShellHa
       return [...base.slice(0, at), ...extra, ...base.slice(at)];
     },
   });
+  try { doc.addEventListener('fullscreenchange', () => handle.sync()); } catch { /* noop */ }
+  return handle;
 }

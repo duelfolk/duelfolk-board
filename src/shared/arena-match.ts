@@ -8,6 +8,7 @@ import { arenaIcon } from './arena-icons.ts';
 import type { ArenaIconName } from './arena-icons.ts';
 import { resolveArenaEnabled, setArenaMode } from './arena-mode.ts';
 import type { MotionSetting } from './motion-pref.ts';
+import { initPwaInstallNudge } from './pwa-install-nudge.ts';
 
 export type TextValue = string | (() => string);
 
@@ -117,6 +118,14 @@ export type ArenaMotionToggleSetting = MotionSetting;
 /* ---------- 浏览器挂载 ---------- */
 
 export function mountArenaShell(opts: ArenaShellOptions): ArenaShellHandle {
+  /* T9：结算页底部非阻断 PWA 安装提示（幂等挂载；非 standalone / 非邀请落地 / 未关闭30天内才显示） */
+  try {
+    initPwaInstallNudge({
+      win: opts.win ?? (typeof window !== 'undefined' ? window : undefined),
+      doc: opts.doc ?? (typeof document !== 'undefined' ? document : undefined),
+      variant: 'dark',
+    });
+  } catch { /* 安装提示永不阻断对局外壳 */ }
   const doc = opts.doc ?? document;
   const win = opts.win ?? window;
   const labels = opts.labels ?? {};
@@ -398,6 +407,7 @@ export function mountArenaShell(opts: ArenaShellOptions): ArenaShellHandle {
   const timer = win.setInterval(() => sync(), 250);
   sync();
 
+  try { doc.addEventListener('fullscreenchange', () => sync()); } catch { /* noop */ }
   return {
     sync,
     openSheet,
