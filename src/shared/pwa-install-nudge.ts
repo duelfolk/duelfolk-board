@@ -8,8 +8,21 @@
  *  - 以 in-flow 节点追加在结算卡内部最底部（按钮组之后），不 fixed 覆盖再来一局/主 CTA，无 backdrop-filter
  */
 
-export const PWA_INSTALL_DISMISS_KEY = 'arena-pwa-install-dismissed-at';
-export const PWA_INSTALL_DISMISS_MS = 30 * 24 * 60 * 60 * 1000;
+import {
+  PWA_DISMISS_STORAGE_KEY,
+  PWA_DISMISS_WINDOW_MS,
+  isDismissedRecently as sharedIsDismissedRecently,
+  shouldShowInstallPrompt as sharedShouldShowInstallPrompt,
+  isIosDevice as sharedIsIosDevice,
+  isStandaloneEnv as sharedIsStandaloneEnv,
+  isProtectedInviteLanding as sharedIsProtectedInviteLanding,
+  readDismissedTimestamp as sharedReadDismissedTimestamp,
+  writeDismissedTimestamp as sharedWriteDismissedTimestamp,
+  createInstallPromptStore,
+} from '../../public/shared/install-prompt-store.ts';
+
+export const PWA_INSTALL_DISMISS_KEY = PWA_DISMISS_STORAGE_KEY;
+export const PWA_INSTALL_DISMISS_MS = PWA_DISMISS_WINDOW_MS;
 
 export interface PwaInstallDecisionInput {
   standalone: boolean;
@@ -73,47 +86,23 @@ export function normalizeInstallLang(raw: string | null | undefined): string {
 }
 
 export function isIosDevice(nav: Navigator | null | undefined): boolean {
-  try {
-    if (!nav) return false;
-    if (/iphone|ipad|ipod/i.test(String(nav.userAgent || ''))) return true;
-    return nav.platform === 'MacIntel' && Number(nav.maxTouchPoints || 0) > 1;
-  } catch {
-    return false;
-  }
+  return sharedIsIosDevice(nav);
 }
 
 export function isStandaloneMode(win: Window): boolean {
-  try {
-    if (win.navigator && (win.navigator as unknown as { standalone?: boolean }).standalone === true) return true;
-  } catch { /* noop */ }
-  try {
-    return typeof win.matchMedia === 'function' && win.matchMedia('(display-mode: standalone)').matches;
-  } catch {
-    return false;
-  }
+  return sharedIsStandaloneEnv(win);
 }
 
 export function isProtectedInviteLanding(loc: { search?: string; pathname?: string } | null | undefined): boolean {
-  if (!loc) return true;
-  try {
-    const q = new URLSearchParams(loc.search || '');
-    const p = String(loc.pathname || '');
-    return q.has('room') || q.has('c') || p.startsWith('/j/') || q.get('arena') === '0';
-  } catch {
-    return true;
-  }
+  return sharedIsProtectedInviteLanding(loc);
 }
 
 export function isDismissedRecently(dismissedAt: number, now: number, windowMs: number = PWA_INSTALL_DISMISS_MS): boolean {
-  if (!Number.isFinite(dismissedAt) || dismissedAt <= 0) return false;
-  return now - dismissedAt < windowMs;
+  return sharedIsDismissedRecently(dismissedAt, now, windowMs);
 }
 
 export function shouldShowInstallPrompt(input: PwaInstallDecisionInput): boolean {
-  if (input.standalone || input.protectedLanding) return false;
-  if (input.installedThisSession) return false;
-  if (!(input.completedGames >= 1)) return false;
-  return !isDismissedRecently(input.dismissedAt, input.now, input.windowMs);
+  return sharedShouldShowInstallPrompt(input);
 }
 
 export function getInstallNudgeCopy(langRaw: string, canPrompt: boolean, ios: boolean): PwaNudgeCopy {
@@ -127,25 +116,11 @@ export function getInstallNudgeCopy(langRaw: string, canPrompt: boolean, ios: bo
 }
 
 export function readDismissedAt(storage: Pick<Storage, 'getItem'> | null | undefined): number {
-  try {
-    if (!storage) return 0;
-    const raw = storage.getItem(PWA_INSTALL_DISMISS_KEY);
-    const n = raw ? Number(raw) : 0;
-    return Number.isFinite(n) && n > 0 ? n : 0;
-  } catch {
-    return 0;
-  }
+  return sharedReadDismissedTimestamp(storage, PWA_INSTALL_DISMISS_KEY) ?? 0;
 }
 
 export function writeDismissedAt(storage: Pick<Storage, 'setItem'> | null | undefined, now: number): void {
-  try {
-    if (storage) storage.setItem(PWA_INSTALL_DISMISS_KEY, String(now));
-  } catch { /* 隐私模式忽略 */ }
-}
-
-interface BeforeInstallPromptLike {
-  prompt: () => Promise<void> | void;
-  userChoice?: Promise<{ outcome?: string } | undefined>;
+  sharedWriteDismissedTimestamp(storage, now, PWA_INSTALL_DISMISS_KEY);
 }
 
 export interface PwaInstallNudgeOptions {
@@ -206,11 +181,10 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
 
   const variant = opts.variant === 'dark' ? 'dark' : 'light';
   const resolveHost = opts.resolveHost || defaultBdResolveHost;
-  let deferred: BeforeInstallPromptLike | null = null;
+  const store = createInstallPromptStore();
   let installedThisSession = false;
   let banner: HTMLDivElement | null = null;
   let mountedContainer: HTMLElement | null = null;
-  let promptBusy = false;
   let scheduled = false;
   let destroyed = false;
 
@@ -234,7 +208,7 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
   const paintBannerText = (): void => {
     if (!banner || !banner.isConnected) return;
     const b = banner;
-    const canPrompt = Boolean(deferred) && !promptBusy;
+    const canPrompt = store.hasDeferred();
     const copy = getInstallNudgeCopy(getLang(), canPrompt, isIosDevice(win.navigator));
     const msgEl = b.querySelector('.pwa-nudge-msg') as HTMLElement | null;
     if (msgEl && msgEl.textContent !== copy.message) msgEl.textContent = copy.message;
@@ -300,7 +274,7 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
     closeBtn.innerHTML = CLOSE_SVG;
 
     const paintText = (): void => {
-      const canPrompt = Boolean(deferred) && !promptBusy;
+      const canPrompt = store.hasDeferred();
       const copy = getInstallNudgeCopy(getLang(), canPrompt, isIosDevice(win.navigator));
       msg.textContent = copy.message;
       el.setAttribute('aria-label', copy.regionLabel);
@@ -337,15 +311,14 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
   };
 
   async function runInstall(): Promise<void> {
-    const ev = deferred;
-    if (!ev || promptBusy || destroyed) return;
-    promptBusy = true;
-    deferred = null;
+    if (destroyed) return;
+    const ev = store.consume();
+    if (!ev) return;
     try {
       await ev.prompt();
       if (ev.userChoice) await ev.userChoice;
     } catch { /* 用户取消或浏览器拒绝均静默 */ }
-    promptBusy = false;
+    store.release();
     removeBanner();
     refresh();
   }
@@ -361,12 +334,12 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
 
   const onBeforeInstall = (ev: Event): void => {
     try { ev.preventDefault(); } catch { /* noop */ }
-    deferred = ev as unknown as BeforeInstallPromptLike;
+    store.capture(ev);
     schedule();
   };
   const onInstalled = (): void => {
     installedThisSession = true;
-    deferred = null;
+    store.markInstalled();
     removeBanner();
   };
 
@@ -374,7 +347,7 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
   win.addEventListener('appinstalled', onInstalled);
   const onLang = (): void => {
     if (banner) {
-      const copy = getInstallNudgeCopy(getLang(), Boolean(deferred) && !promptBusy, isIosDevice(win.navigator));
+      const copy = getInstallNudgeCopy(getLang(), store.hasDeferred(), isIosDevice(win.navigator));
       const msgEl = banner.querySelector('.pwa-nudge-msg') as HTMLElement | null;
       if (msgEl) msgEl.textContent = copy.message;
       closeBtnLabelUpdate();
@@ -384,7 +357,7 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
   };
   const closeBtnLabelUpdate = (): void => {
     if (!banner) return;
-    const copy = getInstallNudgeCopy(getLang(), Boolean(deferred) && !promptBusy, isIosDevice(win.navigator));
+    const copy = getInstallNudgeCopy(getLang(), store.hasDeferred(), isIosDevice(win.navigator));
     const cb = banner.querySelector('.pwa-nudge-close') as HTMLButtonElement | null;
     if (cb) { cb.setAttribute('aria-label', copy.closeLabel); cb.title = copy.closeLabel; }
     const act = banner.querySelector('.pwa-nudge-install') as HTMLButtonElement | null;
@@ -399,7 +372,7 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
   const handle: PwaInstallNudgeHandle = {
     refresh: () => refresh(),
     isShown: () => Boolean(banner && banner.isConnected),
-    hasDeferredPrompt: () => Boolean(deferred),
+    hasDeferredPrompt: () => store.hasDeferred(),
     destroy: () => {
       if (destroyed) return;
       destroyed = true;
