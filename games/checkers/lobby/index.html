@@ -83,34 +83,12 @@
 <!-- ═══════════ 图标库：tictactoe cover + 5 个模式卡 SVG symbol（与全站 lobby 同款占位） ═══════════ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
-  <symbol id="mi-engine" viewBox="0 0 24 24">
-    <rect x="4.5" y="7" width="15" height="11" rx="3" fill="none" stroke="#fff" stroke-width="1.6"/>
-    <circle cx="9" cy="12" r="1.1" fill="#fff"/>
-    <circle cx="15" cy="12" r="1.1" fill="#fff"/>
-    <path d="M9.5 15.4c.8.7 4.2.7 5 0" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
-    <path d="M12 7V4.6M9.8 4.6h4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="mi-friend" viewBox="0 0 24 24">
-    <path d="M3.5 11.2L12 3.8l8.5 7.4V19c0 .8-.7 1.5-1.5 1.5h-13C5.2 20.5 4.5 19.8 4.5 19V11.2z" fill="#fff"/>
-    <rect x="9.5" y="14" width="5" height="6.5" rx=".5" fill="#7C3AED"/>
-    <rect x="6.5" y="12.5" width="2.5" height="2.5" rx=".3" fill="#7C3AED"/>
-    <rect x="15" y="12.5" width="2.5" height="2.5" rx=".3" fill="#7C3AED"/>
-  </symbol>
-  <symbol id="mi-random" viewBox="0 0 24 24">
-    <path d="M13.6 3L5 13.6h5.2l-1.4 7.4L19 10.4h-5.2L13.6 3z" fill="#fff"/>
-  </symbol>
-  <symbol id="mi-pass" viewBox="0 0 24 24">
-    <circle cx="8" cy="9" r="3.4" fill="#fff"/>
-    <path d="M2.6 20a5.4 5.4 0 0 1 10.8 0z" fill="#fff"/>
-    <circle cx="17" cy="10" r="2.8" fill="#F59E0B"/>
-    <path d="M13 20.4a4.6 4.6 0 0 1 9.2 0z" fill="#F59E0B"/>
-  </symbol>
-  <symbol id="mi-master" viewBox="0 0 24 24">
-    <path d="M7 4.5h10v7a5 5 0 0 1-10 0v-7z" fill="#fff"/>
-    <path d="M7 6.5H4.5C3.7 6.5 3 7.2 3 8v1.2c0 2 1.6 3.6 3.6 3.6M17 6.5h2.5c.8 0 1.5.7 1.5 1.5v1.2c0 2-1.6 3.6-3.6 3.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-    <rect x="10.5" y="18" width="3" height="2.4" rx=".4" fill="#fff"/>
-    <rect x="7.5" y="20.5" width="9" height="1.6" rx=".6" fill="#fff"/>
-  </symbol>
+  <!-- 5 个模式卡图标（gomoku v5 同款：机器人/房子/闪电/双人/奖杯） -->
+  <symbol id="mi-engine" viewBox="0 0 24 24"><rect x="4.5" y="7.5" width="15" height="11.5" rx="3"/><path d="M12 7.5V4.5M9.5 4.5h5"/><path d="M9 12h.01M15 12h.01" stroke-width="2.6"/><path d="M9.5 15.5h5"/></symbol>
+  <symbol id="mi-friend" viewBox="0 0 24 24"><path d="M3.5 10.5L12 3.5l8.5 7"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/></symbol>
+  <symbol id="mi-random" viewBox="0 0 24 24"><path d="M13 3L5.5 13H12l-1 8 7.5-10H12z"/></symbol>
+  <symbol id="mi-pass" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19.5a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.8a3 3 0 0 1 0 5.4M17.5 14.5a4.8 4.8 0 0 1 3.5 5"/></symbol>
+  <symbol id="mi-master" viewBox="0 0 24 24"><path d="M7 4.5h10v6.5a5 5 0 0 1-10 0z"/><path d="M7 6.5H4.5V8a3 3 0 0 0 2.5 3M17 6.5h2.5V8a3 3 0 0 1-2.5 3"/><path d="M12 16v4M8.5 20h7"/></symbol>
 </defs>
 </svg>
 
@@ -189,11 +167,17 @@
 <!-- ═══════════ 主区 ═══════════ -->
 <main class="main">
 
-  <section class="g-hero">
+    <section class="g-hero arena-ghero" data-game="checkers">
+    <img class="arena-ghero-bg" src="/src/assets/arena/posters/checkers.webp" alt="" width="640" height="640" fetchpriority="high" decoding="async">
     <div class="wrap">
       <span class="gcover" aria-hidden="true"><img src="/games/checkers/cover.svg" alt=""></span>
+      <span class="arena-ghero-eyebrow" data-i18n="nav.checkers">Checkers</span>
       <h1><span data-i18n="bm.bm_checkers_hero_h1_a">Hop them all.</span> <em data-i18n="bm.bm_checkers_hero_h1_b">Crown your king.</em></h1>
       <p class="sub" data-i18n="bg.bg_checkers_lobby_hero_sub">Classic 8&times;8 English Draughts &mdash; against a three-level engine, or pass &amp; play on one screen with a friend.</p>
+      <div class="arena-ghero-actions">
+        <a class="arena-cta-primary" href="/games/checkers/?mode=ai" data-i18n="bg.bg_mode_engine">Play the engine</a>
+        <a class="arena-cta-ghost" href="/games/checkers/?mode=friend" data-i18n="home_v2.why_friend_t">Play a friend</a>
+      </div>
       <div class="chips">
         <span class="chip"><span class="dot"></span><span data-i18n="bm.bm_chip_pass_play">AI &middot; Pass &amp; Play</span></span>
         <span class="chip"><span class="dot"></span><span data-i18n="bm.bm_chip_no_login">No login to play</span></span>
@@ -214,15 +198,7 @@
           <div class="mi" aria-hidden="true"><svg class="mi-ico" viewBox="0 0 24 24"><use href="#mi-friend"/></svg></div>
           <div class="mt" data-i18n="bm.bm_mt_friend">Friend Room</div>
         </a>
-        <!-- 🔴 2026-10-15：Random Match 灰态化。修复前本卡 href 与下方 Pass & Play 卡**字面相同**
-             （同为 ?mode=pass），checkers 更是指向 ?mode=ai —— 玩家点「随机匹配」拿到的是本地双人/单机 AI。
-             后端 tri-sites worker 没有 matchmaking 队列，功能尚未实现，不能用假链接冒充。
-             接入真实匹配时改回 <a href="/games/checkers/?mode=random"> 即可，无需调整样式。 -->
-        <div class="mode soon" aria-disabled="true">
-          <div class="mi" aria-hidden="true"><svg class="mi-ico" viewBox="0 0 24 24"><use href="#mi-random"/></svg></div>
-          <div class="mt" data-i18n="bm.bm_mt_random">Random Match</div>
-          <span class="soon-pill" data-i18n="bl.bl_soon_pill">SOON</span>
-        </div>
+        
         <a class="mode" href="/games/checkers/?mode=pass" data-mode="pass">
           <div class="mi" aria-hidden="true"><svg class="mi-ico" viewBox="0 0 24 24"><use href="#mi-pass"/></svg></div>
           <div class="mt" data-i18n="bm.bm_mt_pass">Pass &amp; Play</div>
@@ -231,14 +207,10 @@
           <div class="mi" aria-hidden="true"><svg class="mi-ico" viewBox="0 0 24 24"><use href="#mi-master"/></svg></div>
           <div class="mt" data-i18n="bm.bm_mt_ai_master">vs AI Master</div>
         </a>
-        <!-- 06 · 锦标赛 —— 灰态：本局不在后端 TOURNAMENT_GAMES（gomoku/reversi/chess）里。
-             🔴 后端增删赛场时必须同步：本局进列表→改成 /tournament/ 链接；出列表→保持本灰态。 -->
-        <div class="mode soon" aria-disabled="true">
-          <div class="mi" aria-hidden="true"><svg class="mi-ico" viewBox="0 0 24 24"><use href="#mi-master"/></svg></div>
-          <div class="mt" data-i18n="bm.bm_mt_tournament">Tournament</div>
-          <span class="soon-pill" data-i18n="bl.bl_soon_pill">SOON</span>
-        </div>
+        
       </div>
+      <p class="lobby-soon-strip" aria-label="Upcoming modes"><span class="lobby-soon-item"><span data-i18n="bm.bm_mt_random">Random Match</span> <span class="soon-pill" data-i18n="bl.bl_soon_pill">SOON</span></span>
+        <span class="lobby-soon-item"><span data-i18n="bm.bm_mt_tournament">Tournament</span> <span class="soon-pill" data-i18n="bl.bl_soon_pill">SOON</span></span></p>
     </section>
 
     <aside class="side">

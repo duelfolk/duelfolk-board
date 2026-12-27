@@ -4,6 +4,7 @@
  * 5 张可点模式卡全用 `<a href="?mode=...">`，JS 关掉也能用。
  */
 import { wireLobbyChrome } from '../../lobby-chrome';
+import '../../styles/arena-lobby.css';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T | null =>
   document.getElementById(id) as T | null;

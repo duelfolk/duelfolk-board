@@ -1,7 +1,7 @@
 /* ==========================================================================
  * BoardDuel · T4 大厅 Arcade 海报化层
  * --------------------------------------------------------------------------
- * 仅由首页 src/pages/home.ts 与 Chess 大厅 src/games/chess/lobby.ts 引入。
+ * 由首页 src/pages/home.ts 与 Chess / Reversi / Connect4 / Xiangqi / Checkers 大厅 lobby.ts 引入。
  * 规则全部为未分层规则（不依赖层叠层），不改 tokens.css / _shared-tokens.css。
  * 海报图为深底 3D 氛围插画，文字一律 HTML 叠层 + 深色实色 scrim 保证 AA 对比。
  * ========================================================================== */
@@ -223,3 +223,58 @@ html[data-motion="reduced"] .home-v2 .wall-grid .gcard-art img,
 html[data-motion="reduced"] .home-v2 .arena-cta-primary,
 html[data-motion="reduced"] .home-v2 .arena-cta-ghost,
 html[data-motion="reduced"] .home-v2 .modes .mode .mi { transition: none !important; transform: none !important; }
+
+/* ── E2-08 四款弱海报大厅收口（reversi / connect4 / xiangqi / checkers） ──
+ * 通过 [data-game] 精确限定在本卡改造的 4 个大厅，chess 大厅既有规则与像素不变。 */
+.home-v2 .g-hero.arena-ghero[data-game]::before {
+  background: linear-gradient(90deg, rgba(8, 10, 24, .95) 0%, rgba(8, 10, 24, .88) 46%, rgba(8, 10, 24, .64) 68%, rgba(8, 10, 24, .32) 100%);
+}
+.home-v2 .g-hero.arena-ghero[data-game] h1 em {
+  font-style: normal; color: #DDD6FE;
+}
+.home-v2 .g-hero.arena-ghero[data-game] .arena-ghero-bg {
+  object-position: 72% 42%;
+}
+.home-v2 .g-hero.arena-ghero[data-game="reversi"] .arena-ghero-bg { object-position: 72% 40%; }
+.home-v2 .g-hero.arena-ghero[data-game="xiangqi"] .arena-ghero-bg { object-position: 70% 46%; }
+.home-v2 .g-hero.arena-ghero[data-game="checkers"] .arena-ghero-bg { object-position: 72% 38%; }
+.home-v2 .g-hero.arena-ghero[data-game] .arena-ghero-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px;
+}
+.home-v2 .g-hero.arena-ghero[data-game] .arena-cta-primary,
+.home-v2 .g-hero.arena-ghero[data-game] .arena-cta-ghost {
+  min-height: 44px; box-sizing: border-box; text-decoration: none;
+}
+.home-v2 .g-hero.arena-ghero[data-game] .chips { margin-top: 16px; }
+
+/* 「即将开放」非网格紧凑提示条：不占移动端 2×2 玩法网格格子 */
+.home-v2 .lobby-soon-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+  margin: 12px 2px 0; padding: 0;
+  font-size: .78rem; line-height: 1.4; color: var(--mute);
+}
+.home-v2 .lobby-soon-item { display: inline-flex; align-items: center; gap: 6px; }
+.home-v2 .lobby-soon-strip .soon-pill {
+  position: static; top: auto; right: auto;
+  padding: 2px 7px; font-size: .6rem; line-height: 1.4;
+  background: rgba(124, 58, 237, .1); color: var(--violet);
+  border-radius: 999px; font-weight: 800; letter-spacing: .06em;
+}
+html[data-theme="dark"] body.home-v2 .lobby-soon-strip .soon-pill {
+  background: rgba(139, 92, 246, .2); color: #DDD6FE;
+}
+
+@media (max-width: 639px) {
+  .home-v2 .g-hero.arena-ghero[data-game] { min-height: 344px; }
+  .home-v2 .g-hero.arena-ghero[data-game] .arena-ghero-bg { object-position: 58% 24%; }
+  .home-v2 .g-hero.arena-ghero[data-game="connect4"] .arena-ghero-bg { object-position: 56% 30%; }
+  .home-v2 .g-hero.arena-ghero[data-game="xiangqi"] .arena-ghero-bg { object-position: 50% 28%; }
+  .home-v2 .g-hero.arena-ghero[data-game]::before {
+    background: linear-gradient(0deg, rgba(8, 10, 24, .96) 0%, rgba(8, 10, 24, .92) 56%, rgba(8, 10, 24, .38) 100%);
+  }
+  .home-v2 .g-hero.arena-ghero[data-game] > .wrap { min-height: 344px; padding: 20px 20px 18px; }
+  .home-v2 .g-hero.arena-ghero[data-game] .arena-ghero-actions { margin-top: 14px; gap: 8px; }
+  .home-v2 .g-hero.arena-ghero[data-game] .arena-cta-primary,
+  .home-v2 .g-hero.arena-ghero[data-game] .arena-cta-ghost { padding: 10px 15px; font-size: .88rem; }
+  .home-v2 .g-hero.arena-ghero[data-game] .chips { margin-top: 12px; }
+}
