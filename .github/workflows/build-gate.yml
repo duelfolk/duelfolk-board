@@ -130,3 +130,6 @@ jobs:
 
       - name: Unit tests
         run: pnpm test
+
+      - name: Arena component contract gate (E4-07)
+        run: node scripts/check-arena-component-contract.mjs
