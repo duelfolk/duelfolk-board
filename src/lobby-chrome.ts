@@ -13,6 +13,7 @@
 
 import { initTheme } from './theme';
 import { initViewTransitions } from './shared/view-transition';
+import { mountSbProfilePopover } from './shared/sb-profile-pop';
 
 let wired = false;
 
@@ -22,6 +23,7 @@ export function wireLobbyChrome(): void {
 
   initTheme();
   initViewTransitions();
+  mountSbProfilePopover();
 
   const burger = document.getElementById('burger') as HTMLButtonElement | null;
   const overlay = document.getElementById('overlay');
