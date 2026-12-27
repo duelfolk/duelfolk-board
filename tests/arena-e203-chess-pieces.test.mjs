@@ -55,8 +55,8 @@ test('E2-03：全仓棋子 SVG path 单一数据源收口（棋盘+升变器共�
 
 test('E2-03：package.json test 正确执行 arena-e104 与 arena-e203 测试文件', () => {
   const pkg = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-  const t = pkg.scripts.test;
-  const pre = t.split(' && ')[0];
+  const t = (pkg.scripts['test:static'] || '') + ' && ' + (pkg.scripts['test:behavior'] || '');
+  const pre = t;
   assert.ok(pre.includes('tests/arena-e104-chrome.test.mjs'), 'E1-04 测试必须在 node --test 参数列表内');
   assert.ok(pre.includes('tests/arena-e203-chess-pieces.test.mjs'), 'E2-03 测试必须在 node --test 参数列表内');
 });

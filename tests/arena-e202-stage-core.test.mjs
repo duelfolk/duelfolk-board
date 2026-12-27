@@ -54,7 +54,7 @@ test('E2-02 核心保留棋盘比例守卫、Chess 专属修饰符与非 Chess D
 
 test('E2-02 package.json test 挂载本测试，首页 dictVersion/theme-color/sf-cross 红线未动', () => {
   const pkg = JSON.parse(read('package.json'));
-  assert.ok(pkg.scripts.test.includes('tests/arena-e202-stage-core.test.mjs'));
+  assert.ok(((pkg.scripts['test:static'] || '') + ' ' + (pkg.scripts['test:behavior'] || '')).includes('tests/arena-e202-stage-core.test.mjs'));
   const html = read('index.html');
   assert.ok(html.includes('#F4F5F9'), 'theme-color #F4F5F9 未变');
   assert.ok(html.includes('sf-cross'), 'sf-cross 保留');
