@@ -177,10 +177,10 @@ html[data-arena="match"] .ch-board {
   --ch-last: rgba(245, 158, 11, .58);
   --ch-sel-fill: rgba(250, 204, 21, .42);
   --ch-sel-stroke: #B45309;
-  --ch-w-body: #FFFFFF;
-  --ch-w-edge: #1E1B39;
-  --ch-b-body: #161827;
-  --ch-b-edge: rgba(255, 255, 255, .68);
+  --ch-w-body: #F8FAFC;
+  --ch-w-edge: #1E243B;
+  --ch-b-body: #1F2540;
+  --ch-b-edge: #E2E8F0;
 }
 
 /* 复盘回放条（出现时在棋盘下方、Dock 上方） */
@@ -350,3 +350,24 @@ html[data-arena="match"] body.home-v2 .go-hintcard {
   }
   html[data-arena="match"] body.home-v2 .arena-dock-btn { min-height: 46px; padding-top: 3px; padding-bottom: 3px; }
 }
+
+/* E2-03：升变选择器棋子图标（与棋盘共用 src/games/chess/pieces.ts 单一数据源） */
+html[data-arena="match"] body.home-v2 .go-level-opts .ch-promo-opt,
+.ch-promo-opt {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  text-align: left !important;
+}
+.ch-promo-opt .ch-promo-ico {
+  width: 36px !important;
+  height: 36px !important;
+  flex: 0 0 36px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .08);
+}
+.ch-promo-opt .ch-promo-ico svg { width: 34px; height: 34px; display: block; }
