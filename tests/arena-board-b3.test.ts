@@ -11,7 +11,7 @@ import { createBoardArenaSheetItems } from '../src/shared/arena-board-shell.ts';
 const root = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.join(root, rel), 'utf8');
 const goSrc = read('src/games/go/index.ts');
-const css = read('src/styles/arena-board-stage.css');
+const css = read('src/styles/arena-stage-core.css');
 const shellSrc = read('src/shared/arena-board-shell.ts');
 const goHtml = read('games/go/index.html');
 
@@ -81,7 +81,7 @@ test('T5-B3 Loupe 布局：夹在视口内且绝不压到底部确认条', () =>
 
 test('T5-B3 Go 外壳接线：共享挂载、无 TDZ 顶部初始化、回放/数子自动隐藏 HUD/Dock', () => {
   assert.ok(goSrc.includes("from '../../shared/arena-board-shell'"));
-  assert.ok(goSrc.includes("import '../../styles/arena-board-stage.css'"));
+  assert.ok(goSrc.includes("import '../../styles/arena-stage-core.css'"));
   assert.ok(goSrc.includes('mountBoardArenaShell({'));
   // arenaShell 顶部初始化（在 boot() 之前）
   const declIdx = goSrc.indexOf('let arenaShell: ReturnType<typeof mountBoardArenaShell> | null = null;');

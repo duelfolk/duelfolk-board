@@ -5,7 +5,7 @@ import { applyMotionPref } from '../../shared/motion-pref';
 import { setArenaMode } from '../../shared/arena-mode';
 import { mountBoardArenaShell } from '../../shared/arena-board-shell';
 import '../../styles/arena-shell.css';
-import '../../styles/arena-board-stage.css';
+import '../../styles/arena-stage-core.css';
 
 applyMotionPref();
 
