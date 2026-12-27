@@ -29,6 +29,10 @@
   --arena-cta-bg-hover: #4338CA;
   --arena-cta-text: #FFFFFF;
 
+  /* E2-07 对局交互强调色「家族色」：开关 on / 选项选中描边 / tab 激活 / 焦点环同源（--brand-600 锁定不动） */
+  --arena-interactive: #4F46E5;
+  --arena-interactive-hi: #818CF8;
+
   --arena-radius-hud: 999px;
   --arena-radius-card: 24px;
   --arena-radius-sheet: 28px;

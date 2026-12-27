@@ -90,7 +90,7 @@
   background: #FFFFFF;
   transition: transform var(--arena-dur-press) var(--arena-ease-press);
 }
-.arena-sheet-item.is-on .arena-switch { background: var(--arena-accent); }
+.arena-sheet-item.is-on .arena-switch { background: var(--arena-interactive, #4F46E5); }
 .arena-sheet-item.is-on .arena-switch-knob { transform: translateX(18px); }
 
 @keyframes arena-sheet-enter {
