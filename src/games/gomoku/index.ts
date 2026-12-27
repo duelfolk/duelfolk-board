@@ -526,14 +526,15 @@ function renderHud(): void {
     return;
   }
 
-  // 引擎思考中：轮次行改显示"Engine · Thinking…"
-  // （390px 下 "Engine · White · Thinking…" 会截断 —— STATE 记录过同款坑，
-  //   所以思考态里省略执色，只留 Engine + 状态）
+  // 引擎思考中：轮次行改显示本地化「思考中…」
+  // E0-03：原实现硬编码 'You · Black' / 'Engine · White'，冷启动 navigator.language=zh/ja 时
+  // 轮次行与沉浸外壳状态胶囊均显示英文。全部复用现有词条 key（不新增 key、不动 dictVersion）。
+  // 思考态省略执色，只留「思考中…」防 390px 截断。
   const thinking = !state.over && state.aiThinking;
   const label = state.mode === 'ai'
-    ? (state.turn === 1 ? 'You · Black' : (thinking ? `Engine · ${window.t('status.thinking')}` : 'Engine · White'))
+    ? (state.turn === 1 ? window.t('bj.you_black') : (thinking ? window.t('status.thinking') : window.t('bj.engine_white')))
     : state.mode === 'pass'
-      ? (state.turn === 1 ? 'Black · P1' : 'White · P2')
+      ? (state.turn === 1 ? window.t('bj.black_p1') : window.t('bj.white_p2'))
       : (state.turn === 1 ? 'Black' : 'White');
 
   turnEl.textContent = state.over ? window.t('bi.game_over') : label;
@@ -545,8 +546,8 @@ function renderHud(): void {
 
   const lvName = state.level === 'easy' ? 'Counter' : state.level === 'medium' ? 'Attacker' : 'Punisher';
   modeVEl.textContent = state.mode === 'ai'
-    ? 'vs engine · ' + lvName
-    : state.mode === 'pass' ? 'Pass & Play' : 'Ranked online';
+    ? window.t('bi.vs_ai_prefix') + lvName
+    : state.mode === 'pass' ? window.t('bi.pass_play') : window.t('bi.online');
 
   // 棋钟
   if (state.mode === 'ranked') {
@@ -2006,6 +2007,9 @@ function applyDeepLink(): void {
 // 残留2（2026-10-05）：字典异步到位后重绘 HUD——否则 bj.you_black 等
 // 以 key 名泄漏在棋钟/轮次行上且不再更新（Vela 回归实测）。
 window.addEventListener('i18n:change', () => { try { renderHud(); } catch (e) { /* noop */ } });
+// E0-03：首次字典异步加载完成只派发 i18n:ready（i18n:change 仅 setLang 手动切换时触发）。
+// 补上 i18n:ready 监听，确保无 ?lang= 冷启动字典到达后动态 HUD 重绘为目标语言。
+window.addEventListener('i18n:ready', () => { try { renderHud(); } catch (e) { /* noop */ } });
 
 (function init(): void {
   // 裸访问 /games/gomoku/（不带 ?mode= / ?c= / ?room= / ?code=）一律回模式选择页：
