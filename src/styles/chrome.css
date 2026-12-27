@@ -439,3 +439,26 @@ body.home-v2.rail[data-shell="arcade"] #sidebar .sb-profile-btn .sb-profile-labe
     flex: 0 0 44px;
   }
 }
+
+/* E2-14: Apple HIG 非豁免触控热区 >=44x44（对齐/尺寸扩区，不放大图标字形、不改类名与 DOM） */
+body.home-v2 .topbar .logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+body.home-v2 .sb-top .logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.sf-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.sf-cross-cta {
+  box-sizing: border-box;
+  min-height: 44px;
+}
