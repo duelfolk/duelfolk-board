@@ -181,7 +181,7 @@ html[data-arena="match"] body.home-v2 .go-levelcard {
 .arena-btn:focus-visible,
 .arena-icon-btn:focus-visible,
 .arena-sheet :focus-visible {
-  outline: 2px solid var(--arena-accent);
+  outline: 2px solid var(--arena-interactive-hi, #818CF8);
   outline-offset: 2px;
 }
 .arena-btn.is-primary { background: var(--arena-cta-bg); color: var(--arena-cta-text); }

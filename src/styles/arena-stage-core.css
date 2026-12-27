@@ -253,7 +253,7 @@ html[data-arena="match"] body.home-v2 .go-rp-pos {
   font-variant-numeric: tabular-nums;
 }
 html[data-arena="match"] body.home-v2 .go-rp-range {
-  accent-color: var(--arena-accent);
+  accent-color: var(--arena-interactive, #4F46E5);
   min-height: 44px;
 }
 html[data-arena="match"] body.home-v2 .go-rp-row {
@@ -339,8 +339,8 @@ html[data-arena="match"] body.home-v2 #ch-end .go-end-line {
   color: var(--arena-text-muted) !important;
 }
 html[data-arena="match"] body.home-v2 .go-level-opt.is-cur {
-  border-color: var(--arena-accent) !important;
-  background: rgba(56, 189, 248, .12) !important;
+  border-color: var(--arena-interactive-hi, #818CF8) !important;
+  background: rgba(79, 70, 229, .2) !important;
 }
 html[data-arena="match"] body.home-v2 .go-leave-note {
   color: var(--arena-text-muted) !important;

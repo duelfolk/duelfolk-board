@@ -60,7 +60,7 @@ test('arena CSS 红线：不声明 --brand-*、不用 @layer、z-index 与 blur 
     assert.ok(Number(m[1]) <= 24, `backdrop blur 超 24px: ${m[1]}`);
   }
   assert.ok(skin.includes('[data-arena="match"] .sidebar'));
-  assert.ok(skin.includes('outline: 2px solid var(--arena-accent)'));
+  assert.ok(skin.includes('outline: 2px solid var(--arena-interactive-hi, #818CF8)'));
   const ios = stripComments(read('src/styles/arena-ios-feel.css'));
   assert.ok(ios.includes('touch-action: manipulation'));
   assert.ok(ios.includes('-webkit-user-select: text'));
