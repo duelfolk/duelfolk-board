@@ -1803,7 +1803,11 @@
     "bl_ttt_step3_t": "Tres en línea",
     "bl_ttt_step3_b": "Fila, columna o diagonal — el primero en completar tres gana.",
     "bl_ttt_step4_t": "Sube la escalera",
-    "bl_ttt_step4_b": "Cada victoria mueve tu Elo en los tres sitios Duel. Reinicio semanal para ser justo."
+    "bl_ttt_step4_b": "Cada victoria mueve tu Elo en los tres sitios Duel. Reinicio semanal para ser justo.",
+    "bl_gomoku_hero_h1_a": "Alinea cinco.",
+    "bl_gomoku_hero_h1_b": "Gana el duelo.",
+    "bl_ttt_hero_h1_a": "Tres en raya.",
+    "bl_ttt_hero_h1_b": "Toma el tablero."
   },
   "bh": {
     "bh_h2p_rules": "Reglas",
@@ -2105,7 +2109,15 @@
     "bm_go_tagline": "El tablero es el territorio.",
     "bm_reversi_tagline": "Da la vuelta. Termina con más fichas.",
     "bm_c4_tagline": "Suelta. Apila. Conecta cuatro.",
-    "bm_ttt_tagline": "Tres en línea. Toma el tablero."
+    "bm_ttt_tagline": "Tres en línea. Toma el tablero.",
+    "bm_c4_hero_h1_a": "Suelta siete.",
+    "bm_c4_hero_h1_b": "Conecta cuatro.",
+    "bm_reversi_hero_h1_a": "Voltéalos todos.",
+    "bm_reversi_hero_h1_b": "Mantén las esquinas.",
+    "bm_xiangqi_hero_h1_a": "Jaque al general.",
+    "bm_xiangqi_hero_h1_b": "Gana el duelo.",
+    "bm_checkers_hero_h1_a": "Sáltalos todos.",
+    "bm_checkers_hero_h1_b": "Corona tu rey."
   },
   "bg": {
     "bg_checkers_you_red": "TÚ · ROJO",
@@ -2577,7 +2589,9 @@
     "bg_share_copy_failed": "Error al copiar",
     "bg_share_saved": "Imagen guardada",
     "bg_share_qr_main": "Escanea o toca el enlace",
-    "bg_share_qr_sub": "Invita a un amigo a tu tablero"
+    "bg_share_qr_sub": "Invita a un amigo a tu tablero",
+    "bg_go_hero_h1_a": "Rodea las piedras.",
+    "bg_go_hero_h1_b": "Domina el tablero."
   },
   "bk": {
     "bk_blog_tag_brain": "Entrenamiento cerebral",

@@ -238,7 +238,7 @@
     "v3_desc": "Affrontez des joueurs du monde entier en temps réel — défiez vos amis ou des inconnus.",
     "title": "BoardDuel · Duels de plateau",
     "v4_desc": "Consultez classements et historique — chaque jour, de nouveaux adversaires et défis.",
-    "featured_title_suffix": "",
+    "featured_title_suffix": "Jeux",
     "v4_title": "Classement mondial",
     "tagline": "Gratuit · Sans inscription · Sans publicité",
     "tag_ai": "Entraînement IA",
@@ -1803,7 +1803,11 @@
     "bl_ttt_step3_t": "Trois en ligne",
     "bl_ttt_step3_b": "Ligne, colonne ou diagonale — le premier à trois gagne.",
     "bl_ttt_step4_t": "Montez à l’échelle",
-    "bl_ttt_step4_b": "Chaque victoire déplace votre Elo sur les trois sites Duel. Réinit. hebdomadaire équitable."
+    "bl_ttt_step4_b": "Chaque victoire déplace votre Elo sur les trois sites Duel. Réinit. hebdomadaire équitable.",
+    "bl_gomoku_hero_h1_a": "Alignez cinq.",
+    "bl_gomoku_hero_h1_b": "Gagnez le duel.",
+    "bl_ttt_hero_h1_a": "Trois en ligne.",
+    "bl_ttt_hero_h1_b": "Prends le plateau."
   },
   "bh": {
     "bh_h2p_rules": "Règles",
@@ -2105,7 +2109,15 @@
     "bm_go_tagline": "Le plateau est le territoire.",
     "bm_reversi_tagline": "Retournez le plateau. Gagnez avec le plus de pions.",
     "bm_c4_tagline": "Jetez. Empilez. Quatro d’affilée.",
-    "bm_ttt_tagline": "Trois d’affilée. Prends le plateau."
+    "bm_ttt_tagline": "Trois d’affilée. Prends le plateau.",
+    "bm_c4_hero_h1_a": "Jouez sept.",
+    "bm_c4_hero_h1_b": "Alignez quatre.",
+    "bm_reversi_hero_h1_a": "Retournez tout.",
+    "bm_reversi_hero_h1_b": "Tenez les coins.",
+    "bm_xiangqi_hero_h1_a": "Échec au général.",
+    "bm_xiangqi_hero_h1_b": "Gagnez le duel.",
+    "bm_checkers_hero_h1_a": "Saute-les tous.",
+    "bm_checkers_hero_h1_b": "Couronne ton roi."
   },
   "bg": {
     "bg_checkers_you_red": "VOUS · ROUGE",
@@ -2577,7 +2589,9 @@
     "bg_share_copy_failed": "Échec de la copie",
     "bg_share_saved": "Image enregistrée",
     "bg_share_qr_main": "Scannez ou touchez le lien",
-    "bg_share_qr_sub": "Invitez un ami à votre plateau"
+    "bg_share_qr_sub": "Invitez un ami à votre plateau",
+    "bg_go_hero_h1_a": "Encerclez les pierres.",
+    "bg_go_hero_h1_b": "Dominez le goban."
   },
   "bk": {
     "bk_blog_tag_brain": "Entraînement cérébral",

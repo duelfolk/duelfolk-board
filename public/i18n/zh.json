@@ -1800,7 +1800,11 @@
     "bl_ttt_step3_t": "三连成线",
     "bl_ttt_step3_b": "行、列或对角——先三连者赢。",
     "bl_ttt_step4_t": "晋升天梯",
-    "bl_ttt_step4_b": "每一场胜利都会影响你在三大 Duel 站的天梯。Elo 每周重置，保持公平。"
+    "bl_ttt_step4_b": "每一场胜利都会影响你在三大 Duel 站的天梯。Elo 每周重置，保持公平。",
+    "bl_gomoku_hero_h1_a": "连成五子",
+    "bl_gomoku_hero_h1_b": "赢得对决",
+    "bl_ttt_hero_h1_a": "三连成线",
+    "bl_ttt_hero_h1_b": "赢下这盘"
   },
   "bh": {
     "bh_h2p_rules": "规则",
@@ -2102,7 +2106,15 @@
     "bm_go_tagline": "棋盘即领土。",
     "bm_reversi_tagline": "翻转棋盘。终局数子多者胜。",
     "bm_c4_tagline": "落子。堆叠。连成四颗。",
-    "bm_ttt_tagline": "三子连线。占领棋盘。"
+    "bm_ttt_tagline": "三子连线。占领棋盘。",
+    "bm_c4_hero_h1_a": "落下七子",
+    "bm_c4_hero_h1_b": "连接四子",
+    "bm_reversi_hero_h1_a": "翻转全场",
+    "bm_reversi_hero_h1_b": "掌控四角",
+    "bm_xiangqi_hero_h1_a": "将军叫杀",
+    "bm_xiangqi_hero_h1_b": "赢下对决",
+    "bm_checkers_hero_h1_a": "连跳吃子",
+    "bm_checkers_hero_h1_b": "加冕成王"
   },
   "bg": {
     "bg_checkers_you_red": "你 · 红方",
@@ -2575,7 +2587,9 @@
     "bg_share_copy_failed": "复制失败",
     "bg_share_saved": "图片已保存",
     "bg_share_qr_main": "扫码或点链接",
-    "bg_share_qr_sub": "邀请好友来你的棋盘"
+    "bg_share_qr_sub": "邀请好友来你的棋盘",
+    "bg_go_hero_h1_a": "围住棋子",
+    "bg_go_hero_h1_b": "占据整盘"
   },
   "bk": {
     "bk_blog_tag_brain": "脑力训练",
