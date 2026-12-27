@@ -7,7 +7,7 @@ import { setArenaMode } from '../../shared/arena-mode';
 import { mountArenaShell, type ArenaSheetItem } from '../../shared/arena-match';
 import { createBoardCapabilitySheetItems } from '../../shared/arena-board-shell';
 import '../../styles/arena-shell.css';
-import '../../styles/arena-stage.css';
+import '../../styles/arena-stage-core.css';
 
 applyMotionPref();
 /**

@@ -95,10 +95,10 @@ for (const spec of GAMES) {
   test(`T5-B1 ${spec.g} 入口挂载共享外壳并保留特有控制与弹层 DOM 契约`, () => {
     const src = read(`src/games/${spec.g}/index.ts`);
     const html = read(`games/${spec.g}/index.html`);
-    for (const css of ['arena-tokens.css', 'arena-skin.css', 'arena-ios-feel.css', 'arena-shell.css', 'arena-board-stage.css']) {
+    for (const css of ['arena-tokens.css', 'arena-skin.css', 'arena-ios-feel.css', 'arena-shell.css', 'arena-stage-core.css']) {
       assert.ok(src.includes(css), `${spec.g} 缺少样式导入 ${css}`);
     }
-    assert.ok(!src.includes('arena-stage.css'), `${spec.g} 不应直接套用 Chess 专属 arena-stage.css`);
+    assert.ok(!src.includes('arena-board-stage.css'), `${spec.g} 应直接引用共享 arena-stage-core.css 而非旧 shim`);
     assert.ok(src.includes('applyMotionPref()'), `${spec.g} 未初始化 motion-pref`);
     assert.ok(src.includes('mountBoardArenaShell({'), `${spec.g} 未调用 mountBoardArenaShell`);
     assert.ok(src.includes('setArenaMode(null, document, window)'), `${spec.g} 退出未清理 data-arena`);
@@ -115,8 +115,8 @@ for (const spec of GAMES) {
   });
 }
 
-test('T5-B1 arena-board-stage.css 安全约束：无 @layer/--brand-*、不整层隐藏 .bd-side、display 覆盖带 :not([hidden])', () => {
-  const css = stripCssComments(read('src/styles/arena-board-stage.css'));
+test('E2-02 arena-stage-core.css 安全约束（B1）：无 @layer/--brand-*、不整层隐藏 .bd-side、display 覆盖带 :not([hidden])', () => {
+  const css = stripCssComments(read('src/styles/arena-stage-core.css'));
   assert.ok(!/@layer\b/.test(css));
   assert.ok(!/--brand-(?:50|100|200|300|400|500|600|700|800|900)\s*:/.test(css));
   assert.ok(!/\.bd-side\s*\{\s*display:\s*none/.test(css), '禁止整层隐藏 .bd-side');

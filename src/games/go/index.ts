@@ -6,7 +6,7 @@ import { setArenaMode } from '../../shared/arena-mode';
 import { mountBoardArenaShell } from '../../shared/arena-board-shell';
 import type { ArenaSheetItem } from '../../shared/arena-match';
 import '../../styles/arena-shell.css';
-import '../../styles/arena-board-stage.css';
+import '../../styles/arena-stage-core.css';
 import {
   resolveGoTarget, clientToGoView, goIntersectionViewXY, nudgeGoTarget,
   computeLoupePlacement, GO_VIEW_SIZE, type NudgeDir,

@@ -51,8 +51,8 @@ test('arena 外壳图标键全部存在（Dock 与 Sheet 引用的 icon 均在�
   }
 });
 
-test('arena-stage.css 安全约束：绝不整层隐藏 .bd-side，display 覆盖带 :not([hidden])，锁文件 0 改动', () => {
-  const css = stripCssComments(read('src/styles/arena-stage.css'));
+test('arena-stage-core.css 安全约束：绝不整层隐藏 .bd-side，display 覆盖带 :not([hidden])，锁文件 0 改动', () => {
+  const css = stripCssComments(read('src/styles/arena-stage-core.css'));
   assert.ok(!/@layer\b/.test(css));
   assert.ok(!/--brand-(?:50|100|200|300|400|500|600|700|800|900)\s*:/.test(css));
 
@@ -87,7 +87,7 @@ test('T3 i18n：arena.* 键在 6 语言字典齐全，全站 HTML dictVersion �
   // 校验 chess 页面源码已挂载外壳且不再直接 Esc 退局
   const chessSrc = read('src/games/chess/index.ts');
   assert.ok(chessSrc.includes("mountArenaShell("));
-  assert.ok(chessSrc.includes("arena-stage.css"));
+  assert.ok(chessSrc.includes("arena-stage-core.css"));
   assert.ok(chessSrc.includes('setArenaMode(null, document, window)'));
 });
 
