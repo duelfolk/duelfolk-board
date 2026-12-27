@@ -35,6 +35,7 @@ import {
   initialState, cloneState, legalMoves, applyMove, bestMove, inCheck,
   type GameState as CS, type Side as CSide, type Move as CMove, type Piece as CPiece,
 } from './engine';
+import { pieceInnerSvg, pieceInlineSvg, type PieceType } from './pieces';
 import {
   enterRoom, sendWs, inviteCode, clearInviteParam,
   isMoveRejected, stateBody, roomLiveFromState, opponentNameFromState,
@@ -61,15 +62,7 @@ const SLOT = 540;
 const PAD = 16;
 const CELL = (SLOT - 2 * PAD) / 8;
 
-/* 棋子 SVG（白=W、黑=B；svg viewBox 0 0 40 40） */
-const PIECE_G: Record<string, string> = {
-  K: '<path d="M11.5 8.5h4.6v3.6h2.7V8.5h2.4v3.6h2.7V8.5h4.6V17h-17zM14.5 17h11l2 21.5h-15zM10.5 38.5h19v3.5h-19z"/>',
-  Q: '<path d="M11.5 17.5 13 8l4.5 6L20 6.5 22.5 14 27 8l1.5 9.5zM13 20.5h14l2.5 18h-19zM10.5 38.5h19v3.5h-19z"/>',
-  R: '<path d="M11.5 8.5h4.6v3.6h2.7V8.5h2.4v3.6h2.7V8.5h4.6V17h-17zM14.5 17h11l2 21.5h-15zM10.5 38.5h19v3.5h-19z"/>',
-  B: '<path d="M11.5 17.5l3.5-9.5h10l3.5 9.5zM13 20.5h14l2.5 18h-19zM10.5 38.5h19v3.5h-19z"/>',
-  N: '<path d="M22 8l-3-3-3 3 3 3v6l-5 5 1 2h17l1-2-5-5V8l3-3-3-3-3 3zM14.5 26h11v12.5h-11zM10.5 38.5h19v3.5h-19z"/>',
-  P: '<path d="M19.5 17l-3-3-3 3 3 3v8h-4l-1 8.5h14l-1-8.5h-4v-8zM10.5 38.5h19v3.5h-19z"/>',
-};
+/* 棋子 SVG 图形唯一数据源见 ./pieces.ts（E2-03 统一 viewBox 0 0 45 45，棋盘/升变器共用） */
 
 /* ======================
  * DOM 引用
@@ -331,31 +324,21 @@ function viewBoard(moves: CMove[], reviewAt: number | null): { gs: CS; lastMove:
 let animPrevBoard: string[] | null = null;
 
 function pieceSvg(p: CPiece, sq: number, animCls = '', delayStyle = ''): string {
-  const kind = p.toLowerCase();
-  if (kind === '.') return '';
+  const code = p.toLowerCase();
+  if (code === '.') return '';
+  const kind = code.toUpperCase() as PieceType;
+  const isWhite = p === p.toUpperCase();
   const [x, y] = squareXY(sq);
   const cx = PAD + x * CELL + CELL / 2;
   const cy = PAD + y * CELL + CELL / 2;
-  const isWhite = p === p.toUpperCase();
-  const body = isWhite ? 'var(--ch-w-body, #FFFFFF)' : 'var(--ch-b-body, #1E1B39)';
-  const edge = isWhite ? 'var(--ch-w-edge, #1E1B39)' : 'var(--ch-b-edge, #7C8B95)';
-  const glyph = PIECE_G[kind.toUpperCase()].replace(/stroke="#0A0F14"/g, `stroke="${edge}"`);
-  const w = CELL * 0.74;
-  const ox = cx - w / 2, oy = cy - w / 2;
-  // 🔴 动画类必须挂**内层** g（2026-10-25 P0 修复）：.bd-anim-place 的 keyframes
-  //    动画 CSS transform:scale()，而 SVG 的 transform 属性是优先级最低的
-  //    presentation attribute —— CSS 动画（fill-mode:both，终态 scale(1)）会
-  //    **整体覆盖**外层的 translate(ox oy) scale(w/40)，棋子被渲染到 SVG 原点
-  //    且尺寸错，直到下一次重渲染才恢复。线上实测（duel 双 Tab + AI 单机）：
-  //    走子后 3.2s 该棋子 getCTM 仍是 [0,0]，属性却写着 translate(151 151)；
-  //    联机时对手屏幕每手都肉眼可见一颗棋子钉在棋盘左上角。
-  //    内层 g 上的 CSS transform 只**叠加**在外层定位变换之上；弹出原点由
-  //    现有 .bd-anim-place 规则的 transform-box:fill-box + center 提供
-  //    （styles/boardduel.css），以棋子自身 bbox 中心缩放。其余 7 款棋子用
-  //    cx/cy 定位，终态 scale(1) 是恒等变换，无此问题。
-  return `<g class="ch-piece" transform="translate(${ox} ${oy}) scale(${w / 40})" fill="${body}" pointer-events="none">`
+  // 统一 viewBox 45×45（scale=CELL/45）；外盒恰占一格居中，K/Q/R 图形宽度为 36/45=80% 格宽（78–84% 区间）。
+  const scale = CELL / 45;
+  const ox = cx - CELL / 2, oy = cy - CELL / 2;
+  // 🔴 动画类必须挂内层 g（2026-10-25 P0 修复）：CSS scale() 动画会覆盖外层 transform 属性，
+  //    内层叠加 transform 不会把棋子钉到棋盘左上角。棋形全部来自 ./pieces 单一数据源。
+  return `<g class="ch-piece" data-piece="${kind}" transform="translate(${ox} ${oy}) scale(${scale})" pointer-events="none">`
     + `<g class="ch-anim${animCls}"${delayStyle}>`
-    + `<g stroke="${edge}" stroke-width="1.1" stroke-linejoin="round" fill="${body}">${glyph}</g>`
+    + pieceInnerSvg(kind, isWhite ? 'w' : 'b')
     + '</g></g>';
 }
 
@@ -475,8 +458,15 @@ function render(): void {
 
 /** 兵升变选择器。关掉时恢复棋盘可点，避免弹层开着时还能落子。 */
 let promoCands: CMove[] = [];
+function paintPromoIcons(side: 'w' | 'b'): void {
+  promoOpts.querySelectorAll<HTMLElement>('[data-promo-ico]').forEach((slot) => {
+    const kind = (slot.dataset.promoIco || 'Q').toUpperCase() as PieceType;
+    slot.innerHTML = pieceInlineSvg(kind, side, 'ch-promo-svg');
+  });
+}
 
 function openPromoPicker(cands: CMove[]): void {
+  paintPromoIcons(String(state.gs.turn).toLowerCase() === 'w' ? 'w' : 'b');
   promoCands = cands;
   promoCard.hidden = false;
   state.promoOpen = true;
@@ -1001,6 +991,7 @@ backLobbyBtn.addEventListener('click', exitMatchToLobby);
 /* ======================
  * 兵升变选择器
  * ====================== */
+paintPromoIcons('w');
 promoClose.addEventListener('click', closePromoPicker);
 // 点遮罩空白处取消；四个选项点完即落子
 promoCard.addEventListener('click', (e) => { if (e.target === promoCard) closePromoPicker(); });
