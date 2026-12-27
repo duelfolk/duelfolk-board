@@ -1802,7 +1802,11 @@
     "bl_ttt_step3_t": "Three in a row",
     "bl_ttt_step3_b": "Row, column or diagonal — first side to three wins.",
     "bl_ttt_step4_t": "Climb the ladder",
-    "bl_ttt_step4_b": "Every win moves your Elo across all three Duel sites. Weekly reset keeps it honest."
+    "bl_ttt_step4_b": "Every win moves your Elo across all three Duel sites. Weekly reset keeps it honest.",
+    "bl_gomoku_hero_h1_a": "Line up five.",
+    "bl_gomoku_hero_h1_b": "Win the duel.",
+    "bl_ttt_hero_h1_a": "Three in a row.",
+    "bl_ttt_hero_h1_b": "Take the board."
   },
   "bh": {
     "bh_h2p_rules": "Rules",
@@ -2104,7 +2108,15 @@
     "bm_go_tagline": "The board is the territory.",
     "bm_reversi_tagline": "Flip the board. End with the most discs.",
     "bm_c4_tagline": "Drop. Stack. Connect four.",
-    "bm_ttt_tagline": "Three in a row. Take the board."
+    "bm_ttt_tagline": "Three in a row. Take the board.",
+    "bm_c4_hero_h1_a": "Drop seven.",
+    "bm_c4_hero_h1_b": "Connect four.",
+    "bm_reversi_hero_h1_a": "Flip them all.",
+    "bm_reversi_hero_h1_b": "Hold the corners.",
+    "bm_xiangqi_hero_h1_a": "Check the general.",
+    "bm_xiangqi_hero_h1_b": "Win the duel.",
+    "bm_checkers_hero_h1_a": "Hop them all.",
+    "bm_checkers_hero_h1_b": "Crown your king."
   },
   "bg": {
     "bg_checkers_you_red": "YOU · RED",
@@ -2577,7 +2589,9 @@
     "bg_share_copy_failed": "Copy failed",
     "bg_share_saved": "Image saved",
     "bg_share_qr_main": "Scan or tap the link",
-    "bg_share_qr_sub": "Invite a friend to your board"
+    "bg_share_qr_sub": "Invite a friend to your board",
+    "bg_go_hero_h1_a": "Surround the stones.",
+    "bg_go_hero_h1_b": "Own the board."
   },
   "bk": {
     "bk_blog_tag_brain": "Brain Training",

@@ -1802,7 +1802,11 @@
     "bl_ttt_step3_t": "三つ並び",
     "bl_ttt_step3_b": "横・縦・斜め — 先に三つ並べた方が勝ち。",
     "bl_ttt_step4_t": "ラダーを登る",
-    "bl_ttt_step4_b": "勝利ごとに三大 Duel サイトの Elo が変動。週次リセットで公正。"
+    "bl_ttt_step4_b": "勝利ごとに三大 Duel サイトの Elo が変動。週次リセットで公正。",
+    "bl_gomoku_hero_h1_a": "五つ並べ",
+    "bl_gomoku_hero_h1_b": "対決を制す。",
+    "bl_ttt_hero_h1_a": "三つ並べ",
+    "bl_ttt_hero_h1_b": "盤面を奪え"
   },
   "bh": {
     "bh_h2p_rules": "ルール",
@@ -2104,7 +2108,15 @@
     "bm_go_tagline": "盤が領土である。",
     "bm_reversi_tagline": "盤を裏返す。最も多くの駒で終える。",
     "bm_c4_tagline": "落とし、積み、四つを繋げ。",
-    "bm_ttt_tagline": "三つ並び、盤を制す。"
+    "bm_ttt_tagline": "三つ並び、盤を制す。",
+    "bm_c4_hero_h1_a": "七つ落とす。",
+    "bm_c4_hero_h1_b": "四つを繋ぐ。",
+    "bm_reversi_hero_h1_a": "全部裏返せ。",
+    "bm_reversi_hero_h1_b": "角を制圧せよ。",
+    "bm_xiangqi_hero_h1_a": "将を討て。",
+    "bm_xiangqi_hero_h1_b": "対決を制せ。",
+    "bm_checkers_hero_h1_a": "駒を飛び越え",
+    "bm_checkers_hero_h1_b": "キングに戴冠"
   },
   "bg": {
     "bg_checkers_you_red": "あなた · 赤",
@@ -2576,7 +2588,9 @@
     "bg_share_copy_failed": "コピーに失敗しました",
     "bg_share_saved": "画像を保存しました",
     "bg_share_qr_main": "QRスキャンかリンクをタップ",
-    "bg_share_qr_sub": "友人をボードに招待しよう"
+    "bg_share_qr_sub": "友人をボードに招待しよう",
+    "bg_go_hero_h1_a": "石を囲む。",
+    "bg_go_hero_h1_b": "盤面を制す。"
   },
   "bk": {
     "bk_blog_tag_brain": "脳トレ",

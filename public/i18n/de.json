@@ -238,7 +238,7 @@
     "v3_desc": "Echtzeit-Matchmaking mit Spielern weltweit — fordere Freunde oder Fremdeheraus.",
     "title": "BoardDuel · Brettspiel-Duelle",
     "v4_desc": "Sieh Bestenliste und Spielverlauf — jeden Tag neue Gegner und Herausforderungen.",
-    "featured_title_suffix": "",
+    "featured_title_suffix": "Spiele",
     "v4_title": "Globales Ranking",
     "tagline": "Kostenlos · Ohne Anmeldung · Keine Werbung",
     "tag_ai": "KI-Training",
@@ -1803,7 +1803,11 @@
     "bl_ttt_step3_t": "Drei in einer Reihe",
     "bl_ttt_step3_b": "Reihe, Spalte oder Diagonale – wer zuerst drei hat, gewinnt.",
     "bl_ttt_step4_t": "Leiter erklimmen",
-    "bl_ttt_step4_b": "Jeder Sieg bewegt dein Elo auf allen drei Duel-Seiten. Wöchentlicher Reset für Fairness."
+    "bl_ttt_step4_b": "Jeder Sieg bewegt dein Elo auf allen drei Duel-Seiten. Wöchentlicher Reset für Fairness.",
+    "bl_gomoku_hero_h1_a": "Fünf in einer Reihe.",
+    "bl_gomoku_hero_h1_b": "Gewinne das Duell.",
+    "bl_ttt_hero_h1_a": "Drei in einer Reihe.",
+    "bl_ttt_hero_h1_b": "Nimm das Brett."
   },
   "bh": {
     "bh_h2p_rules": "Regeln",
@@ -2105,7 +2109,15 @@
     "bm_go_tagline": "Das Brett ist das Territorium.",
     "bm_reversi_tagline": "Das Brett umdrehen. Mit meisten Scheiben gewinnen.",
     "bm_c4_tagline": "Werfen. Stapeln. Vier verbinden.",
-    "bm_ttt_tagline": "Drei in einer Reihe. Nimm das Brett."
+    "bm_ttt_tagline": "Drei in einer Reihe. Nimm das Brett.",
+    "bm_c4_hero_h1_a": "Lass sieben fallen.",
+    "bm_c4_hero_h1_b": "Verbinde vier.",
+    "bm_reversi_hero_h1_a": "Kippe alles.",
+    "bm_reversi_hero_h1_b": "Halte die Ecken.",
+    "bm_xiangqi_hero_h1_a": "Schach dem General.",
+    "bm_xiangqi_hero_h1_b": "Gewinne das Duell.",
+    "bm_checkers_hero_h1_a": "Spring sie alle.",
+    "bm_checkers_hero_h1_b": "Kröne deinen König."
   },
   "bg": {
     "bg_checkers_you_red": "DU · ROT",
@@ -2577,7 +2589,9 @@
     "bg_share_copy_failed": "Kopieren fehlgeschlagen",
     "bg_share_saved": "Bild gespeichert",
     "bg_share_qr_main": "Code scannen oder Link antippen",
-    "bg_share_qr_sub": "Lade einen Freund zu deinem Brett ein"
+    "bg_share_qr_sub": "Lade einen Freund zu deinem Brett ein",
+    "bg_go_hero_h1_a": "Umschlinge die Steine.",
+    "bg_go_hero_h1_b": "Beherrsche das Brett."
   },
   "bk": {
     "bk_blog_tag_brain": "Gehirntraining",
