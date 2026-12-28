@@ -18,8 +18,8 @@ test('G2-1: 首页与 8 个游戏大厅页脚均有带 UTM 的互导卡片', () 
     const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
     assert.ok(html.includes('class="sf-cross"'), `${f} 缺 sf-cross 卡片`);
     assert.ok(html.includes('90-second brain break'), `${f} 缺卡片文案`);
-    assert.ok(html.includes('class="sf-cross-cta" href="https://www.memoryduel.com/play/?' + UTM + '"'), `${f} 卡片 CTA 缺 UTM`);
-    assert.ok(html.includes('class="sf-item" href="https://www.memoryduel.com/play/?' + UTM + '"'), `${f} 页脚站点链接缺 UTM`);
+    assert.ok(html.includes('class="sf-cross-cta" href="https://www.memoryduel.com/?' + UTM + '"'), `${f} 卡片 CTA 缺 UTM`);
+    assert.ok(html.includes('class="sf-item" href="https://www.memoryduel.com/?' + UTM + '"'), `${f} 页脚站点链接缺 UTM`);
   }
 });
 

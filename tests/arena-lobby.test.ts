@@ -33,7 +33,7 @@ test('T4: 9 张自托管海报存在且符合字节预算', () => {
 test('T4: 首页海报化保留 sf-cross / UTM / sb-theme / theme-color / link 契约', () => {
   const html = read('index.html');
   assert.ok(html.includes('class="sf-cross"'));
-  assert.ok(html.includes('class="sf-cross-cta" href="https://www.memoryduel.com/play/?utm_source=boardduel&amp;utm_medium=cross_site&amp;utm_campaign=g2_cross_site"'));
+  assert.ok(html.includes('class="sf-cross-cta" href="https://www.memoryduel.com/?utm_source=boardduel&amp;utm_medium=cross_site&amp;utm_campaign=g2_cross_site"'));
   assert.ok(html.includes('class="sb-theme"'));
   assert.ok(html.includes('<meta name="theme-color" content="#F4F5F9">'));
   for (const href of ['/src/styles/tokens.css', '/src/styles/chrome.css', '/src/styles/home-papergames.css']) {
@@ -57,7 +57,7 @@ test('T4: 首页海报化保留 sf-cross / UTM / sb-theme / theme-color / link �
 test('T4: Chess 大厅海报化与模式卡/跨站契约保留', () => {
   const html = read('games/chess/lobby/index.html');
   assert.ok(html.includes('class="sf-cross"'));
-  assert.ok(html.includes('class="sf-cross-cta" href="https://www.memoryduel.com/play/?utm_source=boardduel&amp;utm_medium=cross_site&amp;utm_campaign=g2_cross_site"'));
+  assert.ok(html.includes('class="sf-cross-cta" href="https://www.memoryduel.com/?utm_source=boardduel&amp;utm_medium=cross_site&amp;utm_campaign=g2_cross_site"'));
   assert.ok(html.includes('class="sb-theme"'));
   assert.ok(html.includes('<meta name="theme-color" content="#F4F5F9"'));
   assert.ok(html.includes('class="g-hero arena-ghero"'));
