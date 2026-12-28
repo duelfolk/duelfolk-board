@@ -347,7 +347,7 @@ function renderClockHud(): void {
  * 按服务端下发的着法历史重放恢复棋盘（刷新/重连后用）。
  * 着法格式 {i:格号}；onlineMyTurn 按 filledCount 推回合，重放后自动对回来。
  */
-function rebuildFromServer(moves: { i?: unknown }[]): void {
+function rebuildFromServer(moves: { i?: unknown; by?: unknown }[]): void {
   cancelAiMove();
   const board = emptyBoard();
   const replayed: number[] = [];
@@ -356,15 +356,19 @@ function rebuildFromServer(moves: { i?: unknown }[]): void {
     const i = typeof m.i === 'number' ? m.i : Number(m.i);
     if (!Number.isInteger(i) || i < 0 || i > 8) continue;
     if (board[i] !== 0) continue;
-    board[i] = player;
+    // E7-04：棋子颜色以权威 by（座位号 0=X/1=O）为准，与实时 handleWs 的 by+1 完全一致；
+    // 仅对没有 by 字段的老历史回退到按顺序交替，杜绝刷新前后 X/O 互换。
+    const by = m && typeof m.by === 'number' && (m.by === 0 || m.by === 1) ? m.by : null;
+    const cellPlayer = (by !== null ? by + 1 : player) as TPlayer;
+    board[i] = cellPlayer;
     replayed.push(i);
-    player = (player === 1 ? 2 : 1);
+    player = (cellPlayer === 1 ? 2 : 1);
   }
   state.board = board;
   state.moves = replayed;
   state.history = [];
   state.player = player;
-  state.over = false;
+  state.over = checkWinner(board).winner !== 0;
   state.reviewAt = null;
   state.sawGameOver = false;
   resetReplayUI();
@@ -379,7 +383,7 @@ function applyServerMoves(m: OnlineMsg): void {
   // 不按本地着法数设闸：服务端中继历史才是权威，且 rebuildFromServer 是 moves 的纯函数、
   // 重复执行结果一致。反倒是本地着法数会骗人 —— 自己刚走一手还没同步完时，
   // 本地比服务端多一手，若据此跳过重放就会保留一个与对手不一致的局面。
-  rebuildFromServer(mv as { i?: unknown }[]);
+  rebuildFromServer(mv as { i?: unknown; by?: unknown }[]);
 }
 
 function placeLocal(i: number, p: TPlayer): void {
@@ -412,6 +416,13 @@ function pushHistory(): void {
   state.history.push({ board: cloneBoard(state.board), player: state.player });
 }
 
+/* E7-04：联机自然终局主动上报服务端收局（只报一次；go 不走此协议） */
+let naturalOverClaimed = false;
+function reportOnlineNaturalOver(winnerIdx: 0 | 1 | 'draw'): void {
+  if (state.mode !== 'online' || naturalOverClaimed || state.sawGameOver || !state.ws) return;
+  naturalOverClaimed = true;
+  sendWs(state as OnlineState, { type: 'claim_over', winnerIdx });
+}
 function afterMove(): void {
   const { winner } = checkWinner(state.board);
   // 🔴 2026-10-23 P0 修复：checkWinner 的 winner===3 是「满盘无三连」的和棋，
@@ -422,6 +433,7 @@ function afterMove(): void {
     state.over = true;
     stopTimer(state.timer);
     render();
+    reportOnlineNaturalOver('draw');
     finishDraw();
     return;
   }
@@ -429,6 +441,7 @@ function afterMove(): void {
     state.over = true;
     stopTimer(state.timer);
     render();
+    reportOnlineNaturalOver(winner === 1 ? 0 : 1);
     finish(winner as TPlayer);
     return;
   }
@@ -861,6 +874,7 @@ function newGame(): void {
   state.moves = [];
   state.aiThinking = false;
   state.sawGameOver = false;
+  naturalOverClaimed = false;
   // 联机：对手没进房时不启钟（2026-10-06）。由 applyRoomState 在 start 到达时再启动。
   if (state.mode !== 'online' || state.roomLive) {
     startTimer(state.timer, (ms) => { clockMeTime.textContent = fmtClock(ms); });
@@ -926,9 +940,16 @@ function handleWs(msg: OnlineMsg): void {
     } else {
       // 🔴 判胜负必须先确认 winner 非 null：[null !== myIdx] 会把双方同时显示成失败。
       const iLost = (typeof go.winner === 'number' && state.myIdx !== null) ? go.winner !== state.myIdx : false;
-      endVerdict.textContent = iLost ? window.t('bj.you_resigned') : window.t('bj.opp_resigned');
+      const resigned = go.reason === 'resign';
+      endVerdict.textContent = resigned
+  ? (iLost ? window.t('bj.you_resigned') : window.t('bj.opp_resigned'))
+  : (iLost ? window.t('bi.you_lose') : window.t('bi.you_win'));
       endVerdict.className = 'go-end-verdict ' + (iLost ? 'is-loss' : 'is-win');
-      endLine.textContent = go.reason === 'opponent_left' ? window.t('bj.opp_left') : window.t('bj.by_resignation');
+      endLine.textContent =
+  go.reason === 'timeout' ? window.t('match.timeout')
+  : go.reason === 'opponent_left' ? window.t('bj.opp_left')
+  : resigned ? window.t('bj.by_resignation')
+  : window.t('bj.natural_over');
     }
     render();
     scheduleEndScreen();

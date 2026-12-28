@@ -494,12 +494,21 @@ function rebuildArbiter(): void {
   state.arb = a;
 }
 
+/* E7-04：联机自然终局主动上报服务端收局（只报一次；go 不走此协议） */
+let naturalOverClaimed = false;
+function reportOnlineNaturalOver(winnerIdx: 0 | 1 | 'draw'): void {
+  if (state.mode !== 'online' || naturalOverClaimed || state.sawGameOver || !state.ws) return;
+  naturalOverClaimed = true;
+  sendWs(state as OnlineState, { type: 'claim_over', winnerIdx });
+}
 function afterMove(): void {
   const over = isOver(state.gs.board, state.gs.side);
   if (over.over) {
     state.over = true;
     stopTimer(state.timer);
     render();
+    // 座位0执红(1)、座位1执黑(-1)
+    reportOnlineNaturalOver(over.winner === 0 ? 'draw' : (over.winner === 1 ? 0 : 1));
     finish(over.winner);
     return;
   }
@@ -510,6 +519,7 @@ function afterMove(): void {
     stopTimer(state.timer);
     render();
     if (v.reason === 'perpetual_check') toast(window.t('bg.bg_xq_perp_check'));
+    reportOnlineNaturalOver(v.loser ? (-v.loser === 1 ? 0 : 1) : 'draw');
     finish(v.loser ? ((-v.loser) as Side) : 0);
     return;
   }
@@ -923,6 +933,7 @@ function newGame(): void {
   state.arb = newArbiter();
   state.aiThinking = false;
   state.sawGameOver = false;
+  naturalOverClaimed = false;
   // 联机：对手没进房时不启钟（2026-10-06）。由 applyRoomState 在 start 到达时再启动。
   if (state.mode !== 'online' || state.roomLive) {
     startTimer(state.timer, (ms) => { clockMeTime.textContent = fmtClock(ms); });
@@ -975,9 +986,16 @@ function handleWs(msg: OnlineMsg): void {
     } else {
       // 🔴 判胜负必须先确认 winner 非 null：[null !== myIdx] 会把双方同时显示成失败。
       const iLost = (typeof go.winner === 'number' && state.myIdx !== null) ? go.winner !== state.myIdx : false;
-      endVerdict.textContent = iLost ? window.t('bj.you_resigned') : window.t('bj.opp_resigned');
+      const resigned = go.reason === 'resign';
+      endVerdict.textContent = resigned
+  ? (iLost ? window.t('bj.you_resigned') : window.t('bj.opp_resigned'))
+  : (iLost ? window.t('bi.you_lose') : window.t('bi.you_win'));
       endVerdict.className = 'go-end-verdict ' + (iLost ? 'is-loss' : 'is-win');
-      endLine.textContent = go.reason === 'opponent_left' ? window.t('bj.opp_left') : window.t('bj.by_resignation');
+      endLine.textContent =
+  go.reason === 'timeout' ? window.t('match.timeout')
+  : go.reason === 'opponent_left' ? window.t('bj.opp_left')
+  : resigned ? window.t('bj.by_resignation')
+  : window.t('bj.natural_over');
     }
     render();
     scheduleEndScreen();
