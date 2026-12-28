@@ -611,6 +611,13 @@ function doMove(m: CMove): void {
   afterMove();
 }
 
+/* E7-04：联机自然终局主动上报服务端收局（只报一次；go 不走此协议） */
+let naturalOverClaimed = false;
+function reportOnlineNaturalOver(winnerIdx: 0 | 1 | 'draw'): void {
+  if (state.mode !== 'online' || naturalOverClaimed || state.sawGameOver || !state.ws) return;
+  naturalOverClaimed = true;
+  sendWs(state as OnlineState, { type: 'claim_over', winnerIdx });
+}
 function afterMove(): void {
   const moves = legalMoves(state.gs);
   if (moves.length === 0) {
@@ -625,16 +632,19 @@ function afterMove(): void {
     state.over = true;
     stopTimer(state.timer);
     render();
+    // 座位0执白(w)、座位1执黑(b)；checkmate 时 gs.turn 为被将死方，胜方为其对方
+    reportOnlineNaturalOver(state.result === 'checkmate' ? (state.gs.turn === 'w' ? 1 : 0) : 'draw');
     finish();
     return;
   }
-  // 走棋中也可触发 50-move / 三次重复 / 子力不足 判和（不等到无合法着法）
+  // 走棋中也可触发 50-move / 三次重复 / 子力不足 判和（联机同样生效，不再只限单机）
   const autoReason = autoDrawReason(state.gs, state.history);
-  if (autoReason && state.mode !== 'online') {
+  if (autoReason) {
     state.result = autoReason;
     state.over = true;
     stopTimer(state.timer);
     render();
+    reportOnlineNaturalOver('draw');
     finish();
     return;
   }
@@ -1087,6 +1097,7 @@ function newGame(): void {
   state.moves = [];
   state.aiThinking = false;
   state.sawGameOver = false;
+  naturalOverClaimed = false;
   // 联机：对手没进房时不启钟（2026-10-06）。由 applyRoomState 在 start 到达时再启动。
   if (state.mode !== 'online' || state.roomLive) {
     startTimer(state.timer, (ms) => { clockMeTime.textContent = fmtClock(ms); });
@@ -1124,6 +1135,7 @@ function handleWs(msg: OnlineMsg): void {
         promo: msg.promotion as CPiece | undefined,
       };
       state.history.push(cloneState(state.gs));
+      state.moves.push(m);
       applyMove(state.gs, m);
       state.lastMove = m;
       state.selected = -1;
@@ -1155,9 +1167,16 @@ function handleWs(msg: OnlineMsg): void {
     } else {
       // 🔴 判胜负必须先确认 winner 非 null：[null !== myIdx] 会把双方同时显示成失败。
       const iLost = (typeof go.winner === 'number' && state.myIdx !== null) ? go.winner !== state.myIdx : false;
-      endVerdict.textContent = iLost ? window.t('bj.you_resigned') : window.t('bj.opp_resigned');
+      const resigned = go.reason === 'resign';
+      endVerdict.textContent = resigned
+  ? (iLost ? window.t('bj.you_resigned') : window.t('bj.opp_resigned'))
+  : (iLost ? window.t('bi.you_lose') : window.t('bi.you_win'));
       endVerdict.className = 'go-end-verdict ' + (iLost ? 'is-loss' : 'is-win');
-      endLine.textContent = go.reason === 'opponent_left' ? window.t('bj.opp_left') : window.t('bj.by_resignation');
+      endLine.textContent =
+  go.reason === 'timeout' ? window.t('match.timeout')
+  : go.reason === 'opponent_left' ? window.t('bj.opp_left')
+  : resigned ? window.t('bj.by_resignation')
+  : window.t('bj.natural_over');
     }
     render();
     scheduleEndScreen();

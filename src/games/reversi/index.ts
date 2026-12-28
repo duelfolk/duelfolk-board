@@ -822,6 +822,7 @@ function newGame(): void {
   state.moves = [];
   state.aiThinking = false;
   state.sawGameOver = false;
+  lastAutoPassSig = '';
   // 联机：对手没进房时不启钟（2026-10-06）。由 applyRoomState 在 start 到达时再启动。
   if (state.mode !== 'online' || state.roomLive) {
     startTimer(state.timer, (ms) => { clockMeTime.textContent = fmtClock(ms); });
@@ -858,11 +859,16 @@ function leaveRoom(): void {
   state.myIdx = null;
 }
 
+let lastAutoPassSig = '';
 function maybeAutoPass(): void {
   if (state.mode !== 'online' || state.myIdx === null || state.over) return;
   // 本方颜色按座位推（seat0=黑/seat1=白），不是 myIdx+1
   const me = seatColor(state.myIdx);
   if (state.player === me && legalMoves(state.board, me).length === 0) {
+    // 同一权威盘面同一回合只自动发一次 pass，防 state/connect 连触造成重复 pass 乒乓
+    const sig = me + ':' + state.player + ':' + state.board.join(',');
+    if (sig === lastAutoPassSig) return;
+    lastAutoPassSig = sig;
     sendWs(state as OnlineState, { type: 'pass' });
   }
 }
@@ -880,9 +886,10 @@ function handleWs(msg: OnlineMsg): void {
     const by = typeof msg.by === 'number' ? msg.by : -1;
     if (by >= 0 && by !== state.myIdx) playSfx('place');
   } else if (t === 'pass_notify') {
-    state.player = state.player === 1 ? 2 : 1;
+    // E7-04：不再自行翻转 state.player。服务端 doPass 先广播 pass_notify 再 broadcastState，
+    // 且 pass_notify 是全员广播（发起方也会收到），本地翻转会导致回合多翻一次；
+    // 棋盘与 turn 统一等紧随的权威 state（onState → applyServerBoard + applyRoomState + maybeAutoPass）。
     render();
-    maybeAutoPass();
   } else if (t === 'start' || t === 'restart_notify') {
     newGame();
   } else if (t === 'opponent_leave') {

@@ -12,11 +12,10 @@
 /fr/ /?lang=fr 302
 /de/ /?lang=de 302
 
-# 猜数字 1A2B 已迁至数学站（mathduel.games/games/bulls/）。
-# 本站该游戏原先的多人对战从未实现（后端无对应逻辑，会静默回退成黑白棋），
-# 迁移后由数学站的 Durable Object 提供完整的服务端权威对战。保留 302 以保住旧外链。
-/games/bulls/ https://mathduel.games/games/bulls/ 302
-/games/bulls https://mathduel.games/games/bulls/ 302
+# 猜数字 1A2B（bulls）在数学站也已下线（原 302 → mathduel.games → numeriduel 404 跨站死链）。
+# E7-04：改为本站首页 301（与 two048 下线处理一致），不再跨站跳转死链。
+/games/bulls/ / 301
+/games/bulls / 301
 
 # 2048 已下线（2026-09-19，与站点定位不符）。无替代品，302 回站点首页。
 /games/two048/ / 302
