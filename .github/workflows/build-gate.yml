@@ -100,6 +100,11 @@ jobs:
       - name: Type check + build
         run: pnpm build
 
+      # E1-03：8 个大厅 H1 六语渲染真实 Chromium 门禁（默认内置静态服务本地 dist、比对本地词典，不打生产；
+      # 浏览器路径自动探测 google-chrome-stable / chromium 及 CHROME_BIN / CHROMIUM_PATH）。
+      - name: Arena lobby H1 i18n browser gate (E1-03)
+        run: pnpm check:arena-h1
+
       # E0-03：真实 Chromium CDP 冷启动语言一致性 + CLS(<=0.1) + 核心热区(>=44px) 门禁。
       # 脚本内置动态空闲端口静态服务 dist（避免固定 preview 端口冲突），自动探测
       # CHROME_BIN / google-chrome-stable / chromium（ubuntu-latest 预装 Chrome）。
@@ -128,9 +133,10 @@ jobs:
       - name: i18n chrome gate (E1-04)
         run: node scripts/check-i18n-chrome.mjs
 
-      # 10 个围棋引擎单测（node --experimental-strip-types 原生跑 .test.ts，无需 tsx）。
-      # 不含 b-m2-track-chunk.test.mjs —— 它是 live 集成探针（fetch 线上 boardduel.com chunk），
-      # 会因网络抖动假红，留在本地手动跑；红线 RULES-FE-G「假失败比真 bug 费时间」
+      # 分层单测（node --experimental-strip-types 原生跑 .test.ts，无需 tsx）。
+      # 不含 live 生产探针：已迁至 scripts/live-probe-track-chunk.mjs 并登记于 LIVE_PROBE_EXCLUDE，
+      # 仅本地手动 `pnpm probe:live:track-chunk` 执行（fetch 线上 boardduel.com，网络抖动会假红 CI；
+      # 红线 RULES-FE-G「假失败比真 bug 费时间」）
       - name: Arena contrast gate (check:arena-contrast)
         run: pnpm check:arena-contrast
 

@@ -1,3 +1,5 @@
+// 【手动运维探针｜LIVE_PROBE_EXCLUDE】直连线上生产 https://www.boardduel.com，禁入 CI / pnpm test 自动分层。
+// 手动执行：pnpm probe:live:track-chunk（原 tests/b-m2-track-chunk.test.mjs）
 // B-M2 集成测试（2026-10-01）：boardduel 数据闭环硬证据
 // 通过抓 boardduel.com 静态资源确认 teacher-track.js chunk 已生成 + 已加载到 HTML
 import assert from 'node:assert/strict';
