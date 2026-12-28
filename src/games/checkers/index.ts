@@ -546,8 +546,10 @@ backLobbyBtn.addEventListener('click', exitMatchToLobby);
 // 联机再战必须先发 restart：否则只有本方重置，对手还停在结算屏，不知道又开了一局
 rematchBtn.addEventListener('click', () => {
   if (state.mode === 'online') {
+    // E7-03：只发送 restart，等收到服务端 restart_notify 再统一 onRestart 清盘。
+    // 若服务端仍在 playing 拒绝 restart，本地棋盘保持原样，两端不会分叉。
     if (state.ws) sendWs(state as OnlineState, { type: 'restart' });
-    state.over = false; newGame(); return;
+    return;
   }
   newGame();
 });
@@ -837,7 +839,7 @@ function rollbackRejected(): void {
     state.lastMove = last.lastMove;
   }
   state.selected = -1;
-  state.over = false;
+  // E7-03：不强改 state.over
   render();
   toast(window.t('bg.bg_common_move_rejected'));
 }
@@ -850,13 +852,30 @@ function roomHandlers(code: string) {
     // 重连次数用尽：棋盘保持锁定（服务端状态未知，不能瞎走），但必须给一句出路
     onReconnectFailed: (c: string) => { toast(window.t('bg.bg_common_reconnect_failed', { code: c }), 9000); render(); },
     onOpponentMove: handleWs,
-    onStart: (m: OnlineMsg) => { newGame(); applyRoomState(m, true); },
+    onStart: (m: OnlineMsg) => { if (m.resumed !== true) newGame(); applyRoomState(m, true); },
     onState: (m: OnlineMsg) => { applyServerMoves(m); applyRoomState(m, false); },
     onOpponentLeave: () => { state.roomLive = false; toast(window.t('bg.bg_common_opponent_left')); render(); },
     // 断线：online-core 已把 roomLive 置 false，这里锁盘并给一句可见提示
     onDisconnect: () => { toast(window.t('match.disconnected')); render(); },
     onRestart: () => newGame(),
     onGameOver: handleWs,
+    onDrawOffer: () => {
+      const ok = typeof window.confirm === 'function' && window.confirm(window.t('chess.draw_offer_confirm'));
+      sendWs(state as OnlineState, { type: ok ? 'draw_accept' : 'draw_decline' });
+    },
+    onDrawDeclined: () => { toast(window.t('chess.draw_declined')); },
+    onTakebackRequest: () => {
+      const ok = typeof window.confirm === 'function' && window.confirm(window.t('chess.takeback_confirm'));
+      sendWs(state as OnlineState, { type: ok ? 'takeback_accept' : 'takeback_decline' });
+    },
+    onTakebackDeclined: () => { toast(window.t('bg.bg_common_takeback_declined')); },
+    onTakebackDone: () => {
+      const last = state.history.pop();
+      if (last) { state.board = last.board; state.player = last.player; state.lastMove = last.lastMove; }
+      state.selected = -1;
+      render();
+      toast(window.t('bg.bg_common_takeback_accepted'));
+    },
     // 服务端在 2026-10-06 起强制轮次；被拒时回滚 + 给出可读原因，而不是静默无反应
     onError: (m: OnlineMsg) => {
       const code = String((m.code as string) || (m.message as string) || '');

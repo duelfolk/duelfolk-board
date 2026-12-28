@@ -1014,8 +1014,10 @@ document.addEventListener('keydown', (e) => {
  * ====================== */
 rematchBtn.addEventListener('click', () => {
   if (state.mode === 'online') {
+    // E7-03：只发送 restart，等收到服务端 restart_notify 再统一 onRestart 清盘。
+    // 若服务端仍在 playing 拒绝 restart，本地棋盘保持原样，两端不会分叉。
     if (state.ws) sendWs(state as OnlineState, { type: 'restart' });
-    state.over = false; newGame(); return;
+    return;
   }
   newGame();
 });
@@ -1328,7 +1330,7 @@ function roomHandlers(code: string) {
     onOpponentMove: handleWs,
     // 服务端对「第二人加入」和「重连」广播的是同一个 start（games-room.js:267-310），
     // 无条件 newGame() 会让中途刷新把**没刷新的对手**那盘真实中局也一起清空。
-    onStart: (m: OnlineMsg) => { if (!state.moves.length) newGame(); applyRoomState(m, true); },
+    onStart: (m: OnlineMsg) => { if (m.resumed !== true && !state.moves.length) newGame(); applyRoomState(m, true); },
     onState: (m: OnlineMsg) => { applyServerMoves(m); applyRoomState(m, false); },
     onRestart: () => newGame(),
     onOpponentLeave: () => { state.roomLive = false; toast(window.t('bj.opp_left')); render(); },
@@ -1346,7 +1348,6 @@ function roomHandlers(code: string) {
           state.moves.pop();
           state.lastMove = state.gs.history[state.gs.history.length - 1] || null;
           state.selected = -1;
-          state.over = false;
           render();
         }
         toast(window.t('bg.bg_common_move_rejected'));
@@ -1354,6 +1355,27 @@ function roomHandlers(code: string) {
       if (code && !isMoveRejected(m)) toast(code);
     },
     onGameOver: handleWs,
+    onDrawOffer: () => {
+      const ok = typeof window.confirm === 'function' && window.confirm(window.t('chess.draw_offer_confirm'));
+      sendWs(state as OnlineState, { type: ok ? 'draw_accept' : 'draw_decline' });
+    },
+    onDrawDeclined: () => { toast(window.t('chess.draw_declined')); },
+    onTakebackRequest: () => {
+      const ok = typeof window.confirm === 'function' && window.confirm(window.t('chess.takeback_confirm'));
+      sendWs(state as OnlineState, { type: ok ? 'takeback_accept' : 'takeback_decline' });
+    },
+    onTakebackDeclined: () => { toast(window.t('bg.bg_common_takeback_declined')); },
+    onTakebackDone: () => {
+      const prev = state.history.pop();
+      if (prev) {
+        state.gs = prev;
+        state.moves.pop();
+        state.lastMove = state.gs.history[state.gs.history.length - 1] || null;
+        state.selected = -1;
+      }
+      render();
+      toast(window.t('bg.bg_common_takeback_accepted'));
+    },
   };
 }
 

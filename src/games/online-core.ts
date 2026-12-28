@@ -9,6 +9,7 @@
  *  - relay 模式(chess/tictactoe)：客户端发 {type:'move',...}，服务器原样转发为 {type:'opponent_move',...,by}
  *  - judgment 模式(connect4/reversi)：客户端发 {type:'place',p,...}，服务器权威校验后广播 {type:'state',...} + {type:'opponent_place',...,by}
  *  - 双向消息：start / game_over / opponent_leave / restart_notify / move_ack / chat / pass_notify
+ *    以及协商帧：draw_offer / draw_declined / takeback_request / takeback_declined / takeback_done
  */
 export interface OnlineState {
   ws: WebSocket | null;
@@ -40,6 +41,15 @@ export interface OnlineHandlers {
   onOpponentLeave?: () => void;
   onRestart?: () => void;
   onPassNotify?: (msg: OnlineMsg) => void;
+  /** 对方发来求和提议（服务端只发给接收方，帧含 by: 座位号）。 */
+  onDrawOffer?: (msg: OnlineMsg) => void;
+  /** 对方拒绝求和（服务端帧名为过去式 draw_declined）。 */
+  onDrawDeclined?: (msg: OnlineMsg) => void;
+  /** 对方请求悔棋（帧含 by: 座位号），由接收方应答 takeback_accept / takeback_decline。 */
+  onTakebackRequest?: (msg: OnlineMsg) => void;
+  onTakebackDeclined?: (msg: OnlineMsg) => void;
+  /** 悔棋已被接受：relay 模式下服务端已回退 relayMoves/relayTurn，两端需各自撤销最后一手。 */
+  onTakebackDone?: (msg: OnlineMsg) => void;
   /** 服务端拒绝（illegal_move / not_your_turn / 对方未连接…）。
    *  可选：未提供时该消息被忽略，行为与此前一致。 */
   onError?: (msg: OnlineMsg) => void;
@@ -75,34 +85,36 @@ export interface OnlineHandlers {
  *   若当成走子被拒就会把玩家真实的一手撤掉（比原 bug 更糟）。
  * 表内容对齐 games-room.js 的全部 err(...) 调用点与两个 core 的 error 字段。
  */
-const NON_MOVE_ERRORS = new Set([
-  'bad_msg',
-  'takeback_unavailable',
-  'pass_unavailable',
-  'has_move',
-  '未知玩家',
-  '对方未连接',
-  '需两名玩家',
-  '对局未开始',
-  '对局未开始，需两名玩家',
+const MOVE_REJECT_CODES = new Set([
+  'illegal_move',
+  'not_your_turn',
+  'bad_move',
+  '还没轮到你',
+  '落子越界',
+  '该位置无效',
+  '该列已满',
+  '列号无效',
+  '对局已结束',
+  '该格已占',
+  '数字须为 1-9',
+  '该数字已被使用',
 ]);
 
-/** 这条 error 是否代表「刚发出去的那一步被服务端拒绝」→ 该回滚本地乐观落子。 */
+/** 这条 error 是否代表「刚发出去的那一步被服务端拒绝」→ 该回滚本地乐观落子。
+ *  E7-03：由「非 NON_MOVE 即回滚」改为白名单。此前 draw_accept 回 no_draw_offer、
+ *  再战回 restart_not_allowed_while_playing、无效申报回 bad_claim 等都会被误判为
+ *  走子被拒，把玩家真实的一手从棋盘上撤掉。未知/协商/会话/再战错误一律只提示不回滚。 */
 export function isMoveRejected(msg: OnlineMsg): boolean {
   const code = String((msg.code as string) || (msg.message as string) || '');
   if (!code) return false;
-  return !NON_MOVE_ERRORS.has(code);
+  return MOVE_REJECT_CODES.has(code);
 }
 
-/* ═══════════ 联机再战回声闸（2026-10-06）═══════════
- * 服务端 restart 是无差别广播：发起方自己也会收到 restart_notify
- * （games-room.js:698 中继模式 / :704 判棋模式）。而发起方在发送那一刻
- * 已经自己 newGame() 过一次 —— 若不吞掉回声，回声会在 WS 往返窗口里
- * 把玩家刚落下的一手擦掉（症状：自己的子凭空消失）。
- *
- * 收口在共享模块，棋种零改动：sendWs 见 type==='restart' 自动上闩，
- * restart_notify 分发处自动吞掉自己那一次。各棋种的 newGame()/onRestart 保持原样。
- * ⚠️ 自带 WS 的 gomoku / go 不走 sendWs，需在各自 restart 收发处自行处理。
+/* ═══════════ 联机再战统一重置（E7-03）═══════════
+ * 不再在发送 restart 时本地预清盘，也不吞发起方的 restart_notify。
+ * 服务端接受 restart 后无差别广播 restart_notify，所有端（含发起方）都在
+ * 收到该帧时统一执行 onRestart；若被服务端拒绝（如 restart_not_allowed_while_playing），
+ * 只回 error 帧，任何一端都不动棋盘，彻底消除「A 空盘 B 旧局」分叉。
  * ═══════════════════════════════════════════════════════════════ */
 
 /* ═══════════ 联机等待态（2026-10-06）═══════════
@@ -259,15 +271,9 @@ export function wsUrl(code: string, name: string, rejoin = false): string {
   return rejoin ? `${base}&rejoin=1` : base;
 }
 
-/** 联机再战回声闸：armed=true 表示「本方刚发过 restart」。
- *  见本文件顶部说明。模块级单例——一个页面只跑一款棋。 */
-const restartEcho = { armed: false };
-
 export function sendWs(state: OnlineState, obj: OnlineMsg): void {
   const ws = state.ws;
   if (!ws || ws.readyState !== WebSocket.OPEN) return;
-  // 自己发起再战 → 记一笔，稍后吞掉服务端回给自己的 restart_notify
-  if (obj.type === 'restart') restartEcho.armed = true;
   try {
     ws.send(JSON.stringify(obj));
   } catch {
@@ -319,12 +325,6 @@ function openSocket(state: OnlineState, code: string, handlers: OnlineHandlers, 
     return;
   }
   state.ws = ws;
-
-  // 🔴 换了一条连接，之前那次 restart 的回声就**永远等不到了**（断线时序最典型的死锁）：
-  //   旧连接上 armed 还是 true 时 socket 断掉，没人清它。之后**对手**点「再战」，
-  //   服务端无差别广播 restart_notify，本机却把它当成自己的回声吞掉 —— 对手以为开了
-  //   新局，本机棋盘停在旧局。任何新连接（含首次）都要先把闸复位。
-  restartEcho.armed = false;
 
   ws.addEventListener('open', () => {
     if (attempt > 0) handlers.onReconnect?.();
@@ -381,17 +381,33 @@ function openSocket(state: OnlineState, code: string, handlers: OnlineHandlers, 
       return;
     }
     if (t === 'restart_notify') {
-      // 服务端无差别广播，发起方也会收到自己那一份。发起方已经自己重置过，
-      // 再跑一次 onRestart 会把往返窗口内刚落下的一手擦掉。
-      if (restartEcho.armed) {
-        restartEcho.armed = false;
-        return;
-      }
+      // 服务端只在接受 restart 后广播：所有端（含发起方）统一在收到权威通知时重置，
+      // 发起方发送时不再本地预清盘，因此无需吞回声，两端新局一定同步开始。
       handlers.onRestart?.();
       return;
     }
     if (t === 'pass_notify') {
       handlers.onPassNotify?.(msg);
+      return;
+    }
+    if (t === 'draw_offer') {
+      handlers.onDrawOffer?.(msg);
+      return;
+    }
+    if (t === 'draw_declined') {
+      handlers.onDrawDeclined?.(msg);
+      return;
+    }
+    if (t === 'takeback_request') {
+      handlers.onTakebackRequest?.(msg);
+      return;
+    }
+    if (t === 'takeback_declined') {
+      handlers.onTakebackDeclined?.(msg);
+      return;
+    }
+    if (t === 'takeback_done') {
+      handlers.onTakebackDone?.(msg);
       return;
     }
     if (t === 'error') {
