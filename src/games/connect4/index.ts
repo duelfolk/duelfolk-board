@@ -719,8 +719,10 @@ backLobbyBtn.addEventListener('click', exitMatchToLobby);
  * ====================== */
 rematchBtn.addEventListener('click', () => {
   if (state.mode === 'online') {
+    // E7-03：只发送 restart，等收到服务端 restart_notify 再统一 onRestart 清盘。
+    // 若服务端仍在 playing 拒绝 restart，本地棋盘保持原样，两端不会分叉。
     if (state.ws) sendWs(state as OnlineState, { type: 'restart' });
-    state.over = false; newGame(); return;
+    return;
   }
   newGame();
 });
@@ -962,8 +964,7 @@ function rollbackRejected(): void {
     state.lastMove = prev.lastMove;
   }
   state.moves.pop();
-  state.over = false;
-  state.sawGameOver = false;
+  // E7-03：不强改 state.over / sawGameOver，是否终局由服务端权威状态决定
   render();
   toast(window.t('bg.bg_common_move_rejected'));
 }
@@ -1022,13 +1023,23 @@ function roomHandlers(code: string) {
     // 重连次数用尽：棋盘保持锁定（服务端状态未知，不能瞎走），但必须给一句出路
     onReconnectFailed: (c: string) => { toast(window.t('bg.bg_common_reconnect_failed', { code: c }), 9000); render(); },
     onOpponentPlace: handleWs,
-    onStart: (m: OnlineMsg) => { newGame(); applyRoomState(m, true); },
+    onStart: (m: OnlineMsg) => { if (m.resumed !== true) newGame(); applyRoomState(m, true); },
     onState: (m: OnlineMsg) => { applyServerBoard(m); applyRoomState(m, false); },
     onRestart: () => newGame(),
     onOpponentLeave: () => { state.roomLive = false; toast(window.t('bg.bg_common_opponent_left')); render(); },
     // 断线：online-core 已把 roomLive 置 false，这里锁盘并给一句可见提示
     onDisconnect: () => { toast(window.t('match.disconnected')); render(); },
     onGameOver: handleWs,
+    onDrawOffer: () => {
+      const ok = typeof window.confirm === 'function' && window.confirm(window.t('chess.draw_offer_confirm'));
+      sendWs(state as OnlineState, { type: ok ? 'draw_accept' : 'draw_decline' });
+    },
+    onDrawDeclined: () => { toast(window.t('chess.draw_declined')); },
+    onTakebackRequest: () => {
+      const ok = typeof window.confirm === 'function' && window.confirm(window.t('chess.takeback_confirm'));
+      sendWs(state as OnlineState, { type: ok ? 'takeback_accept' : 'takeback_decline' });
+    },
+    onTakebackDeclined: () => { toast(window.t('bg.bg_common_takeback_declined')); },
     onError: (m: OnlineMsg) => {
       const c = String((m.code as string) || (m.message as string) || '');
       if (isMoveRejected(m)) rollbackRejected();
