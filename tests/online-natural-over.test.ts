@@ -99,3 +99,17 @@ test('reversi：pass_notify 不本地翻转回合，maybeAutoPass 同局面去�
   const ap = src.match(/function maybeAutoPass\(\): void \{[\s\S]*?\n\}/);
   assert.ok(ap && ap[0].includes('lastAutoPassSig'), 'maybeAutoPass 带防重发签名');
 });
+
+test('E7-04b 帧序契约：move 帧必须先于 claim_over 发出（同步顺序 + queueMicrotask 双保险）', () => {
+  const ttt = read('src/games/tictactoe/index.ts');
+  const onCell = ttt.match(/function onCell\(i: number\): void \{[\s\S]*?\n\}/);
+  assert.ok(onCell, '找到 onCell');
+  const iMove = onCell[0].indexOf("type: 'move'");
+  const iAfter = onCell[0].indexOf('afterMove()');
+  assert.ok(iMove > 0 && iAfter > iMove, 'onCell 内 sendWs(move) 必须位于 afterMove() 之前');
+  for (const g of ['tictactoe', 'chess', 'xiangqi']) {
+    const src = read(`src/games/${g}/index.ts`);
+    const rep = src.match(/function reportOnlineNaturalOver\([\s\S]*?\n\}/);
+    assert.ok(rep && rep[0].includes('queueMicrotask('), `${g} claim_over 通过 queueMicrotask 延后到 move 帧之后`);
+  }
+});
