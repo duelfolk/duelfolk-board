@@ -26,9 +26,10 @@
     "board_desc": "经典棋类对战",
     "math_desc": "数学解谜游戏",
     "memory_desc": "记忆训练游戏",
+    "recall_desc": "知识答题对战",
     "math_line": "NumeriDuel · 数学对决",
     "board_line": "BoardDuel · 棋盘对决",
-    "memory_line": "MemoryDuel · 知识对战",
+    "memory_line": "MemoryDuel · 记忆游戏",
     "explore_more": "探索更多"
   },
   "nav": {
