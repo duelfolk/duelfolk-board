@@ -616,7 +616,14 @@ let naturalOverClaimed = false;
 function reportOnlineNaturalOver(winnerIdx: 0 | 1 | 'draw'): void {
   if (state.mode !== 'online' || naturalOverClaimed || state.sawGameOver || !state.ws) return;
   naturalOverClaimed = true;
-  sendWs(state as OnlineState, { type: 'claim_over', winnerIdx });
+  // E7-04b：claim_over 必须排在本轮同步栈发出的 move 帧之后到达服务端。
+  // 线上实测 TTT 原实现先发 claim_over 再发 move（81029 vs 81030），服务端 relayMoves 少最后一手
+  // 导致误判 bad_claim 并 broadcastState 把本地制胜子抹掉。defer 到微任务确保 move 先上链。
+  queueMicrotask(() => {
+    if (state.ws && state.mode === 'online' && !state.sawGameOver) {
+      sendWs(state as OnlineState, { type: 'claim_over', winnerIdx });
+    }
+  });
 }
 function afterMove(): void {
   const moves = legalMoves(state.gs);
