@@ -1186,49 +1186,6 @@
     "overlay_wechat_title": "WeChat でスキャンして友達に共有",
     "react_tip": "⚡ 今日の対局にリアクション"
   },
-  "sudoku": {
-    "btn_hint": "💡 ヒント",
-    "daily_title_first": "🎉 今日's 数独 solved!",
-    "difficulty": {
-      "easy": "初級",
-      "expert": "超上級",
-      "extreme": "超上級",
-      "hard": "上級",
-      "master": "マスター",
-      "medium": "中級"
-    },
-    "difficulty_easy": "初級",
-    "history_modal_title": "📈 数独 History",
-    "meta_desc": "古典的 9×9 数独 — 各行・各列・各 3×3 ボックスに 1-9 を入れる三段階難易度。ログイン不要、広告なし。",
-    "meta_title": "数独 · 算数 デュエル",
-    "share_overlay_title": "✅ 統計",
-    "stats_mistakes": "ミス: {n}/{max}",
-    "subtitle": "Fill the 9×9 grid で 1-9, no repeats in any row, column or box",
-    "title": "🔢 数独 9×9",
-    "ui": {
-      "battle_in_progress": "⚔️ In バトル",
-      "battle_lobby_title": "⚔️ 数独 バトル",
-      "btn_auto_check": "✅ 自動チェック",
-      "btn_battle": "⚔️ バトル",
-      "btn_daily": "📅 毎日",
-      "btn_dark_mode": "🌙",
-      "btn_erase": "🧽 消去",
-      "btn_hint": "💡 ヒント",
-      "btn_new_game": "🔄 新規ゲーム",
-      "btn_notes": "✏️ メモ",
-      "btn_pause": "⏸ 一時停止",
-      "btn_undo": "↶ 元に戻す",
-      "daily_countdown_title": "UTC 0:00 まで",
-      "title_auto_check": "自動チェック（エラー・重複をハイライト）",
-      "title_copy_code": "クリックでルームコードコピー",
-      "title_dark_mode": "ダークモード",
-      "title_erase": "消去",
-      "title_hint": "正しい数字を表示",
-      "title_notes": "メモモード（候補入力）",
-      "title_pause": "一時停止/再開",
-      "title_undo": "元に戻す"
-    }
-  },
   "bd_404_1": "ページが見つかりません",
   "bd_404_2": "お探しのページは存在しないか、削除されました。",
   "bd_404_3": "NumeriDuel",
@@ -1578,29 +1535,9 @@
     "password_mismatch": "Passwords do not マッチ",
     "reset_failed": "Reset 失敗"
   },
-  "two048": {
-    "solo": "Solo プレイ",
-    "goal": "目標：2048",
-    "hint": "Swipe で arrow keys / buttons to merge"
-  },
   "archive": {
     "newgame": "新規ゲーム開始（上級・30 マス削除）",
     "newgame2": "新規ゲーム開始（上級・30 マス削除）"
-  },
-  "puzzle": {
-    "howto": "遊び方",
-    "title": "Number パズル Guide",
-    "slide": "数字をスライド",
-    "order": "Arrange すべて numbers in order 1, 2, 3...",
-    "fewer": "少ない手数で完成するほど良い",
-    "try": "できるだけ少ない手数で完成を目指してください",
-    "next": "次へ",
-    "skip": "スキップ",
-    "title2": "📖 遊び方 Number パズル",
-    "slide2": "空きマスに隣接する数字をタップしてスライドします。",
-    "restore": "順序を復元",
-    "order2": "Arrange すべて numbers in order 1, 2, 3...",
-    "try2": "できるだけ少ない手数で完成を目指してください。"
   },
   "train": {
     "pair_easy": "Pairs 初級",
@@ -1644,14 +1581,6 @@
     "even": "互角",
     "started": "ゲーム開始"
   },
-  "bulls": {
-    "ai_status_you": "AI デュエル · 難易度：普通 · あなたが先に予想",
-    "ai_status": "AI デュエル · 難易度: 普通"
-  },
-  "ml15": {
-    "you": "● あなた（自分）",
-    "cpu": "● コンピュータAI"
-  },
   "coach": {
     "new_black": "🆕 新規ゲーム：あなたが ⚫ をプレイし、先手です。",
     "new_x": "🆕 新規ゲーム：あなたが ✕ をプレイし、先手です。",
@@ -1670,9 +1599,6 @@
     "top10": "上位 10%",
     "refresh": "更新",
     "season_ends": "シーズン残り"
-  },
-  "pyramid": {
-    "hint": "上から順に3つのマスをタップして式を作ります"
   },
   "seo": {
     "software_name": "Board デュエル - Classic Board Games",
@@ -2736,13 +2662,6 @@
     "bk2_p40": "<strong>高齢者向け：</strong>どちらのタイプにも認知面の利点があります。ボードゲームは貴重な交流をもたらし、パズルゲームは落ち着いた個人練習を提供します",
     "bk2_p41": "<strong>忙しい人向け：</strong>5〜10 分のパズルなら昼休みにサッとできます。ボードゲームにはまとまった時間が必要です",
     "bk2_p_intro": "最も根本的なレベルで、ボードゲームとパズルゲームは挑戦の提示の仕方が異なります："
-  },
-  "teacher": {
-    "title": "教師向け · BoardDuel",
-    "subtitle": "クラスを作成、生徒を招待、成績を確認する。",
-    "no_class": "クラスなし",
-    "create_class": "クラスを作成",
-    "invite_code": "招待コード"
   },
   "error": {
     "network": "ネットワークエラー",

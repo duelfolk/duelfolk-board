@@ -1186,50 +1186,6 @@
     "overlay_wechat_title": "Escanea con WeChat para compartir con amigos",
     "react_tip": "⚡ Reacciona al juego de hoy"
   },
-  "sudoku": {
-    "btn_hint": "💡 Pista",
-    "daily_title_first": "🎉 ¡Sudoku de hoy resuelto!",
-    "difficulty": {
-      "easy": "Fácil",
-      "expert": "Experto",
-      "extreme": "Extremo",
-      "hard": "Difícil",
-      "master": "Maestro",
-      "medium": "Medio"
-    },
-    "difficulty_easy": "Fácil",
-    "history_modal_title": "📈 Historial de Sudoku",
-    "meta_desc": "Sudoku clásico 9×9 — llena con 1-9 de modo que cada fila, columna y caja 3×3 contenga cada dígito. Tres niveles de dificultad. Sin registro, sin anuncios.",
-    "meta_title": "Sudoku · Numeri Duel",
-    "share_overlay_title": "✅ Estadísticas",
-    "stats_mistakes": "Errores: {n}/{max}",
-    "subtitle": "Llena la cuadrícula 9×9 con 1-9, sin repeticiones en ninguna fila, columna o caja",
-    "title": "🔢 Sudoku 9×9",
-    "ui": {
-      "battle_in_progress": "⚔️ En batalla",
-      "battle_lobby_title": "⚔️ Batalla de Sudoku",
-      "btn_auto_check": "✅ Verificación automática",
-      "btn_battle": "⚔️ Batalla",
-      "btn_daily": "📅 Diario",
-      "btn_dark_mode": "🌙",
-      "btn_erase": "🧽 Borrar",
-      "btn_hint": "💡 Pista",
-      "btn_new_game": "🔄 Nuevo Juego",
-      "btn_notes": "✏️ Notas",
-      "btn_pause": "⏸ Pausa",
-      "btn_undo": "↶ Deshacer",
-      "daily_countdown_title": "Hasta el reinicio UTC 0:00",
-      "title_auto_check": "Verificación automática (resalta errores/duplicados)",
-      "title_copy_code": "Clic para copiar código de sala",
-      "title_dark_mode": "Modo oscuro",
-      "title_erase": "Borrar",
-      "title_hint": "Mostrar número correcto",
-      "title_notes": "Modo notas (lápiz de candidatos)",
-      "title_pause": "Pausar/Continuar",
-      "title_undo": "Deshacer"
-    },
-    "ui.btn_pause": "⏸ Pausa"
-  },
   "bd_404_1": "Página no encontrada",
   "bd_404_2": "La página visitada no existe o ha sido eliminada.",
   "bd_404_3": "NumeriDuel",
@@ -1579,29 +1535,9 @@
     "password_mismatch": "Passwords do not Partida",
     "reset_failed": "Reset Fallido"
   },
-  "two048": {
-    "solo": "Solo Jugar",
-    "goal": "Meta: 2048",
-    "hint": "Swipe con arrow keys / buttons to merge"
-  },
   "archive": {
     "newgame": "Nuevo juego started (Advanced · 30 cells removed)",
     "newgame2": "Nuevo juego started (Advanced · 30 cells removed)"
-  },
-  "puzzle": {
-    "howto": "Cómo jugar",
-    "title": "Number Puzle Guide",
-    "slide": "Desliza los números",
-    "order": "Arrange Todo numbers in order 1, 2, 3...",
-    "fewer": "Fewer Movimientos is better",
-    "try": "Try to finish in the fewest Movimientos",
-    "next": "Siguiente",
-    "skip": "Omitir",
-    "title2": "📖 Cómo jugar Number Puzle",
-    "slide2": "Toca un número adyacente al espacio para deslizarlo.",
-    "restore": "Restaura el orden",
-    "order2": "Arrange Todo numbers in order 1, 2, 3...",
-    "try2": "Try to finish in the fewest Movimientos."
   },
   "train": {
     "pair_easy": "Pairs Fácil",
@@ -1645,14 +1581,6 @@
     "even": "Parejos",
     "started": "Juego iniciado"
   },
-  "bulls": {
-    "ai_status_you": "Duelo IA · Dificultad: Normal · Tú adivinas primero",
-    "ai_status": "AI Duelo · Dificultad: Normal"
-  },
-  "ml15": {
-    "you": "● Tú",
-    "cpu": "● IA de la computadora"
-  },
   "coach": {
     "new_black": "🆕 Nuevo juego: juegas ⚫ y mueves primero.",
     "new_x": "🆕 Nuevo juego: juegas ✕ y mueves primero.",
@@ -1671,9 +1599,6 @@
     "top10": "Top 10%",
     "refresh": "Actualizar",
     "season_ends": "Fin de la temporada"
-  },
-  "pyramid": {
-    "hint": "Toca 3 celdas en orden para formar una ecuación"
   },
   "seo": {
     "software_name": "Board Duelo - Classic Board Games",
@@ -2737,13 +2662,6 @@
     "bk2_p40": "<strong>Para adultos mayores:</strong> ambos tipos muestran beneficios cognitivos. Los juegos de mesa aportan interacción social valiosa; los rompecabezas ofrecen práctica individual relajante",
     "bk2_p41": "<strong>Para personas ocupadas:</strong> los rompecabezas rápidos (5-10 min) caben fácilmente en una pausa; los juegos de mesa pueden requerir sesiones más largas",
     "bk2_p_intro": "En el nivel más fundamental, los juegos de mesa y los rompecabezas difieren en cómo presentan el desafío:"
-  },
-  "teacher": {
-    "title": "Para docentes · BoardDuel",
-    "subtitle": "Crea clases, invita estudiantes y consulta sus resultados.",
-    "no_class": "Sin clases",
-    "create_class": "Crear clase",
-    "invite_code": "Código de invitación"
   },
   "error": {
     "network": "Error de red",

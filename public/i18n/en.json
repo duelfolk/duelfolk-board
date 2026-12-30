@@ -1204,49 +1204,6 @@
     "overlay_wechat_title": "Scan with WeChat to share with friends",
     "react_tip": "⚡ React to today's game"
   },
-  "sudoku": {
-    "btn_hint": "💡 Hint",
-    "daily_title_first": "🎉 Today's sudoku solved!",
-    "difficulty": {
-      "easy": "Easy",
-      "expert": "Expert",
-      "extreme": "Extreme",
-      "hard": "Hard",
-      "master": "Master",
-      "medium": "Medium"
-    },
-    "difficulty_easy": "Easy",
-    "history_modal_title": "📈 Sudoku History",
-    "meta_desc": "Classic 9×9 Sudoku — fill in 1-9 so each row, column, and 3×3 box contains every digit. Three difficulty levels. No login, no ads.",
-    "meta_title": "Sudoku · Numeri Duel",
-    "share_overlay_title": "✅ Stats",
-    "stats_mistakes": "Mistakes: {n}/{max}",
-    "subtitle": "Fill the 9×9 grid with 1-9, no repeats in any row, column or box",
-    "title": "🔢 Sudoku 9×9",
-    "ui": {
-      "battle_in_progress": "⚔️ In battle",
-      "battle_lobby_title": "⚔️ Sudoku Battle",
-      "btn_auto_check": "✅ Auto-check",
-      "btn_battle": "⚔️ Battle",
-      "btn_daily": "📅 Daily",
-      "btn_dark_mode": "🌙",
-      "btn_erase": "🧽 Erase",
-      "btn_hint": "💡 Hint",
-      "btn_new_game": "🔄 New Game",
-      "btn_notes": "✏️ Notes",
-      "btn_pause": "⏸ Pause",
-      "btn_undo": "↶ Undo",
-      "daily_countdown_title": "Until UTC 0:00 rollover",
-      "title_auto_check": "Auto-check (highlight errors/dupes)",
-      "title_copy_code": "Click to copy room code",
-      "title_dark_mode": "Dark mode",
-      "title_erase": "Erase",
-      "title_hint": "Show correct number",
-      "title_notes": "Notes mode (pencil candidates)",
-      "title_pause": "Pause/Resume",
-      "title_undo": "Undo"
-    }
-  },
   "bd_404_1": "Page Not Found",
   "bd_404_2": "The page you visited does not exist or has been removed.",
   "bd_404_3": "NumeriDuel",
@@ -1596,29 +1553,9 @@
     "password_mismatch": "Passwords do not match",
     "reset_failed": "Reset failed"
   },
-  "two048": {
-    "solo": "Solo Play",
-    "goal": "Goal: 2048",
-    "hint": "Swipe with arrow keys / buttons to merge"
-  },
   "archive": {
     "newgame": "New game started (Advanced · 30 cells removed)",
     "newgame2": "New game started (Advanced · 30 cells removed)"
-  },
-  "puzzle": {
-    "howto": "How to Play",
-    "title": "Number Puzzle Guide",
-    "slide": "Slide Numbers",
-    "order": "Arrange all numbers in order 1, 2, 3...",
-    "fewer": "Fewer moves is better",
-    "try": "Try to finish in the fewest moves",
-    "next": "Next",
-    "skip": "Skip",
-    "title2": "📖 How to Play Number Puzzle",
-    "slide2": "Tap a number adjacent to the blank to slide it in.",
-    "restore": "Restore the Order",
-    "order2": "Arrange all numbers in order 1, 2, 3...",
-    "try2": "Try to finish in the fewest moves."
   },
   "train": {
     "pair_easy": "Pairs easy",
@@ -1662,14 +1599,6 @@
     "even": "Evenly matched",
     "started": "Game started"
   },
-  "bulls": {
-    "ai_status_you": "AI Duel · Difficulty: Normal · You guess first",
-    "ai_status": "AI Duel · Difficulty: Normal"
-  },
-  "ml15": {
-    "you": "● You (You)",
-    "cpu": "● Computer AI"
-  },
   "coach": {
     "new_black": "🆕 New game: you play ⚫ and move first.",
     "new_x": "🆕 New game: you play ✕ and move first.",
@@ -1688,9 +1617,6 @@
     "top10": "Top 10%",
     "season_ends": "Season ends",
     "refresh": "Refresh"
-  },
-  "pyramid": {
-    "hint": "Tap 3 cells in order to form an equation"
   },
   "home_v2": {
     "play_now": "Play now",
@@ -2747,13 +2673,6 @@
     "unauthorized": "Not authorized",
     "unknown": "Unknown error",
     "validation": "Invalid data"
-  },
-  "teacher": {
-    "title": "For Teachers · BoardDuel",
-    "subtitle": "Create classes, invite students, and track their results.",
-    "create_class": "Create class",
-    "invite_code": "Invite code",
-    "no_class": "No classes yet"
   },
   "tournament": {
     "crumb": "Daily Tournament",
