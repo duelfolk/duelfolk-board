@@ -88,6 +88,29 @@ export function assertKeyParity(dicts, langs = ALL_LANGS) {
   return { ok: errors.length === 0, errors, notes };
 }
 
+/**
+ * 兄弟站私有命名空间门禁（T-004，2026-12-30）：
+ * boardduel 词典曾随跨站同步带入 numeriduel/mathduel 的私有命名空间
+ * （sudoku / puzzle / teacher / two048 / ml15 / pyramid / bulls），boardduel 全仓 0 引用
+ * 却随 /i18n/*.json 上线（en.json 156,622 B 中 61+2 个死键）。此处断言六语词典顶层
+ * 均不含这些命名空间，防止下次同步/回填把死键再带回来。
+ */
+export const FORBIDDEN_SIBLING_NAMESPACES = ['sudoku', 'puzzle', 'teacher', 'two048', 'ml15', 'pyramid', 'bulls'];
+
+export function assertNoSiblingNamespaces(dicts, langs = ALL_LANGS) {
+  const errors = [];
+  const notes = [];
+  for (const l of langs) {
+    const hits = FORBIDDEN_SIBLING_NAMESPACES.filter((ns) => Object.prototype.hasOwnProperty.call(dicts[l], ns));
+    if (hits.length) {
+      const detail = hits.map((ns) => `${ns}(${collectDottedKeys({ [ns]: dicts[l][ns] }).length})`).join(', ');
+      errors.push(`public/i18n/${l}.json 含兄弟站私有命名空间（boardduel 全仓 0 引用，不得随包上线）: ${detail}`);
+    }
+  }
+  if (!errors.length) notes.push(`兄弟站私有命名空间门禁：${langs.length} 语均不含 ${FORBIDDEN_SIBLING_NAMESPACES.join('/')}`);
+  return { ok: errors.length === 0, errors, notes };
+}
+
 export function readLobbyHtml(game, root = ROOT) {
   return fs.readFileSync(path.join(root, 'games', game, 'lobby', 'index.html'), 'utf8');
 }
@@ -153,6 +176,14 @@ export function runStaticChecks(root = ROOT) {
     notes.push(...parity.notes);
   }
 
+  // 兄弟站私有命名空间门禁（T-004，2026-12-30）：六语词典顶层不得出现 sudoku/puzzle/teacher/
+  // two048/ml15/pyramid/bulls 等 boardduel 0 引用的跨站残留命名空间。
+  {
+    const sibling = assertNoSiblingNamespaces(dicts);
+    errors.push(...sibling.errors);
+    notes.push(...sibling.notes);
+  }
+
   const tmRef = isTmReferencedOnline(root);
   const tmDir = path.join(root, 'i18n', 'tm');
   if (tmRef) {
@@ -207,5 +238,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     for (const e of r.errors.slice(0, 40)) console.error('  - ' + e);
     process.exit(1);
   }
-  console.log('[i18n-completeness] ALL_I18N_COMPLETENESS_GREEN (non-en dicts 0 empty strings, 8 lobby H1 six-lang keys complete, 6-lang key parity green)');
+  console.log('[i18n-completeness] ALL_I18N_COMPLETENESS_GREEN (non-en dicts 0 empty strings, 8 lobby H1 six-lang keys complete, 6-lang key parity green, no sibling-site namespaces)');
 }

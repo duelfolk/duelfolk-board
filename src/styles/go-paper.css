@@ -89,17 +89,6 @@ body.home-v2 #go-turn.is-thinking { color: var(--go-last); animation: go-think 1
 body.home-v2 .go-clock-time.is-low { color: var(--ember-dim); }
 body.home-v2 .go-clock-time { font-variant-numeric: tabular-nums; }
 
-/* ── 棋盘尺寸切换（9/13/19） ── */
-body.home-v2 .go-sizes { display: flex; gap: 8px; margin: 2px 0; }
-body.home-v2 .go-sizes button {
-  flex: 1; min-height: 38px; padding: 6px 4px;
-  border: 1px solid var(--line); border-radius: 10px;
-  background: var(--ink2); color: var(--paper);
-  font: 700 .78rem var(--disp, system-ui, sans-serif); cursor: pointer; transition: .13s;
-}
-body.home-v2 .go-sizes button:hover { border-color: #C7CBEE; }
-body.home-v2 .go-sizes button.is-cur { border-color: var(--ember); background: var(--ember-soft); color: var(--ember-dim); }
-
 /* ── 终局确认标记：死子 ✕ / territory 方块 ── */
 body.home-v2 .go-dead-mark line {
   stroke: #E11D48; stroke-width: 2.4; stroke-linecap: round;
@@ -269,7 +258,6 @@ html[data-theme="dark"] body.home-v2 {
 html[data-theme="dark"] body.home-v2 .go-stone { filter: drop-shadow(0 1.3px 1.7px rgba(0, 0, 0, .55)); }
 html[data-theme="dark"] body.home-v2 .go-status-card,
 html[data-theme="dark"] body.home-v2 .go-clock,
-html[data-theme="dark"] body.home-v2 .go-sizes button,
 html[data-theme="dark"] body.home-v2 .go-replaybar,
 html[data-theme="dark"] body.home-v2 .go-level-panel,
 html[data-theme="dark"] body.home-v2 .go-endbar { box-shadow: 0 2px 4px rgba(0,0,0,.35), 0 4px 12px rgba(0,0,0,.35); }
@@ -395,10 +383,6 @@ body.home-v2 .go-invite-qr-hint {
     order: 4; margin: 0; min-height: 38px; padding: 7px 10px;
     background: transparent; border-color: transparent; color: var(--mute2); font-size: .78rem;
   }
-
-  /* 棋盘尺寸键：棋盘上方一排（arena 里状态卡已隐藏，尺寸切换要有入口） */
-  body.home-v2.bd-in-match .go-sizes { order: 2; margin: 0; }
-  body.home-v2.bd-in-match .go-sizes button { min-height: 34px; font-size: .74rem; }
 
   /* 状态卡离场（轮次由棋钟高亮 + turn 呼吸表达） */
   body.home-v2.bd-in-match .go-status-card { display: none; }

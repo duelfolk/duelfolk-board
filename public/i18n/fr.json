@@ -1186,50 +1186,6 @@
     "overlay_wechat_title": "Scannez avec WeChat pour partager avec des amis",
     "react_tip": "⚡ Réagissez au jeu du jour"
   },
-  "sudoku": {
-    "btn_hint": "💡 Indice",
-    "daily_title_first": "🎉 Sudoku du jour résolu !",
-    "difficulty": {
-      "easy": "Facile",
-      "expert": "Expert",
-      "extreme": "Extrême",
-      "hard": "Difficile",
-      "master": "Maître",
-      "medium": "Moyen"
-    },
-    "difficulty_easy": "Facile",
-    "history_modal_title": "📈 Historique Sudoku",
-    "meta_desc": "Sudoku classique 9×9 — remplissez avec 1-9 de sorte que chaque ligne, colonne et boîte 3×3 contienne chaque chiffre. Trois niveaux de difficulté. Pas de connexion, pas de pub.",
-    "meta_title": "Sudoku · Numeri Duel",
-    "share_overlay_title": "✅ Statistiques",
-    "stats_mistakes": "Erreurs : {n}/{max}",
-    "subtitle": "Remplissez la grille 9×9 avec 1-9, pas de répétition dans aucune ligne, colonne ou boîte",
-    "title": "🔢 Sudoku 9×9",
-    "ui": {
-      "battle_in_progress": "⚔️ En bataille",
-      "battle_lobby_title": "⚔️ Bataille Sudoku",
-      "btn_auto_check": "✅ Vérification auto",
-      "btn_battle": "⚔️ Bataille",
-      "btn_daily": "📅 Quotidien",
-      "btn_dark_mode": "🌙",
-      "btn_erase": "🧽 Effacer",
-      "btn_hint": "💡 Indice",
-      "btn_new_game": "🔄 Nouveau Jeu",
-      "btn_notes": "✏️ Notes",
-      "btn_pause": "⏸ Pause",
-      "btn_undo": "↶ Annuler",
-      "daily_countdown_title": "Jusqu'à la réinitialisation UTC 0:00",
-      "title_auto_check": "Vérification auto (met en évidence erreurs/duplications)",
-      "title_copy_code": "Cliquez pour copier le code de salle",
-      "title_dark_mode": "Mode sombre",
-      "title_erase": "Effacer",
-      "title_hint": "Afficher le nombre correct",
-      "title_notes": "Mode notes (candidats au crayon)",
-      "title_pause": "Pause/Reprendre",
-      "title_undo": "Annuler"
-    },
-    "ui.btn_pause": "⏸ Pause"
-  },
   "bd_404_1": "Page introuvable",
   "bd_404_2": "La page visitée n’existe pas ou a été supprimée.",
   "bd_404_3": "NumeriDuel",
@@ -1579,29 +1535,9 @@
     "password_mismatch": "Passwords do not Match",
     "reset_failed": "Reset Échec"
   },
-  "two048": {
-    "solo": "Solo Jouer",
-    "goal": "Objectif : 2048",
-    "hint": "Swipe avec arrow keys / buttons to merge"
-  },
   "archive": {
     "newgame": "Nouvelle partie started (Advanced · 30 cells removed)",
     "newgame2": "Nouvelle partie started (Advanced · 30 cells removed)"
-  },
-  "puzzle": {
-    "howto": "Comment jouer",
-    "title": "Guide des puzzles numériques",
-    "slide": "Faites glisser les chiffres",
-    "order": "Arrange Tout numbers in order 1, 2, 3...",
-    "fewer": "Fewer Coups is better",
-    "try": "Try to finish in the fewest Coups",
-    "next": "Suivant",
-    "skip": "Passer",
-    "title2": "📖 Comment jouer Number Puzzle",
-    "slide2": "Touchez un chiffre adjacent au vide pour le faire glisser.",
-    "restore": "Restaurez l’ordre",
-    "order2": "Arrange Tout numbers in order 1, 2, 3...",
-    "try2": "Try to finish in the fewest Coups."
   },
   "train": {
     "pair_easy": "Pairs Facile",
@@ -1645,14 +1581,6 @@
     "even": "Équilibré",
     "started": "Partie commencée"
   },
-  "bulls": {
-    "ai_status_you": "Duel IA · Difficulté : Normal · Vous devinez en premier",
-    "ai_status": "AI Duel · Difficulté: Normal"
-  },
-  "ml15": {
-    "you": "● Vous",
-    "cpu": "● IA de l’ordinateur"
-  },
   "coach": {
     "new_black": "🆕 Nouvelle partie : vous jouez ⚫ et commencez.",
     "new_x": "🆕 Nouvelle partie : vous jouez ✕ et commencez.",
@@ -1671,9 +1599,6 @@
     "top10": "Top 10 %",
     "refresh": "Actualiser",
     "season_ends": "Fin de la saison"
-  },
-  "pyramid": {
-    "hint": "Touchez 3 cellules dans l’ordre pour former une équation"
   },
   "seo": {
     "software_name": "Board Duel - Jeux de plateau classiques",
@@ -2737,13 +2662,6 @@
     "bk2_p40": "<strong>Pour les personnes âgées :</strong> les deux types présentent des bénéfices cognitifs. Les jeux de plateau apportent une interaction sociale précieuse ; les casse-têtes offrent une pratique solo apaisante",
     "bk2_p41": "<strong>Pour les personnes occupées :</strong> les casse-têtes rapides (5-10 min) s’intègrent facilement à une pause déjeuner ; les jeux de plateau demandent souvent des sessions plus longues",
     "bk2_p_intro": "Au niveau le plus fondamental, les jeux de plateau et les casse-têtes diffèrent dans la manière dont ils présentent le défi :"
-  },
-  "teacher": {
-    "title": "Espace enseignants · BoardDuel",
-    "subtitle": "Créez des classes, invitez des élèves et consultez leurs résultats.",
-    "no_class": "Aucune classe",
-    "create_class": "Créer une classe",
-    "invite_code": "Code d’invitation"
   },
   "error": {
     "network": "Erreur réseau",

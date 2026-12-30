@@ -1186,50 +1186,6 @@
     "overlay_wechat_title": "Mit WeChat scannen um mit Freunden zu teilen",
     "react_tip": "⚡ Reagieren Sie auf das Spiel von heute"
   },
-  "sudoku": {
-    "btn_hint": "💡 Tipp",
-    "daily_title_first": "🎉 Sudoku von heute geloest!",
-    "difficulty": {
-      "easy": "Leicht",
-      "expert": "Experte",
-      "extreme": "Extrem",
-      "hard": "Schwer",
-      "master": "Meister",
-      "medium": "Mittel"
-    },
-    "difficulty_easy": "Leicht",
-    "history_modal_title": "📈 Sudoku-Verlauf",
-    "meta_desc": "Klassisches 9×9 Sudoku — fuellen Sie mit 1-9, sodass jede Zeile, Spalte und 3×3 Kasten jede Ziffer enthaelt. Drei Schwierigkeitsstufen. Kein Login, keine Werbung.",
-    "meta_title": "Sudoku · Numeri Duel",
-    "share_overlay_title": "✅ Statistiken",
-    "stats_mistakes": "Fehler: {n}/{max}",
-    "subtitle": "Fuellen Sie das 9×9 Raster mit 1-9, keine Wiederholungen in einer Zeile, Spalte oder Kasten",
-    "title": "🔢 Sudoku 9×9",
-    "ui": {
-      "battle_in_progress": "⚔️ Im Kampf",
-      "battle_lobby_title": "⚔️ Sudoku Kampf",
-      "btn_auto_check": "✅ Auto-Pruefung",
-      "btn_battle": "⚔️ Kampf",
-      "btn_daily": "📅 Taeglich",
-      "btn_dark_mode": "🌙",
-      "btn_erase": "🧽 Loeschen",
-      "btn_hint": "💡 Tipp",
-      "btn_new_game": "🔄 Neues Spiel",
-      "btn_notes": "✏️ Notizen",
-      "btn_pause": "⏸ Pause",
-      "btn_undo": "↶ Rueckgaengig",
-      "daily_countdown_title": "Bis UTC 0:00 Rollover",
-      "title_auto_check": "Auto-Pruefung (Fehler/Duplikate hervorheben)",
-      "title_copy_code": "Klicken zum Kopieren des Raumcodes",
-      "title_dark_mode": "Dunkelmodus",
-      "title_erase": "Loeschen",
-      "title_hint": "Korrekte Zahl anzeigen",
-      "title_notes": "Notizen-Modus (Bleistift-Kandidaten)",
-      "title_pause": "Pause/Fortsetzen",
-      "title_undo": "Rueckgaengig"
-    },
-    "ui.btn_pause": "⏸ Pause"
-  },
   "bd_404_1": "Seite nicht gefunden",
   "bd_404_2": "Die aufgerufene Seite existiert nicht oder wurde entfernt.",
   "bd_404_3": "NumeriDuel",
@@ -1579,29 +1535,9 @@
     "password_mismatch": "Passwords do not Spiel",
     "reset_failed": "Reset Fehlgeschlagen"
   },
-  "two048": {
-    "solo": "Solo Spielen",
-    "goal": "Ziel: 2048",
-    "hint": "Swipe mit arrow keys / buttons to merge"
-  },
   "archive": {
     "newgame": "Neues Spiel started (Advanced · 30 cells removed)",
     "newgame2": "Neues Spiel started (Advanced · 30 cells removed)"
-  },
-  "puzzle": {
-    "howto": "Spielanleitung",
-    "title": "Number Rätsel Guide",
-    "slide": "Schiebe die Zahlen",
-    "order": "Arrange Alle numbers in order 1, 2, 3...",
-    "fewer": "Fewer Züge is better",
-    "try": "Try to finish in the fewest Züge",
-    "next": "Weiter",
-    "skip": "Überspringen",
-    "title2": "📖 Spielanleitung Number Rätsel",
-    "slide2": "Tippe auf eine an die Lücke angrenzende Zahl, um sie hineinzuschieben.",
-    "restore": "Stelle die Reihenfolge wieder her",
-    "order2": "Arrange Alle numbers in order 1, 2, 3...",
-    "try2": "Try to finish in the fewest Züge."
   },
   "train": {
     "pair_easy": "Pairs Leicht",
@@ -1645,14 +1581,6 @@
     "even": "Ausgeglichen",
     "started": "Spiel gestartet"
   },
-  "bulls": {
-    "ai_status_you": "KI-Duell · Schwierigkeit: Normal · Du rätst zuerst",
-    "ai_status": "AI Duell · Schwierigkeit: Normal"
-  },
-  "ml15": {
-    "you": "● Du",
-    "cpu": "● Computer-KI"
-  },
   "coach": {
     "new_black": "🆕 Neues Spiel: du spielst ⚫ und beginnst.",
     "new_x": "🆕 Neues Spiel: du spielst ✕ und beginnst.",
@@ -1671,9 +1599,6 @@
     "top10": "Top 10 %",
     "refresh": "Aktualisieren",
     "season_ends": "Saisonende"
-  },
-  "pyramid": {
-    "hint": "Tippe 3 Zellen in Reihenfolge, um eine Gleichung zu bilden"
   },
   "seo": {
     "software_name": "Board Duell - Classic Board Games",
@@ -2737,13 +2662,6 @@
     "bk2_p40": "<strong>Für ältere Erwachsene:</strong> Beide Typen zeigen kognitive Vorteile. Brettspiele bieten wertvolle soziale Interaktion; Puzzles liefern beruhigende Solo-Übung",
     "bk2_p41": "<strong>Für beschäftigte Menschen:</strong> Kurze Puzzles (5–10 Min) passen gut in die Mittagspause; Brettspiele brauchen oft längere, feste Sitzungen",
     "bk2_p_intro": "Auf grundlegender Ebene unterscheiden sich Brettspiele und Puzzlespiele darin, wie sie die Herausforderung präsentieren:"
-  },
-  "teacher": {
-    "title": "Lehrerbereich · BoardDuel",
-    "subtitle": "Erstelle Klassen, lade Schüler ein und sieh ihre Ergebnisse.",
-    "no_class": "Keine Klassen",
-    "create_class": "Klasse erstellen",
-    "invite_code": "Einladungscode"
   },
   "error": {
     "network": "Netzwerkfehler",

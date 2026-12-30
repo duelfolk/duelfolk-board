@@ -82,6 +82,11 @@ const END_DELAY_MS = 1500;
 const HUMAN: Player = 1;                              // 人类执黑先手
 const AI: Player = opponent(HUMAN);
 
+/**
+ * 产品层棋盘尺寸：单值 19。
+ * 9/13 路已于 2026-10-05 产品决定永久下线（提交 43109bc）；引擎/渲染器仍为 size 泛型，
+ * 仅用于复用与单测。若将来要恢复小盘，需同时改这里、精准落子辅助、KataGo 输入与联机协议。
+ */
 type Size = 19;
 type Screen = 'match' | 'end';
 
@@ -1827,8 +1832,8 @@ window.addEventListener('i18n:change', () => { try { updateInfo(); } catch (e) {
 (function redirectBare(): void {
   const q = new URLSearchParams(location.search);
   if (q.get('mode') || q.get('c') || q.get('room') || q.get('code')) return;
-  const sz = q.get('size');
-  location.replace(sz ? `${MODE_PAGE}?size=${sz}` : MODE_PAGE);
+  // 产品层只有 19 路，不再透传 ?size=（9/13 路已下线，lobby 也没有尺寸入口）。
+  location.replace(MODE_PAGE);
 })();
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

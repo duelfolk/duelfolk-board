@@ -1202,49 +1202,6 @@
     "overlay_wechat_title": "微信扫一扫分享给好友",
     "react_tip": "⚡ 给今日对局一个反应"
   },
-  "sudoku": {
-    "btn_hint": "💡 提示",
-    "daily_title_first": "🎉 今日数独解出!",
-    "difficulty": {
-      "easy": "简单",
-      "expert": "专家",
-      "extreme": "极限",
-      "hard": "困难",
-      "master": "大师",
-      "medium": "中等"
-    },
-    "difficulty_easy": "简单",
-    "history_modal_title": "📈 数独历史趋势",
-    "meta_desc": "经典 9×9 数独，填入 1-9 使每行每列每宫都包含 1-9。3 档难度可选，无登录无广告。",
-    "meta_title": "数独 · 数学对决",
-    "share_overlay_title": "✅ 战绩",
-    "stats_mistakes": "错误: {n}/{max}",
-    "subtitle": "在 9×9 九宫格中填入 1-9，每行每列每宫不重复",
-    "title": "🔢 数独 9×9",
-    "ui": {
-      "battle_in_progress": "⚔️ 对战中",
-      "battle_lobby_title": "⚔️ 数独对战",
-      "btn_auto_check": "✅ 自动检查",
-      "btn_battle": "⚔️ 对战",
-      "btn_daily": "📅 每日挑战",
-      "btn_dark_mode": "🌙",
-      "btn_erase": "🧽 擦除",
-      "btn_hint": "💡 提示",
-      "btn_new_game": "🔄 新游戏",
-      "btn_notes": "✏️ 笔记",
-      "btn_pause": "⏸ 暂停",
-      "btn_undo": "↶ 撤销",
-      "daily_countdown_title": "距离 UTC 0 点换题",
-      "title_auto_check": "自动检查(实时标出错误/重复)",
-      "title_copy_code": "点击复制房间码",
-      "title_dark_mode": "深色模式",
-      "title_erase": "擦除",
-      "title_hint": "提示正确数字",
-      "title_notes": "笔记模式(铅笔标记候选数字)",
-      "title_pause": "暂停/继续",
-      "title_undo": "撤销"
-    }
-  },
   "bd_404_1": "页面走丢了",
   "bd_404_2": "您访问的页面不存在或已被移除。",
   "bd_404_3": "NumeriDuel 数学对决",
@@ -1594,29 +1551,9 @@
     "password_mismatch": "两次密码不一致",
     "reset_failed": "重置失败"
   },
-  "two048": {
-    "solo": "单人自玩",
-    "goal": "🎯 目标 2048",
-    "hint": "用方向键 / 按钮滑动合并"
-  },
   "archive": {
     "newgame": "新对局开始（进阶 · 挖空 30 格）",
     "newgame2": "新游戏开始（进阶 · 挖空 30 格）"
-  },
-  "puzzle": {
-    "howto": "📖 玩法",
-    "title": "数字华容道玩法",
-    "slide": "滑动数字",
-    "order": "让所有数字按 1, 2, 3... 顺序排列",
-    "fewer": "步数越少越好",
-    "try": "尝试用最少的步数完成挑战",
-    "next": "下一步",
-    "skip": "跳过",
-    "title2": "📖 数字华容道玩法",
-    "slide2": "点击与空格相邻的数字，让它滑入空位。",
-    "restore": "恢复顺序",
-    "order2": "让所有数字按 1, 2, 3... 顺序排列。",
-    "try2": "尝试用最少的步数完成挑战。"
   },
   "train": {
     "pair_easy": "配对 easy",
@@ -1660,14 +1597,6 @@
     "even": "势均力敌",
     "started": "对局开始"
   },
-  "bulls": {
-    "ai_status_you": "人机对弈 · 难度: 普通 · 你先猜",
-    "ai_status": "人机对弈 · 难度: 普通"
-  },
-  "ml15": {
-    "you": "● 你 (你)",
-    "cpu": "● 电脑 AI"
-  },
   "coach": {
     "new_black": "🆕 新对局开始，你执 ⚫ 先行。",
     "new_x": "🆕 新对局开始，你执 ✕ 先行。",
@@ -1686,9 +1615,6 @@
     "top10": "前 10%",
     "refresh": "刷新",
     "season_ends": "本季剩余"
-  },
-  "pyramid": {
-    "hint": "点击 3 个格子，按顺序组成算式"
   },
   "home_v2": {
     "play_now": "立即游玩",
@@ -2734,13 +2660,6 @@
     "bk2_p40": "<strong>对老年人：</strong>两类游戏都有认知益处。棋类游戏增加有价值的社交互动；解谜游戏提供让人放松的单人练习",
     "bk2_p41": "<strong>对忙碌的人：</strong>5-10 分钟的解谜可以安插进午休；棋类游戏则需要更长的整段时间",
     "bk2_p_intro": "在最根本的层面，棋类游戏与解谜游戏在挑战的呈现方式上有所不同："
-  },
-  "teacher": {
-    "title": "教师端 · BoardDuel",
-    "subtitle": "创建课堂、邀请学生、查看他们的成绩。",
-    "no_class": "暂无课堂",
-    "create_class": "创建课堂",
-    "invite_code": "邀请码"
   },
   "error": {
     "network": "网络错误",
