@@ -49,6 +49,45 @@ export function collectEmptyStringPaths(obj, prefix = '', out = []) {
   return out;
 }
 
+/**
+ * 6 语言键对齐门禁（T-002，2026-12-30）：
+ * 展开 public/i18n/{en,zh,ja,es,fr,de}.json 的点路径键集合，
+ * 以 en 为基准，断言每门语言与其完全一致（不多、不少）。
+ * 任一非 en 词典缺键或混入 en 没有的键即硬失败。
+ * 返回 { ok, errors, notes }；errors 为每条语言的 missing/extra 明细。
+ */
+export function collectDottedKeys(obj, prefix = '', out = []) {
+  for (const [k, v] of Object.entries(obj)) {
+    const p = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === 'object' && !Array.isArray(v)) collectDottedKeys(v, p, out);
+    else out.push(p);
+  }
+  return out;
+}
+
+export function assertKeyParity(dicts, langs = ALL_LANGS) {
+  const errors = [];
+  const notes = [];
+  const ref = langs[0];
+  const refSet = new Set(collectDottedKeys(dicts[ref]));
+  for (const l of langs.slice(1)) {
+    const s = new Set(collectDottedKeys(dicts[l]));
+    const missing = [...refSet].filter((k) => !s.has(k));
+    const extra = [...s].filter((k) => !refSet.has(k));
+    if (missing.length || extra.length) {
+      errors.push(
+        `public/i18n/${l}.json 与 ${ref} 键不齐 (缺 ${missing.length} / 多 ${extra.length}):` +
+          (missing.length ? ` 缺 [${missing.slice(0, 10).join(', ')}${missing.length > 10 ? '…' : ''}]` : '') +
+          (extra.length ? ` 多 [${extra.slice(0, 10).join(', ')}${extra.length > 10 ? '…' : ''}]` : ''),
+      );
+    } else {
+      notes.push(`public/i18n/${l}.json 与 ${ref} 键完全对齐 (${s.size} 键)`);
+    }
+  }
+  notes.push(`${langs.length} 语言键对齐门禁：基准 ${ref} = ${refSet.size} 键`);
+  return { ok: errors.length === 0, errors, notes };
+}
+
 export function readLobbyHtml(game, root = ROOT) {
   return fs.readFileSync(path.join(root, 'games', game, 'lobby', 'index.html'), 'utf8');
 }
@@ -106,6 +145,14 @@ export function runStaticChecks(root = ROOT) {
     if (empties.length) errors.push(`public/i18n/${l}.json 存在 ${empties.length} 个空串值: ${empties.slice(0, 10).join(', ')}`);
   }
 
+  // 6 语言键对齐门禁（T-002，2026-12-30）：public/i18n 六语键集合必须与 en 完全一致，
+  // 任一非 en 词典缺键/多键即硬失败，防止「ja/es/fr/de 漏补单一键、toast 露出原始 key」回归。
+  {
+    const parity = assertKeyParity(dicts);
+    errors.push(...parity.errors);
+    notes.push(...parity.notes);
+  }
+
   const tmRef = isTmReferencedOnline(root);
   const tmDir = path.join(root, 'i18n', 'tm');
   if (tmRef) {
@@ -160,5 +207,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     for (const e of r.errors.slice(0, 40)) console.error('  - ' + e);
     process.exit(1);
   }
-  console.log('[i18n-completeness] ALL_I18N_COMPLETENESS_GREEN (non-en dicts 0 empty strings, 8 lobby H1 six-lang keys complete)');
+  console.log('[i18n-completeness] ALL_I18N_COMPLETENESS_GREEN (non-en dicts 0 empty strings, 8 lobby H1 six-lang keys complete, 6-lang key parity green)');
 }

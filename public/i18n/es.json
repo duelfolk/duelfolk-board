@@ -2532,6 +2532,7 @@
     "bg_common_reconnect_failed": "Conexión perdida: no se pudo reconectar. Sala {code}: comparte este código para retomar la partida.",
     "bg_common_opponent_left": "El oponente se fue",
     "bg_common_reconnected": "Reconectado",
+    "bg_common_review_after_over": "Revisa las jugadas cuando termina la partida.",
     "bg_common_finish_first": "Termina primero una partida",
     "bg_common_connected_room": "Conectado · sala {code}",
     "bg_common_no_moves_yet": "Aún no hay movimientos",

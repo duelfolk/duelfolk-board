@@ -2532,6 +2532,7 @@
     "bg_common_reconnect_failed": "Connexion perdue — reconnexion impossible. Salle {code} : partagez ce code pour reprendre la partie.",
     "bg_common_opponent_left": "L'adversaire est parti",
     "bg_common_reconnected": "Reconnecté",
+    "bg_common_review_after_over": "Revoyez les coups après la fin de la partie.",
     "bg_common_finish_first": "Terminez d'abord une partie",
     "bg_common_connected_room": "Connecté · salle {code}",
     "bg_common_no_moves_yet": "Aucun coup pour l'instant",

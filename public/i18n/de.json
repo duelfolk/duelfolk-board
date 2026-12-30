@@ -2532,6 +2532,7 @@
     "bg_common_reconnect_failed": "Verbindung verloren — Wiederverbindung fehlgeschlagen. Raum {code}: Teile diesen Code, um die Partie fortzusetzen.",
     "bg_common_opponent_left": "Gegner hat verlassen",
     "bg_common_reconnected": "Neu verbunden",
+    "bg_common_review_after_over": "Züge nach dem Ende der Partie überprüfen.",
     "bg_common_finish_first": "Beende zuerst ein Spiel",
     "bg_common_connected_room": "Verbunden · Raum {code}",
     "bg_common_no_moves_yet": "Noch keine Züge",
