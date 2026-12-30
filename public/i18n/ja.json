@@ -2531,6 +2531,7 @@
     "bg_common_reconnect_failed": "接続が切断され、再接続に失敗しました。部屋 {code}：このコードを共有すると再開できます。",
     "bg_common_opponent_left": "相手が退室しました",
     "bg_common_reconnected": "再接続しました",
+    "bg_common_review_after_over": "対局終了後に棋譜を振り返れます",
     "bg_common_finish_first": "まず対局を終了してください",
     "bg_common_connected_room": "接続完了 · 部屋 {code}",
     "bg_common_no_moves_yet": "まだ手がありません",
