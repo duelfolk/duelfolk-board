@@ -56,7 +56,8 @@
       random_aria: 'Open a random board',
       yellow_h2: 'Daily boards & your ladder',
       yellow_sub: 'Three rotating boards a day, real player standings and coins to spend in the shop.',
-      soon_note: 'Still in development — not open yet'
+      soon_note: 'Still in development — not open yet',
+      lb_no_feed: 'Live leaderboard feed runs on the official site — preview has no ranking feed.'
     },
     zh: {
       home_h1_a: '经典棋局，',
@@ -109,7 +110,8 @@
       random_aria: '随机打开一款棋',
       yellow_h2: '今日棋盘与你的天梯',
       yellow_sub: '每天轮换三款棋打卡，查看真实高手榜，把对局赢来的金币拿去兑换好礼。',
-      soon_note: '功能仍在开发打磨中，暂未开放'
+      soon_note: '功能仍在开发打磨中，暂未开放',
+      lb_no_feed: '实时排行榜接口在正式站开放，预览域暂无排名数据。'
     },
     ja: {
       home_h1_a: '定番ボードゲーム、',
@@ -162,7 +164,8 @@
       random_aria: 'ランダムにボードを開く',
       yellow_h2: 'デイリーボードとランキング',
       yellow_sub: '毎日3つのおすすめボード、実際のプレイヤー順位、ショップで使えるコイン。',
-      soon_note: '開発中のモードのため、まだプレイできません'
+      soon_note: '開発中のモードのため、まだプレイできません',
+      lb_no_feed: 'リアルタイムランキングは公式サイトで更新されます（プレビュー域では未接続）。'
     },
     es: {
       home_h1_a: 'Clásicos de mesa.',
@@ -215,7 +218,8 @@
       random_aria: 'Abrir un juego al azar',
       yellow_h2: 'Tableros diarios y tu liga',
       yellow_sub: 'Tres tableros que rotan cada día, clasificaciones reales y monedas para la tienda.',
-      soon_note: 'Aún en desarrollo, todavía no disponible'
+      soon_note: 'Aún en desarrollo, todavía no disponible',
+      lb_no_feed: 'La clasificación en vivo funciona en el sitio oficial; la vista previa no tiene datos.'
     },
     fr: {
       home_h1_a: 'Grands classiques.',
@@ -268,7 +272,8 @@
       random_aria: 'Ouvrir un jeu au hasard',
       yellow_h2: 'Plateaux du jour et classement',
       yellow_sub: 'Trois plateaux renouvelés chaque jour, un vrai classement et des pièces à dépenser.',
-      soon_note: 'Encore en développement, pas encore ouvert'
+      soon_note: 'Encore en développement, pas encore ouvert',
+      lb_no_feed: 'Le classement en direct fonctionne sur le site officiel ; l’aperçu n’a pas de données.'
     },
     de: {
       home_h1_a: 'Klassische Spiele.',
@@ -321,7 +326,8 @@
       random_aria: 'Zufälliges Spiel öffnen',
       yellow_h2: 'Tagesbretter & deine Leiter',
       yellow_sub: 'Drei wechselnde Spiele pro Tag, echte Ranglisten und Münzen für den Shop.',
-      soon_note: 'Noch in Entwicklung, noch nicht verfügbar'
+      soon_note: 'Noch in Entwicklung, noch nicht verfügbar',
+      lb_no_feed: 'Die Live-Rangliste läuft auf der offiziellen Website — die Vorschau hat keine Rankings.'
     }
   };
 
@@ -507,9 +513,26 @@
     }
   }
 
+  function checkLbFallback() {
+    var sub = document.getElementById('lbSub');
+    if (!sub) return;
+    var rows = document.getElementById('lbRows');
+    if (rows && rows.querySelector('.wrow')) return;
+    var isFlagged = sub.getAttribute('data-pg-lb-fallback') === '1';
+    var txt = sub.textContent || '';
+    var looksLoading = /loading|正在加载|読み込み|Cargando|Chargement|Laden/i.test(txt);
+    if (isFlagged || looksLoading) {
+      sub.setAttribute('data-pg-lb-fallback', '1');
+      sub.setAttribute('data-i18n-skip', '');
+      sub.removeAttribute('data-i18n');
+      sub.textContent = t('lb_no_feed');
+    }
+  }
+
   function refreshAll() {
     applyPgDict();
     syncStartBar();
+    if (document.querySelector('[data-pg-lb-fallback="1"]')) checkLbFallback();
   }
 
   function boot() {
@@ -519,6 +542,7 @@
     initLobbyCards();
   }
 
+  setTimeout(checkLbFallback, 5000);
   window.addEventListener('i18n:ready', function () { setTimeout(refreshAll, 0); });
   window.addEventListener('i18n:change', function () { setTimeout(refreshAll, 0); });
   window.addEventListener('language-changed', function () { setTimeout(refreshAll, 0); });

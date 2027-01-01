@@ -454,7 +454,7 @@ const RAIL_NEXT = `<button type="button" class="rail-btn" data-rail-target="part
 const BADGE_USERS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.8 3.8-5 6.5-5s5.3 1.2 6.5 5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 15.3c1.8.7 3 2.1 3.7 4.7"/></svg>`;
 const BADGE_ROBOT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4M8.5 12.5h.01M15.5 12.5h.01M9 16.5h6"/></svg>`;
 const BADGE_GRID = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M3.5 9h17M3.5 15h17M9 3.5v17M15 3.5v17"/></svg>`;
-const BADGE_SWORDS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l7 7M14 10l7-7M14 10l7 11M10 14l-7 7M10 14L3 3M14 14l-4-4"/></svg>`;
+const BADGE_SWORDS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8a3.2 3.2 0 0 1 1.9 5.8L15.2 14H8.8l1.3-5.4A3.2 3.2 0 0 1 12 2.8z"/><path d="M7 17.5h10M8.8 14l-1.5 3.5h9.4L15.2 14"/></svg>`;
 
 function buildHomeMain(): string {
   const mosaicSlugs: Slug[] = ['chess', 'xiangqi', 'reversi', 'gomoku'];
@@ -465,7 +465,7 @@ function buildHomeMain(): string {
   </a>`).join('');
 
   const railCards = SLUGS.map((s) => `<a class="rail-card" href="/games/${s}/lobby/">
-    <img src="/playground-assets/games/${s}.svg" alt="${esc(tEn(NAV_KEY[s]))}" loading="lazy" />
+    <img src="/playground-assets/games/${s}.svg" alt="${esc(tEn(NAV_KEY[s]))}" />
     <span class="tile-pill pill-1v1">1v1</span>
     <span class="card-cap"><span data-i18n="${NAV_KEY[s]}">${esc(tEn(NAV_KEY[s]))}</span><small data-pg-text="open_lobby" data-i18n-skip>${esc(tPgEn('open_lobby'))}</small></span>
   </a>`).join('');
@@ -473,7 +473,7 @@ function buildHomeMain(): string {
   const tiles = SLUGS.map((s) => {
     const tags = FAST_SLUGS.has(s) ? '1v1 fast' : '1v1 strategy';
     return `<a class="game-tile" href="/games/${s}/lobby/" data-tags="${tags}" data-kw="${esc(KW[s])}">
-      <img src="/playground-assets/games/${s}.svg" alt="${esc(tEn(NAV_KEY[s]))}" width="220" height="220" loading="lazy" />
+      <img src="/playground-assets/games/${s}.svg" alt="${esc(tEn(NAV_KEY[s]))}" width="220" height="220" />
       <span class="tile-pill pill-1v1">1v1</span>
       <span class="card-cap"><span data-i18n="${NAV_KEY[s]}">${esc(tEn(NAV_KEY[s]))}</span><small>BoardDuel</small></span>
     </a>`;
