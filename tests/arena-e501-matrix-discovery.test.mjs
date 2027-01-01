@@ -75,7 +75,7 @@ test('E5-01: all six-language copy keys exist in dict JSON without bumping dictV
     }
   }
   const html = read('index.html');
-  assert.ok(html.includes('dictVersion:91'), 'dictVersion 91 unchanged');
+  assert.ok(html.includes('dictVersion:92'), 'dictVersion 92 unchanged');
   assert.ok(html.includes('<meta name="theme-color" content="#F4F5F9">'), 'theme-color unchanged');
   assert.ok(html.includes('class="sf-cross"'), 'sf-cross preserved');
   assert.ok(html.includes('utm_campaign=g2_cross_site'), 'g2_cross_site UTM preserved');

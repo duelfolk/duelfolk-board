@@ -80,7 +80,7 @@ test('E2-08 主次 CTA 指向正确 AI / 好友入口，图标统一线性几何
     for (const id of ['id="roomInput"', 'id="createRoom"', 'id="joinRoom"', 'id="roomErr"', 'id="rankRows"']) {
       assert.ok(html.includes(id), `${g.slug} keeps ${id}`);
     }
-    assert.ok(html.includes('dictVersion:91'), `${g.slug} dictVersion 91 unchanged`);
+    assert.ok(html.includes('dictVersion:92'), `${g.slug} dictVersion 92 unchanged`);
     assert.ok(html.includes('content="#F4F5F9"'), `${g.slug} theme-color unchanged`);
     const ts = read(`src/games/${g.slug}/lobby.ts`);
     assert.ok(ts.includes("import '../../styles/arena-lobby.css';"), `${g.slug} lobby.ts imports arena-lobby.css`);

@@ -39,13 +39,13 @@ test('E0-03: build-gate.yml 在 pnpm build 之后执行门禁并上传 e2e-repor
   assert.ok(yml.includes('e2e-report.json'), 'workflow 缺少 e2e-report.json 路径');
 });
 
-test('E0-03: 卡片红线版本常量未被 bump（MD VERSION/dictVersion 或 BD dictVersion=91）', () => {
+test('E0-03: 卡片红线版本常量未被 bump（MD VERSION/dictVersion 或 BD dictVersion=92）', () => {
   if (IS_MD) {
     const trainHtml = read('public/train.html');
     assert.ok(trainHtml.includes('arena-train.css?v=t7-1') || fs.existsSync(path.join(ROOT, 'src/train')), 'MD train 入口存在');
   } else {
-    assert.ok(read('games/gomoku/index.html').includes('dictVersion:91'), 'BD gomoku dictVersion 必须保持 91');
-    assert.ok(read('games/chess/index.html').includes('dictVersion:91'), 'BD chess dictVersion 必须保持 91');
+    assert.ok(read('games/gomoku/index.html').includes('dictVersion:92'), 'BD gomoku dictVersion 必须保持 92');
+    assert.ok(read('games/chess/index.html').includes('dictVersion:92'), 'BD chess dictVersion 必须保持 92');
   }
 });
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-site="board">
 <head>
-  <script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:91,fallback:"en"};</script>
+  <script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:92,fallback:"en"};</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F4F5F9">
@@ -179,12 +179,12 @@
         <div class="card card-accent">
           <div class="card-title" data-i18n="membership.coins_balance">🪙 Points Balance</div>
           <div class="card-value" id="m-coins">--</div>
-          <div class="card-meta" data-i18n-html="membership.coins_total_label">Total Earned <span id="m-coins-total">--</span> points</div>
+          <div class="card-meta" data-i18n-skip><span data-i18n="membership.coins_total_pre">Total earned</span> <span id="m-coins-total">--</span> <span data-i18n="membership.coins_total_post">points</span></div>
         </div>
         <div class="card" id="m-adfree-card">
           <div class="card-title" data-i18n="membership.adfree_status">🛡️ Ad-Free Status</div>
-          <div class="card-value" id="m-adfree-status">--</div>
-          <div class="card-meta" id="m-adfree-meta">--</div>
+          <div class="card-value" id="m-adfree-status" data-i18n-skip>--</div>
+          <div class="card-meta" id="m-adfree-meta" data-i18n-skip>--</div>
         </div>
       </div>
 
@@ -194,11 +194,11 @@
         <p style="font-size:.88rem;opacity:.9;margin-bottom:12px" data-i18n-html="membership.invite_desc">Get <b>500 points</b> per valid new user invited, extra ad-free at 3/5/10 people</p>
         <div class="invite-link-row">
           <input id="m-invite-link" type="text" readonly />
-          <button id="m-copy-link" data-i18n="membership.copy_link">Copy</button>
+          <button id="m-copy-link">Copy</button>
         </div>
         <div style="font-size:.85rem;margin-top:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <span data-i18n-html="membership.invited_count">Invited: <b id="m-invite-count">0</b> people</span>
-          <span id="m-invite-next" style="opacity:.9"></span>
+          <span data-i18n-skip><span data-i18n="membership.invited_pre">Invited:</span> <b id="m-invite-count">0</b> <span data-i18n="membership.invited_post">people</span></span>
+          <span id="m-invite-next" style="opacity:.9" data-i18n-skip></span>
         </div>
       </div>
 
@@ -211,10 +211,10 @@
           #m-booster-card .booster-name { font-weight:700; font-size:.85rem; min-width:64px }
           #m-booster-card .booster-timer { margin-top:10px; font-weight:800; color:#b45309; font-size:.95rem; font-variant-numeric:tabular-nums }
         </style>
-        <div class="card-title">⚡ 增益道具（Booster）</div>
-        <div class="card-meta" style="margin-bottom:10px">激活后 30 分钟内，对局金币收益变为 1.5× 或 2×。</div>
-        <div id="m-booster-list" class="booster-list"></div>
-        <div id="m-booster-timer" class="booster-timer" style="display:none"></div>
+        <div class="card-title" data-i18n="membership.booster_title">⚡ Booster Items</div>
+        <div class="card-meta" style="margin-bottom:10px" data-i18n="membership.booster_desc">For 30 minutes after activation, match points earnings become 1.5× or 2×.</div>
+        <div id="m-booster-list" class="booster-list" data-i18n-skip></div>
+        <div id="m-booster-timer" class="booster-timer" style="display:none" data-i18n-skip></div>
       </div>
 
       <!-- Tab 切换 -->
@@ -226,15 +226,15 @@
 
       <!-- 每日任务 -->
       <div id="tab-quests" class="tab-panel">
-        <div id="quests-list" class="quest-list"><div class="loading" data-i18n="membership.loading">Loading...</div></div>
-        <div id="claim-all-row" style="margin-top:16px;text-align:center;display:none">
-          <button class="btn" id="claim-all-btn" data-i18n-html="membership.claim_all">Claim All ( +<span id="claim-all-amount">0</span> )</button>
+        <div id="quests-list" class="quest-list" data-i18n-skip><div class="loading" data-i18n="membership.loading">Loading...</div></div>
+        <div id="claim-all-row" style="margin-top:16px;text-align:center;display:none" data-i18n-skip>
+          <button class="btn" id="claim-all-btn"><span data-i18n="membership.claim_all_pre">Claim All ( +</span><span id="claim-all-amount">0</span><span data-i18n="membership.claim_all_post"> )</span></button>
         </div>
       </div>
 
       <!-- 积分历史 -->
       <div id="tab-history" class="tab-panel hidden">
-        <div id="history-list" class="loading" data-i18n="membership.loading">Loading...</div>
+        <div id="history-list" class="loading" data-i18n-skip>Loading...</div>
       </div>
 
       <!-- 排行榜 -->
@@ -243,7 +243,7 @@
           <button class="btn btn-secondary btn-sm" data-lb="coins" data-i18n="membership.lb_coins">Points</button>
           <button class="btn btn-secondary btn-sm" data-lb="invites" data-i18n="membership.lb_invites">Invites</button>
         </div>
-        <div id="lb-content" class="loading" data-i18n="membership.loading">Loading...</div>
+        <div id="lb-content" class="loading" data-i18n-skip>Loading...</div>
       </div>
 
     </div>
@@ -253,8 +253,10 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "会员中心",
-    "description": "积分余额、每日任务、邀请进度、免广告特权一站式管理"
+    "name": "Membership Center",
+    "description": "Manage your points balance, daily quests, invite progress and ad-free privileges in one place.",
+    "i18n-name": "membership.jsonld_name",
+    "i18n-desc": "membership.jsonld_desc"
   }
   </script>
 
@@ -268,10 +270,22 @@
   (function(){
     'use strict';
 
+    // 会员页内联文案 i18n：第 4 参才是兜底文案（t(key, vars, lang, fallback)）
+    function T(k, vars, fb){
+      try { if (window.i18n && window.i18n.t) return window.i18n.t(k, vars || undefined, undefined, fb); } catch(e){}
+      return fb || k;
+    }
+    function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]); }); }
+    function langTag(){
+      var l = document.documentElement.getAttribute('lang') || 'en';
+      return l === 'zh' ? 'zh-CN' : l;
+    }
+
     var tabs = document.querySelectorAll('.tab');
     var panels = document.querySelectorAll('.tab-panel');
     var currentTab = 'quests';
     var lbType = 'coins';
+    var state = { me: null, quests: null, invite: null, history: null, lb: null, lbLoading: false };
 
     // Tab 切换
     tabs.forEach(function(t){
@@ -328,16 +342,8 @@
         .then(function(r){ return r.json(); })
         .then(function(d){
           if (!d || d.error) return;
-          document.getElementById('m-coins').textContent = d.coins.toLocaleString();
-          // streak 历史
-          var af = d.ad_free;
-          if (af && af.active && af.days_remaining > 0) {
-            document.getElementById('m-adfree-status').textContent = af.days_remaining + ' 天';
-            document.getElementById('m-adfree-meta').textContent = '到期: ' + new Date(af.expires_at).toLocaleDateString();
-          } else {
-            document.getElementById('m-adfree-status').textContent = '未激活';
-            document.getElementById('m-adfree-meta').textContent = '本站暂未投放广告';
-          }
+          state.me = d;
+          renderMe();
         });
 
       fetch('/api/coins/me', {credentials:'same-origin'})
@@ -349,41 +355,75 @@
         });
     }
 
+    function renderMe(){
+      var d = state.me;
+      if (!d) return;
+      document.getElementById('m-coins').textContent = d.coins.toLocaleString();
+      var af = d.ad_free;
+      if (af && af.active && af.days_remaining > 0) {
+        var expires = new Date(af.expires_at).toLocaleDateString(langTag());
+        document.getElementById('m-adfree-status').textContent = T('membership.adfree_days', {n: af.days_remaining}, af.days_remaining + ' days');
+        document.getElementById('m-adfree-meta').textContent = T('membership.adfree_expires', {date: expires}, 'Expires: ' + expires);
+      } else {
+        document.getElementById('m-adfree-status').textContent = T('membership.adfree_inactive', null, 'Inactive');
+        document.getElementById('m-adfree-meta').textContent = T('membership.adfree_no_ads', null, 'No ads are currently shown on this site');
+      }
+    }
+
+    var QUEST_TITLE_KEYS = {
+      play_3: 'membership.quest_play_3',
+      win_1: 'membership.quest_win_1',
+      daily_challenge: 'membership.quest_daily_challenge',
+      streak_3: 'membership.quest_streak_3',
+      checkin: 'membership.quest_checkin'
+    };
+    function questTitle(q){
+      var k = QUEST_TITLE_KEYS[q.id];
+      return k ? T(k, null, q.title || q.id) : (q.title || '');
+    }
+
     function loadQuests(){
       fetch('/api/membership/quests', {credentials:'same-origin'})
         .then(function(r){ return r.json(); })
         .then(function(d){
           if (!d || !d.quests) return;
-          var html = '';
-          var canClaimIds = [];
-          d.quests.forEach(function(q){
-            var cls = q.completed ? (q.claimed ? 'claimed' : 'done') : '';
-            var statusHtml = '';
-            if (q.claimed) {
-              statusHtml = '<span class="quest-status claimed">已领取</span>';
-            } else if (q.can_claim) {
-              statusHtml = '<button class="quest-status can-claim" data-claim="'+q.id+'">领取 +'+q.reward+'</button>';
-              canClaimIds.push(q.id);
-            } else {
-              statusHtml = '<span class="quest-status" style="background:#f3f4f6;color:#9ca3af">未完成</span>';
-            }
-            html += '<div class="quest '+cls+'">' +
-              '<div class="quest-icon">'+(q.completed?'✓':'·')+'</div>' +
-              '<div class="quest-info"><div class="quest-title">'+q.title+'</div>' +
-              '<div class="quest-reward">奖励: +'+q.reward+' 积分</div></div>' +
-              statusHtml + '</div>';
-          });
-          document.getElementById('quests-list').innerHTML = html;
-          var row = document.getElementById('claim-all-row');
-          if (canClaimIds.length > 0) {
-            row.style.display = 'block';
-            document.getElementById('claim-all-amount').textContent = d.available_to_claim;
-            document.getElementById('claim-all-btn').dataset.ids = JSON.stringify(canClaimIds);
-          } else {
-            row.style.display = 'none';
-          }
+          state.quests = d;
+          renderQuests();
         })
-        .catch(function(){ document.getElementById('quests-list').innerHTML = '<div class="empty">加载失败</div>'; });
+        .catch(function(){ document.getElementById('quests-list').innerHTML = '<div class="empty">'+esc(T('membership.load_failed', null, 'Failed to load'))+'</div>'; });
+    }
+
+    function renderQuests(){
+      var d = state.quests;
+      if (!d) return;
+      var html = '';
+      var canClaimIds = [];
+      d.quests.forEach(function(q){
+        var cls = q.completed ? (q.claimed ? 'claimed' : 'done') : '';
+        var statusHtml = '';
+        if (q.claimed) {
+          statusHtml = '<span class="quest-status claimed">' + esc(T('membership.quest_claimed', null, 'Claimed')) + '</span>';
+        } else if (q.can_claim) {
+          statusHtml = '<button class="quest-status can-claim" data-claim="' + esc(q.id) + '">' + esc(T('membership.quest_claim_btn', {reward: q.reward}, 'Claim +' + q.reward)) + '</button>';
+          canClaimIds.push(q.id);
+        } else {
+          statusHtml = '<span class="quest-status" style="background:#f3f4f6;color:#9ca3af">' + esc(T('membership.quest_incomplete', null, 'Incomplete')) + '</span>';
+        }
+        html += '<div class="quest '+cls+'">' +
+          '<div class="quest-icon">'+(q.completed?'✓':'·')+'</div>' +
+          '<div class="quest-info"><div class="quest-title">'+esc(questTitle(q))+'</div>' +
+          '<div class="quest-reward">'+esc(T('membership.quest_reward', {reward: q.reward}, 'Reward: +' + q.reward + ' points'))+'</div></div>' +
+          statusHtml + '</div>';
+      });
+      document.getElementById('quests-list').innerHTML = html;
+      var row = document.getElementById('claim-all-row');
+      if (canClaimIds.length > 0) {
+        row.style.display = 'block';
+        document.getElementById('claim-all-amount').textContent = d.available_to_claim;
+        document.getElementById('claim-all-btn').dataset.ids = JSON.stringify(canClaimIds);
+      } else {
+        row.style.display = 'none';
+      }
     }
 
     function loadInvite(){
@@ -391,72 +431,112 @@
         .then(function(r){ return r.json(); })
         .then(function(d){
           if (!d || d.error) return;
-          document.getElementById('m-invite-link').value = d.urls[0] || ('https://www.boardduel.com/?ref='+d.code);
-          document.getElementById('m-invite-count').textContent = d.valid_invites;
-          if (d.next_milestone) {
-            document.getElementById('m-invite-next').textContent =
-              '距 '+d.next_milestone.label+' 还差 '+(d.next_milestone.valid-d.valid_invites)+' 人';
-          } else {
-            document.getElementById('m-invite-next').textContent = '🎉 已达成所有里程碑';
-          }
+          state.invite = d;
+          renderInvite();
         });
     }
 
+    function renderInvite(){
+      var d = state.invite;
+      if (!d) return;
+      document.getElementById('m-invite-link').value = d.urls[0] || ('https://www.boardduel.com/?ref='+d.code);
+      document.getElementById('m-invite-count').textContent = d.valid_invites;
+      var el = document.getElementById('m-invite-next');
+      if (d.next_milestone) {
+        var next = d.next_milestone.valid;
+        var left = next - d.valid_invites;
+        el.textContent = T('membership.invite_next_milestone', {next: next, left: left}, left + ' more to reach ' + next + ' invites');
+      } else {
+        el.textContent = T('membership.invite_all_milestones', null, '🎉 All milestones reached');
+      }
+    }
+
     function loadHistory(){
+      document.getElementById('history-list').innerHTML = '<div class="loading">'+esc(T('membership.loading', null, 'Loading...'))+'</div>';
       fetch('/api/coins/history?limit=30', {credentials:'same-origin'})
         .then(function(r){ return r.json(); })
         .then(function(d){
-          if (!d || !d.history) {
-            document.getElementById('history-list').innerHTML = '<div class="empty">暂无记录</div>';
-            return;
-          }
-          if (d.history.length === 0) {
-            document.getElementById('history-list').innerHTML = '<div class="empty">暂无记录</div>';
-            return;
-          }
-          var html = '<div class="card"><table class="lb-table"><thead><tr>'+
-            '<th>类型</th><th>来源</th><th style="text-align:right">积分</th><th style="text-align:right">时间</th></tr></thead><tbody>';
-          d.history.forEach(function(h){
-            var type = h.type === 'earn' ? '🟢 +' : '🔴 −';
-            var color = h.type === 'earn' ? '#16a34a' : '#dc2626';
-            var src = h.source || '';
-            var srcLabel = {checkin:'签到', game_complete:'游戏完成', quest:'每日任务', invite:'邀请好友', purchase:'兑换'}[h.source.split(':')[0]] || h.source;
-            var date = new Date(h.ts).toLocaleString('zh-CN', {hour12:false});
-            html += '<tr><td style="color:'+color+';font-weight:600">'+type+'</td>' +
-              '<td><code style="font-size:.78rem">'+srcLabel+'</code></td>' +
-              '<td style="text-align:right;font-weight:600;color:'+color+'">'+h.amount+'</td>' +
-              '<td style="text-align:right;color:var(--m);font-size:.82rem">'+date+'</td></tr>';
-          });
-          html += '</tbody></table></div>';
-          document.getElementById('history-list').innerHTML = html;
+          state.history = (d && d.history) ? d : { history: [] };
+          renderHistory();
         })
-        .catch(function(){ document.getElementById('history-list').innerHTML = '<div class="empty">加载失败</div>'; });
+        .catch(function(){ document.getElementById('history-list').innerHTML = '<div class="empty">'+esc(T('membership.load_failed', null, 'Failed to load'))+'</div>'; });
+    }
+
+    var SRC_KEYS = {
+      checkin: 'membership.src_checkin',
+      game_complete: 'membership.src_game_complete',
+      quest: 'membership.src_quest',
+      invite: 'membership.src_invite',
+      purchase: 'membership.src_purchase'
+    };
+    function renderHistory(){
+      var d = state.history;
+      if (!d) return;
+      var el = document.getElementById('history-list');
+      if (!d.history || d.history.length === 0) {
+        el.innerHTML = '<div class="empty">'+esc(T('membership.history_empty', null, 'No records yet'))+'</div>';
+        return;
+      }
+      var html = '<div class="card"><table class="lb-table"><thead><tr>'+
+        '<th>'+esc(T('membership.col_type', null, 'Type'))+'</th><th>'+esc(T('membership.col_source', null, 'Source'))+'</th><th style="text-align:right">'+esc(T('membership.col_points', null, 'Points'))+'</th><th style="text-align:right">'+esc(T('membership.col_time', null, 'Time'))+'</th></tr></thead><tbody>';
+      d.history.forEach(function(h){
+        var type = h.type === 'earn' ? '🟢 +' : '🔴 −';
+        var color = h.type === 'earn' ? '#16a34a' : '#dc2626';
+        var src = h.source || '';
+        var prefix = src.split(':')[0];
+        var srcLabel = SRC_KEYS[prefix] ? T(SRC_KEYS[prefix], null, src) : src;
+        var date = new Date(h.ts).toLocaleString(langTag(), {hour12:false});
+        html += '<tr><td style="color:'+color+';font-weight:600">'+type+'</td>' +
+          '<td><code style="font-size:.78rem">'+esc(srcLabel)+'</code></td>' +
+          '<td style="text-align:right;font-weight:600;color:'+color+'">'+h.amount+'</td>' +
+          '<td style="text-align:right;color:var(--m);font-size:.82rem">'+esc(date)+'</td></tr>';
+      });
+      html += '</tbody></table></div>';
+      el.innerHTML = html;
     }
 
     function loadLeaderboard(){
-      document.getElementById('lb-content').innerHTML = '<div class="loading">加载中...</div>';
+      state.lbLoading = true;
+      renderLeaderboard();
       fetch('/api/membership/leaderboard?type='+lbType+'&limit=50', {credentials:'same-origin'})
         .then(function(r){ return r.json(); })
         .then(function(d){
-          if (!d || !d.leaderboard || d.leaderboard.length === 0) {
-            document.getElementById('lb-content').innerHTML = '<div class="empty">暂无玩家</div>';
-            return;
-          }
-          var html = '<div class="card"><table class="lb-table"><thead><tr>'+
-            '<th>排名</th><th>UUID</th><th style="text-align:right">'+(lbType==='coins'?'积分':'邀请')+'</th></tr></thead><tbody>';
-          d.leaderboard.forEach(function(p){
-            var rankCls = p.rank <= 3 ? 'rank-'+p.rank : '';
-            var shortUUID = (p.uuid || '').slice(0,8);
-            html += '<tr><td class="'+rankCls+'">#'+p.rank+'</td>' +
-              '<td><code style="font-size:.78rem;color:var(--m)">'+shortUUID+'...</code>' +
-              (p.ad_free?' <span style="background:#dcfce7;color:#166534;font-size:.7rem;padding:2px 6px;border-radius:4px">免广告</span>':'')+'</td>' +
-              '<td style="text-align:right;font-weight:600">'+(lbType==='coins'?p.total:p.invites)+'</td></tr>';
-          });
-          html += '</tbody></table></div>';
-          html += '<div style="text-align:center;color:var(--m);font-size:.85rem;margin-top:8px">共 '+d.total_players+' 位玩家</div>';
-          document.getElementById('lb-content').innerHTML = html;
+          state.lb = d;
+          state.lbLoading = false;
+          renderLeaderboard();
         })
-        .catch(function(){ document.getElementById('lb-content').innerHTML = '<div class="empty">加载失败</div>'; });
+        .catch(function(){
+          state.lbLoading = false;
+          document.getElementById('lb-content').innerHTML = '<div class="empty">'+esc(T('membership.load_failed', null, 'Failed to load'))+'</div>';
+        });
+    }
+
+    function renderLeaderboard(){
+      var el = document.getElementById('lb-content');
+      if (state.lbLoading) {
+        el.innerHTML = '<div class="loading">'+esc(T('membership.loading', null, 'Loading...'))+'</div>';
+        return;
+      }
+      var d = state.lb;
+      if (!d) return;
+      if (!d.leaderboard || d.leaderboard.length === 0) {
+        el.innerHTML = '<div class="empty">'+esc(T('membership.lb_empty', null, 'No players yet'))+'</div>';
+        return;
+      }
+      var lbCol = lbType === 'coins' ? T('membership.col_points', null, 'Points') : T('membership.col_invites', null, 'Invites');
+      var html = '<div class="card"><table class="lb-table"><thead><tr>'+
+        '<th>'+esc(T('membership.lb_col_rank', null, 'Rank'))+'</th><th>'+esc(T('membership.lb_col_uuid', null, 'UUID'))+'</th><th style="text-align:right">'+esc(lbCol)+'</th></tr></thead><tbody>';
+      d.leaderboard.forEach(function(p){
+        var rankCls = p.rank <= 3 ? 'rank-'+p.rank : '';
+        var shortUUID = (p.uuid || '').slice(0,8);
+        html += '<tr><td class="'+rankCls+'">#'+p.rank+'</td>' +
+          '<td><code style="font-size:.78rem;color:var(--m)">'+esc(shortUUID)+'...</code>' +
+          (p.ad_free?' <span style="background:#dcfce7;color:#166534;font-size:.7rem;padding:2px 6px;border-radius:4px">'+esc(T('membership.lb_adfree_badge', null, 'Ad-free'))+'</span>':'')+'</td>' +
+          '<td style="text-align:right;font-weight:600">'+(lbType==='coins'?p.total:p.invites)+'</td></tr>';
+      });
+      html += '</tbody></table></div>';
+      html += '<div style="text-align:center;color:var(--m);font-size:.85rem;margin-top:8px">'+esc(T('membership.lb_total_players', {n: d.total_players}, d.total_players + ' players'))+'</div>';
+      el.innerHTML = html;
     }
 
     // 任务领取
@@ -486,32 +566,60 @@
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (d && d.ok) {
-          var msg = '领取成功！获得 '+(d.coins_earned||0)+' 积分';
+          var earned = d.coins_earned || 0;
+          var msg = T('membership.quest_claim_success', {n: earned}, 'Claimed! You earned ' + earned + ' points');
           if (typeof Toast !== 'undefined') Toast.show(msg, 'success');
           else alert(msg);
           loadMe();
           loadQuests();
         } else {
-          if (typeof Toast !== 'undefined') Toast.show('领取失败：'+(d.error||''), 'error');
+          var err = (d && d.error) || '';
+          if (typeof Toast !== 'undefined') Toast.show(T('membership.quest_claim_failed', {error: err}, 'Claim failed: ' + err), 'error');
         }
       })
       .catch(function(){
-        if (typeof Toast !== 'undefined') Toast.show('网络错误', 'error');
+        if (typeof Toast !== 'undefined') Toast.show(T('membership.quest_claim_network_error', null, 'Network error'), 'error');
       });
     }
 
     // 复制邀请链接
+    var copyTimer = null;
+    var copyShowing = false;
+    function renderCopyBtn(){
+      var btn = document.getElementById('m-copy-link');
+      if (!btn) return;
+      btn.textContent = copyShowing
+        ? T('membership.copy_done', null, '✓ Copied')
+        : T('membership.copy_link', null, 'Copy');
+    }
     document.getElementById('m-copy-link').addEventListener('click', function(){
       var input = document.getElementById('m-invite-link');
       input.select();
       try {
         navigator.clipboard.writeText(input.value);
-        this.textContent = '✓ 已复制';
-        setTimeout(function(){ this.textContent='复制'; }.bind(this), 1500);
+        copyShowing = true;
+        renderCopyBtn();
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function(){ copyShowing = false; renderCopyBtn(); }, 1500);
       } catch(e){
         document.execCommand('copy');
       }
     });
+
+    // 语言切换 / 词典就绪后重渲染所有服务端数据文案（含数据日期/数字格式）
+    function rerenderAll(){
+      try {
+        renderMe();
+        renderQuests();
+        renderInvite();
+        renderHistory();
+        renderLeaderboard();
+        renderCopyBtn();
+      } catch(e){}
+    }
+    window.addEventListener('i18n:ready', rerenderAll);
+    window.addEventListener('i18n:change', rerenderAll);
+    renderCopyBtn();
 
     checkLogin();
   })();
@@ -528,7 +636,16 @@
     var timerId = null;
     var data = { balance: 0, inventory: [], active: null, boosters: [] };
 
+    function T(k, vars, fb){
+      try { if (window.i18n && window.i18n.t) return window.i18n.t(k, vars || undefined, undefined, fb); } catch(e){}
+      return fb || k;
+    }
     function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]); }); }
+    var BOOSTER_NAME_KEYS = { 'b-15': 'membership.booster_b15', 'b-2x': 'membership.booster_b2x' };
+    function boosterName(b){
+      var k = BOOSTER_NAME_KEYS[b.id];
+      return k ? T(k, null, b.name || b.id) : (b.name || b.id || '');
+    }
 
     function render(){
       var html = '';
@@ -539,18 +656,20 @@
         var gap = Math.max(0, b.cost - data.balance);
         var action;
         if (isActive){
-          action = '<button class="btn btn-secondary btn-sm" disabled>生效中</button>';
+          action = '<button class="btn btn-secondary btn-sm" disabled>'+esc(T('membership.booster_active', null, 'Active'))+'</button>';
         } else if (owned){
-          action = '<button class="btn btn-secondary btn-sm" data-booster="'+esc(b.id)+'" data-act="activate">激活</button>';
+          action = '<button class="btn btn-secondary btn-sm" data-booster="'+esc(b.id)+'" data-act="activate">'+esc(T('membership.booster_activate', null, 'Activate'))+'</button>';
         } else {
-          action = '<button class="btn btn-sm" data-booster="'+esc(b.id)+'" data-act="buy" '+(gap>0?'disabled':'')+'>🪙 '+b.cost+(gap>0?'（差 '+gap+'）':'')+'</button>';
+          var buyLabel = T('membership.booster_buy', {cost: b.cost}, '🪙 ' + b.cost)
+            + (gap>0 ? T('membership.booster_short', {gap: gap}, ' (' + gap + ' short)') : '');
+          action = '<button class="btn btn-sm" data-booster="'+esc(b.id)+'" data-act="buy" '+(gap>0?'disabled':'')+'>'+esc(buyLabel)+'</button>';
         }
         html += '<div class="booster-item">'+
           '<span class="booster-icon">'+esc(b.icon)+'</span>'+
-          '<span class="booster-name">'+esc(b.name)+'</span>'+
+          '<span class="booster-name">'+esc(boosterName(b))+'</span>'+
           action+'</div>';
       }
-      if (!html) html = '<span style="color:var(--m);font-size:.85rem">暂无可购买道具</span>';
+      if (!html) html = '<span style="color:var(--m);font-size:.85rem">'+esc(T('membership.booster_empty', null, 'No boosters available'))+'</span>';
       listEl.innerHTML = html;
       updateTimer();
     }
@@ -564,7 +683,8 @@
       var tick = function(){
         var rem = Math.max(0, data.active.expiresAt - Date.now());
         var mm = Math.floor(rem/60000), ss = Math.floor((rem%60000)/1000);
-        timerEl.textContent = '⚡ 生效中 · '+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+        var timeStr = String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+        timerEl.textContent = T('membership.booster_timer', {time: timeStr}, '⚡ Active · '+timeStr);
         timerEl.style.display = 'block';
         if (rem <= 0) updateTimer();
       };
@@ -573,7 +693,7 @@
     }
 
     function load(){
-      fetch('/api/boosters/me', { credentials:'same-origin' })
+      fetch('/api/boosters/me', { credentials: 'same-origin' })
         .then(function(r){ return r.json(); })
         .then(function(d){ if (d && d.boosters){ data = d; } render(); })
         .catch(function(){ render(); });
@@ -599,6 +719,9 @@
         .then(function(c){ if (c && typeof c.coins === 'number') bal.textContent = c.coins.toLocaleString(); })
         .catch(function(){});
     }
+
+    window.addEventListener('i18n:ready', function(){ try { render(); } catch(e){} });
+    window.addEventListener('i18n:change', function(){ try { render(); } catch(e){} });
 
     load();
   })();

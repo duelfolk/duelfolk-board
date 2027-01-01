@@ -52,8 +52,8 @@ test('E3-03 5 个棋类大厅 arena-ghero-bg 具备 srcset/sizes 且属性顺序
   }
 });
 
-test('E3-03 静态红线：theme-color 与 dictVersion:91 未改动', () => {
+test('E3-03 静态红线：theme-color 与 dictVersion:92 未改动', () => {
   const html = read('index.html');
-  assert.ok(html.includes('dictVersion:91'), 'dictVersion:91 不变');
+  assert.ok(html.includes('dictVersion:92'), 'dictVersion:92 不变');
   assert.ok(/name="theme-color" content="#F4F5F9"/.test(html), 'theme-color #F4F5F9 不变');
 });

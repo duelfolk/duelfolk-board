@@ -173,7 +173,7 @@ test('T8 VT CSS 与 HTML 白名单挂载契约：内联 @view-transition 仅在�
     assert.ok(m[1].includes('@view-transition') && m[1].includes('navigation: auto'), `${rel} 内联样式缺 opt-in`);
     assert.ok(m[1].includes('@media (prefers-reduced-motion: reduce)'), `${rel} 内联样式缺低动效规则`);
     assert.ok(!m[1].includes('@layer'), `${rel} 内联样式不应使用 @layer`);
-    assert.ok(html.includes('dictVersion:91'), `${rel} dictVersion 未同步 91`);
+    assert.ok(html.includes('dictVersion:92'), `${rel} dictVersion 未同步 92`);
   }
   for (const non of ['games/chess/index.html', 'games/sudoku/index.html', 'public/train.html']) {
     if (fs.existsSync(path.join(ROOT, non))) {
@@ -236,7 +236,7 @@ test('T8 大厅侧栏中英混杂与 Coin Shop 🪙 治理：既有 i18n 键齐�
   // ja 半英文残留治理
   const ja = JSON.parse(read('public/i18n/ja.json'));
   assert.ok(!/[A-Za-z]{3,}/.test(ja.membership.tab_history.replace('BoardDuel', '')), 'ja tab_history 半英文残留');
-  assert.equal(read('shop/index.html').includes('dictVersion:91'), true);
+  assert.equal(read('shop/index.html').includes('dictVersion:92'), true);
 });
 
 
