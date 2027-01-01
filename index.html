@@ -119,6 +119,9 @@
     <a class="nav-item" href="/shop/">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg><label data-i18n="home_v2.coin_shop">Coin shop</label>
     </a>
+    <a class="nav-item" href="#" data-open-auth="login">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><label data-i18n="auth.login">Sign in</label>
+    </a>
 
     <div class="nav-group" data-i18n="home_v2.group_play">Play</div>
     <a class="nav-item" href="/games/gomoku/lobby/" data-stage="live">
@@ -377,6 +380,9 @@
 <script type="module" src="/js/eco-home.mjs?v=1"></script>
 <script src="/i18n/lang-switcher.js?v=40" defer></script>
 <script src="/shared/identity.js?v=3" defer></script>
+<script src="/shared/auth-extras.js?v=1" defer></script>
+<script src="/shared/auth-modal.js?v=1" defer></script>
+<script src="/shared/sso-bridge.js?v=1" defer></script>
 <style>
   /* 侧栏窄（220px）：身份条在这里改成竖排，输入框占满宽度 */
   .sb-me{padding:0 12px 10px}

@@ -1,0 +1,1388 @@
+{
+  "ok": true,
+  "baseUrl": "http://127.0.0.1:35197",
+  "pages": [
+    {
+      "page": "match-chess",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dataArena": "match",
+      "checked": 9,
+      "minRatios": [
+        {
+          "selector": "nav.arena-dock > button.arena-btn.arena-dock-btn > span.arena-dock-label",
+          "text": "Resign",
+          "ratio": 7.59,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-who",
+          "text": "YOU · WHITE",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-time",
+          "text": "0:01",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(248, 250, 252)",
+        "pillBg": "rgba(19, 23, 42, 0.97)",
+        "contrastRatio": 17.01,
+        "rect": {
+          "x": 10,
+          "y": 711,
+          "w": 370,
+          "h": 50
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 61.9,
+            "h": 44,
+            "contrastRatio": 13.81,
+            "borderContrastRatio": 6.94,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 66.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 5.97,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 0,
+      "sampleWarnings": []
+    },
+    {
+      "page": "match-chess",
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "dataArena": "match",
+      "checked": 9,
+      "minRatios": [
+        {
+          "selector": "nav.arena-dock > button.arena-btn.arena-dock-btn > span.arena-dock-label",
+          "text": "Resign",
+          "ratio": 7.59,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-who",
+          "text": "YOU · WHITE",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-time",
+          "text": "0:01",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(248, 250, 252)",
+        "pillBg": "rgba(19, 23, 42, 0.97)",
+        "contrastRatio": 17.01,
+        "rect": {
+          "x": 10,
+          "y": 507,
+          "w": 340,
+          "h": 50
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 61.9,
+            "h": 44,
+            "contrastRatio": 13.81,
+            "borderContrastRatio": 6.94,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 66.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 5.97,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 0,
+      "sampleWarnings": []
+    },
+    {
+      "page": "match-chess",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dataArena": "match",
+      "checked": 9,
+      "minRatios": [
+        {
+          "selector": "nav.arena-dock > button.arena-btn.arena-dock-btn > span.arena-dock-label",
+          "text": "Resign",
+          "ratio": 7.59,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-who",
+          "text": "YOU · WHITE",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-time",
+          "text": "0:02",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(248, 250, 252)",
+        "pillBg": "rgba(19, 23, 42, 0.97)",
+        "contrastRatio": 17.01,
+        "rect": {
+          "x": 344,
+          "y": 767,
+          "w": 753,
+          "h": 50
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 61.9,
+            "h": 44,
+            "contrastRatio": 13.81,
+            "borderContrastRatio": 6.94,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 66.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 5.97,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 0,
+      "sampleWarnings": []
+    },
+    {
+      "page": "match-ttt",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dataArena": "match",
+      "checked": 9,
+      "minRatios": [
+        {
+          "selector": "nav.arena-dock > button.arena-btn.arena-dock-btn > span.arena-dock-label",
+          "text": "Resign",
+          "ratio": 7.59,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-who",
+          "text": "YOU · X",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-time",
+          "text": "0:01",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(248, 250, 252)",
+        "pillBg": "rgba(19, 23, 42, 0.97)",
+        "contrastRatio": 17.01,
+        "rect": {
+          "x": 10,
+          "y": 711,
+          "w": 370,
+          "h": 50
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 61.9,
+            "h": 44,
+            "contrastRatio": 13.81,
+            "borderContrastRatio": 6.94,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 66.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 5.97,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 0,
+      "sampleWarnings": []
+    },
+    {
+      "page": "match-ttt",
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "dataArena": "match",
+      "checked": 9,
+      "minRatios": [
+        {
+          "selector": "nav.arena-dock > button.arena-btn.arena-dock-btn > span.arena-dock-label",
+          "text": "Resign",
+          "ratio": 7.59,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-who",
+          "text": "YOU · X",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-time",
+          "text": "0:01",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(248, 250, 252)",
+        "pillBg": "rgba(19, 23, 42, 0.97)",
+        "contrastRatio": 17.01,
+        "rect": {
+          "x": 10,
+          "y": 507,
+          "w": 340,
+          "h": 50
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 61.9,
+            "h": 44,
+            "contrastRatio": 13.81,
+            "borderContrastRatio": 6.94,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 66.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 5.97,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 0,
+      "sampleWarnings": []
+    },
+    {
+      "page": "match-ttt",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dataArena": "match",
+      "checked": 9,
+      "minRatios": [
+        {
+          "selector": "nav.arena-dock > button.arena-btn.arena-dock-btn > span.arena-dock-label",
+          "text": "Resign",
+          "ratio": 7.59,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-who",
+          "text": "YOU · X",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-time",
+          "text": "0:02",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(248, 250, 252)",
+        "pillBg": "rgba(19, 23, 42, 0.97)",
+        "contrastRatio": 17.01,
+        "rect": {
+          "x": 344,
+          "y": 767,
+          "w": 753,
+          "h": 50
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 61.9,
+            "h": 44,
+            "contrastRatio": 13.81,
+            "borderContrastRatio": 6.94,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 66.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 5.97,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 0,
+      "sampleWarnings": []
+    },
+    {
+      "page": "match-reversi",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dataArena": "match",
+      "checked": 9,
+      "minRatios": [
+        {
+          "selector": "nav.arena-dock > button.arena-btn.arena-dock-btn > span.arena-dock-label",
+          "text": "Resign",
+          "ratio": 7.59,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-who",
+          "text": "YOU · WHITE",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-time",
+          "text": "0:01",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(248, 250, 252)",
+        "pillBg": "rgba(19, 23, 42, 0.97)",
+        "contrastRatio": 17.01,
+        "rect": {
+          "x": 10,
+          "y": 711,
+          "w": 370,
+          "h": 50
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 61.9,
+            "h": 44,
+            "contrastRatio": 13.81,
+            "borderContrastRatio": 6.94,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 66.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 5.97,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 0,
+      "sampleWarnings": []
+    },
+    {
+      "page": "match-reversi",
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "dataArena": "match",
+      "checked": 9,
+      "minRatios": [
+        {
+          "selector": "nav.arena-dock > button.arena-btn.arena-dock-btn > span.arena-dock-label",
+          "text": "Resign",
+          "ratio": 7.59,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-who",
+          "text": "YOU · WHITE",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-time",
+          "text": "0:01",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(248, 250, 252)",
+        "pillBg": "rgba(19, 23, 42, 0.97)",
+        "contrastRatio": 17.01,
+        "rect": {
+          "x": 10,
+          "y": 507,
+          "w": 340,
+          "h": 50
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 61.9,
+            "h": 44,
+            "contrastRatio": 13.81,
+            "borderContrastRatio": 6.94,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 66.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 5.97,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 0,
+      "sampleWarnings": []
+    },
+    {
+      "page": "match-reversi",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dataArena": "match",
+      "checked": 9,
+      "minRatios": [
+        {
+          "selector": "nav.arena-dock > button.arena-btn.arena-dock-btn > span.arena-dock-label",
+          "text": "Resign",
+          "ratio": 7.59,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-who",
+          "text": "YOU · WHITE",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-time",
+          "text": "0:02",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(248, 250, 252)",
+        "pillBg": "rgba(19, 23, 42, 0.97)",
+        "contrastRatio": 17.01,
+        "rect": {
+          "x": 344,
+          "y": 767,
+          "w": 753,
+          "h": 50
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 61.9,
+            "h": 44,
+            "contrastRatio": 13.81,
+            "borderContrastRatio": 6.94,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 66.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 5.97,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 0,
+      "sampleWarnings": []
+    },
+    {
+      "page": "lobby-chess",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dataArena": "match",
+      "checked": 9,
+      "minRatios": [
+        {
+          "selector": "nav.arena-dock > button.arena-btn.arena-dock-btn > span.arena-dock-label",
+          "text": "Resign",
+          "ratio": 7.59,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-who",
+          "text": "YOU · WHITE",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-time",
+          "text": "0:01",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(248, 250, 252)",
+        "pillBg": "rgba(19, 23, 42, 0.97)",
+        "contrastRatio": 17.01,
+        "rect": {
+          "x": 10,
+          "y": 711,
+          "w": 370,
+          "h": 50
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 61.9,
+            "h": 44,
+            "contrastRatio": 13.81,
+            "borderContrastRatio": 6.94,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 66.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 5.97,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 0,
+      "sampleWarnings": []
+    },
+    {
+      "page": "lobby-chess",
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "dataArena": "match",
+      "checked": 9,
+      "minRatios": [
+        {
+          "selector": "nav.arena-dock > button.arena-btn.arena-dock-btn > span.arena-dock-label",
+          "text": "Resign",
+          "ratio": 7.59,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-who",
+          "text": "YOU · WHITE",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-time",
+          "text": "0:01",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(248, 250, 252)",
+        "pillBg": "rgba(19, 23, 42, 0.97)",
+        "contrastRatio": 17.01,
+        "rect": {
+          "x": 10,
+          "y": 507,
+          "w": 340,
+          "h": 50
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 61.9,
+            "h": 44,
+            "contrastRatio": 13.81,
+            "borderContrastRatio": 6.94,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 66.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 5.97,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 0,
+      "sampleWarnings": []
+    },
+    {
+      "page": "lobby-chess",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dataArena": "match",
+      "checked": 9,
+      "minRatios": [
+        {
+          "selector": "nav.arena-dock > button.arena-btn.arena-dock-btn > span.arena-dock-label",
+          "text": "Resign",
+          "ratio": 7.59,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-who",
+          "text": "YOU · WHITE",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        },
+        {
+          "selector": "#go-clock-me-time",
+          "text": "0:02",
+          "ratio": 8.66,
+          "minRatio": 4.5,
+          "complexBg": false,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(248, 250, 252)",
+        "pillBg": "rgba(19, 23, 42, 0.97)",
+        "contrastRatio": 17.01,
+        "rect": {
+          "x": 344,
+          "y": 767,
+          "w": 753,
+          "h": 50
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 61.9,
+            "h": 44,
+            "contrastRatio": 13.81,
+            "borderContrastRatio": 6.94,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 66.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 5.97,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 0,
+      "sampleWarnings": []
+    },
+    {
+      "page": "home",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dataArena": null,
+      "checked": 102,
+      "minRatios": [
+        {
+          "selector": "footer.site-footer > div.wrap > div.sf-copy",
+          "text": "© 2026 BoardDuel · Pure static · Pri",
+          "ratio": 5.03,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": true
+        },
+        {
+          "selector": "div.feat > div > span",
+          "text": "Three picks that rotate at midnight ",
+          "ratio": 5.68,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": true
+        },
+        {
+          "selector": "div.feat > div > span",
+          "text": "Two people, one screen, no accounts.",
+          "ratio": 5.68,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(31, 35, 48)",
+        "pillBg": "rgba(255, 255, 255, 0.97)",
+        "contrastRatio": 15.62,
+        "rect": {
+          "x": 11,
+          "y": 774,
+          "w": 368,
+          "h": 58
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 66,
+            "h": 44,
+            "contrastRatio": 15.66,
+            "borderContrastRatio": 7.56,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 68.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 6.27,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 24,
+      "sampleWarnings": [
+        {
+          "selector": "section.mx-strip > div.mx-head > span.mx-eyebrow",
+          "text": "Explore More",
+          "ratio": 1.83,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        },
+        {
+          "selector": "#mxStripTitle",
+          "text": "Explore the Duel family",
+          "ratio": 1.04,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        },
+        {
+          "selector": "a.mx-card.mx-card-math > span.mx-body > span.mx-name",
+          "text": "NumeriDuel",
+          "ratio": 1.04,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        },
+        {
+          "selector": "a.mx-card.mx-card-math > span.mx-body > span.mx-desc",
+          "text": "Math puzzle games",
+          "ratio": 1.44,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        },
+        {
+          "selector": "span.mx-body > span.mx-cta > span",
+          "text": "Explore More",
+          "ratio": 1.27,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        }
+      ]
+    },
+    {
+      "page": "home",
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "dataArena": null,
+      "checked": 102,
+      "minRatios": [
+        {
+          "selector": "footer.site-footer > div.wrap > div.sf-copy",
+          "text": "© 2026 BoardDuel · Pure static · Pri",
+          "ratio": 5.03,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": true
+        },
+        {
+          "selector": "div.feat > div > span",
+          "text": "Three picks that rotate at midnight ",
+          "ratio": 5.68,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": true
+        },
+        {
+          "selector": "div.feat > div > span",
+          "text": "Two people, one screen, no accounts.",
+          "ratio": 5.68,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(31, 35, 48)",
+        "pillBg": "rgba(255, 255, 255, 0.97)",
+        "contrastRatio": 15.62,
+        "rect": {
+          "x": 11,
+          "y": 570,
+          "w": 338,
+          "h": 58
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 66,
+            "h": 44,
+            "contrastRatio": 15.66,
+            "borderContrastRatio": 7.56,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 68.8,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 6.27,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 24,
+      "sampleWarnings": [
+        {
+          "selector": "section.mx-strip > div.mx-head > span.mx-eyebrow",
+          "text": "Explore More",
+          "ratio": 1.83,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        },
+        {
+          "selector": "#mxStripTitle",
+          "text": "Explore the Duel family",
+          "ratio": 1.04,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        },
+        {
+          "selector": "a.mx-card.mx-card-math > span.mx-body > span.mx-name",
+          "text": "NumeriDuel",
+          "ratio": 1.04,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        },
+        {
+          "selector": "a.mx-card.mx-card-math > span.mx-body > span.mx-desc",
+          "text": "Math puzzle games",
+          "ratio": 1.44,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        },
+        {
+          "selector": "span.mx-body > span.mx-cta > span",
+          "text": "Explore More",
+          "ratio": 1.27,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        }
+      ]
+    },
+    {
+      "page": "home",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dataArena": null,
+      "checked": 125,
+      "minRatios": [
+        {
+          "selector": "footer.site-footer > div.wrap > div.sf-copy",
+          "text": "© 2026 BoardDuel · Pure static · Pri",
+          "ratio": 5.03,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": true
+        },
+        {
+          "selector": "div.feat > div > span",
+          "text": "Three picks that rotate at midnight ",
+          "ratio": 5.68,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": true
+        },
+        {
+          "selector": "div.feat > div > span",
+          "text": "Two people, one screen, no accounts.",
+          "ratio": 5.68,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": true
+        }
+      ],
+      "consent": {
+        "selector": "#duel-consent .dc-text",
+        "textColor": "rgb(31, 35, 48)",
+        "pillBg": "rgba(255, 255, 255, 0.97)",
+        "contrastRatio": 15.62,
+        "rect": {
+          "x": 274,
+          "y": 826,
+          "w": 878,
+          "h": 62
+        },
+        "overlaps": {
+          "hud": 0,
+          "dock": 0,
+          "board": 0
+        },
+        "buttons": [
+          {
+            "cls": "dc-reject",
+            "w": 78,
+            "h": 44,
+            "contrastRatio": 15.66,
+            "borderContrastRatio": 7.56,
+            "pass": true
+          },
+          {
+            "cls": "dc-accept",
+            "w": 82.6,
+            "h": 44,
+            "contrastRatio": 6.29,
+            "borderContrastRatio": 6.27,
+            "pass": true
+          }
+        ]
+      },
+      "warningsCount": 28,
+      "sampleWarnings": [
+        {
+          "selector": "aside.sidebar > nav.sb-nav > div.nav-group",
+          "text": "Play",
+          "ratio": 3.91,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        },
+        {
+          "selector": "aside.sidebar > nav.sb-nav > div.nav-group.mx-drawer-label",
+          "text": "Explore More",
+          "ratio": 3.91,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        },
+        {
+          "selector": "aside.sidebar > nav.sb-nav > div.nav-group",
+          "text": "Help",
+          "ratio": 3.91,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        },
+        {
+          "selector": "aside.sidebar > div.nav-foot > span.sb-copy",
+          "text": "© 2026",
+          "ratio": 3.23,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        },
+        {
+          "selector": "section.mx-strip > div.mx-head > span.mx-eyebrow",
+          "text": "Explore More",
+          "ratio": 1.83,
+          "minRatio": 4.5,
+          "complexBg": true,
+          "pass": false,
+          "kind": "complex-bg-review"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "warnings": [
+    {
+      "selector": "section.mx-strip > div.mx-head > span.mx-eyebrow",
+      "text": "Explore More",
+      "ratio": 1.83,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@390x844"
+    },
+    {
+      "selector": "#mxStripTitle",
+      "text": "Explore the Duel family",
+      "ratio": 1.04,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@390x844"
+    },
+    {
+      "selector": "a.mx-card.mx-card-math > span.mx-body > span.mx-name",
+      "text": "NumeriDuel",
+      "ratio": 1.04,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@390x844"
+    },
+    {
+      "selector": "a.mx-card.mx-card-math > span.mx-body > span.mx-desc",
+      "text": "Math puzzle games",
+      "ratio": 1.44,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@390x844"
+    },
+    {
+      "selector": "span.mx-body > span.mx-cta > span",
+      "text": "Explore More",
+      "ratio": 1.27,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@390x844"
+    },
+    {
+      "selector": "section.mx-strip > div.mx-head > span.mx-eyebrow",
+      "text": "Explore More",
+      "ratio": 1.83,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@360x640"
+    },
+    {
+      "selector": "#mxStripTitle",
+      "text": "Explore the Duel family",
+      "ratio": 1.04,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@360x640"
+    },
+    {
+      "selector": "a.mx-card.mx-card-math > span.mx-body > span.mx-name",
+      "text": "NumeriDuel",
+      "ratio": 1.04,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@360x640"
+    },
+    {
+      "selector": "a.mx-card.mx-card-math > span.mx-body > span.mx-desc",
+      "text": "Math puzzle games",
+      "ratio": 1.44,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@360x640"
+    },
+    {
+      "selector": "span.mx-body > span.mx-cta > span",
+      "text": "Explore More",
+      "ratio": 1.27,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@360x640"
+    },
+    {
+      "selector": "aside.sidebar > nav.sb-nav > div.nav-group",
+      "text": "Play",
+      "ratio": 3.91,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@1440x900"
+    },
+    {
+      "selector": "aside.sidebar > nav.sb-nav > div.nav-group.mx-drawer-label",
+      "text": "Explore More",
+      "ratio": 3.91,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@1440x900"
+    },
+    {
+      "selector": "aside.sidebar > nav.sb-nav > div.nav-group",
+      "text": "Help",
+      "ratio": 3.91,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@1440x900"
+    },
+    {
+      "selector": "aside.sidebar > div.nav-foot > span.sb-copy",
+      "text": "© 2026",
+      "ratio": 3.23,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@1440x900"
+    },
+    {
+      "selector": "section.mx-strip > div.mx-head > span.mx-eyebrow",
+      "text": "Explore More",
+      "ratio": 1.83,
+      "minRatio": 4.5,
+      "complexBg": true,
+      "pass": false,
+      "kind": "complex-bg-review",
+      "at": "home@1440x900"
+    }
+  ],
+  "persistence": {
+    "afterClick": {
+      "ls": "granted",
+      "inDom": false
+    },
+    "afterReload": {
+      "ls": "granted",
+      "inDom": false
+    }
+  },
+  "startedAt": "2027-01-01T01:46:11.001Z"
+}
