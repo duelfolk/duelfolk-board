@@ -31,7 +31,7 @@ test('会员页内联脚本/可见文本无硬编码中文（i18n 键名与注�
     assert.ok(re.test(html), `#${id} 缺 data-i18n-skip`);
   }
   // 4) 字典版本已 bump，并引用新键
-  assert.ok(html.includes('dictVersion:92'), 'dictVersion 应升到 92');
+  assert.ok(html.includes('dictVersion:93'), 'dictVersion 应升到 93');
   for (const k of ['membership.booster_title', 'membership.quest_claim_success', 'membership.invite_next_milestone', 'membership.lb_total_players', 'membership.booster_timer']) {
     assert.ok(html.includes(k), `页面未使用键 ${k}`);
   }

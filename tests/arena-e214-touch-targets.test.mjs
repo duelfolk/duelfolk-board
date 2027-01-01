@@ -128,8 +128,8 @@ test('E2-14: check-arena-e2e.mjs 支持 --check-touch-targets，且 build-gate.y
 
 test('E2-14: 本站核心页 CSS/路由红线与版本常量保持不变', () => {
   if (SITE === 'bd') {
-    assert.ok(read('games/chess/index.html').includes('dictVersion:92'));
-    assert.ok(read('games/gomoku/index.html').includes('dictVersion:92'));
+    assert.ok(read('games/chess/index.html').includes('dictVersion:93'));
+    assert.ok(read('games/gomoku/index.html').includes('dictVersion:93'));
     assert.ok(read('index.html').includes('class="sf-cross"'));
     assert.ok(read('index.html').includes('utm_campaign=g2_cross_site'));
     assert.ok(read('src/styles/chrome.css').includes('E2-14'));

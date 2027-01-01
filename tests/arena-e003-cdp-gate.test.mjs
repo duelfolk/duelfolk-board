@@ -44,8 +44,8 @@ test('E0-03: 卡片红线版本常量未被 bump（MD VERSION/dictVersion 或 BD
     const trainHtml = read('public/train.html');
     assert.ok(trainHtml.includes('arena-train.css?v=t7-1') || fs.existsSync(path.join(ROOT, 'src/train')), 'MD train 入口存在');
   } else {
-    assert.ok(read('games/gomoku/index.html').includes('dictVersion:92'), 'BD gomoku dictVersion 必须保持 92');
-    assert.ok(read('games/chess/index.html').includes('dictVersion:92'), 'BD chess dictVersion 必须保持 92');
+    assert.ok(read('games/gomoku/index.html').includes('dictVersion:93'), 'BD gomoku dictVersion 必须保持 93');
+    assert.ok(read('games/chess/index.html').includes('dictVersion:93'), 'BD chess dictVersion 必须保持 93');
   }
 });
 
