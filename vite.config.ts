@@ -86,7 +86,7 @@ export default defineConfig({
       transformIndexHtml: {
         order: 'post' as const,
         handler(html: string) {
-          return html.replace(/<\/head>/i, '  <link rel="stylesheet" href="/css/candy-board.css?v=candy1">\n</head>');
+          return html.replace(/<\/head>/i, '  <link rel="stylesheet" href="/css/candy-board.css?v=candy2">\n</head>');
         },
       },
     },

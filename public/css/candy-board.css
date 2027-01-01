@@ -959,3 +959,168 @@ html body.home-v2 .mx-drawer-link,
 html[data-theme="dark"] body.home-v2 .mx-drawer-link {
   color: var(--c-ink) !important;
 }
+
+/* Round2 视觉精修：卡片上下分栏、糖果页脚、统一蓝色主按钮、TTT 浅盘 */
+html body.home-v2 .topbar .btn-login,
+html body.home-v2 .sb-login .btn-login,
+html[data-theme="dark"] body.home-v2 .btn-login {
+  background: var(--c-blue-deep) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 0 #0050b0 !important;
+  font-family: Fredoka, "Sora", system-ui, sans-serif !important;
+  font-weight: 700 !important;
+}
+html body.home-v2 .topbar .logo b,
+html body.home-v2 .sb-top .logo b {
+  color: var(--c-blue-deep) !important;
+}
+
+html body.home-v2 .gcard,
+html body.home-v2 .wall-grid .gcard,
+html[data-theme="dark"] body.home-v2 .gcard {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  aspect-ratio: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 8px 8px 12px !important;
+  background: #ffffff !important;
+  border-radius: 20px !important;
+  box-shadow: 0 5px 0 rgba(0, 43, 80, 0.08), var(--c-card-shadow) !important;
+  overflow: hidden !important;
+}
+html body.home-v2 .gcard-art,
+html body.home-v2 .wall-grid .gcard-art,
+html[data-theme="dark"] body.home-v2 .gcard-art {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+html body.home-v2 .gcard-body,
+html body.home-v2 .wall-grid .gcard-body,
+html[data-theme="dark"] body.home-v2 .gcard-body {
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 56px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 11px 6px 2px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  background: transparent !important;
+  transform: none !important;
+}
+html body.home-v2 .gcard-name,
+html body.home-v2 .wall-grid .gcard-name,
+html[data-theme="dark"] body.home-v2 .gcard-name {
+  position: static !important;
+  margin: 0 !important;
+  font-size: 1.08rem !important;
+  line-height: 1.2 !important;
+  color: var(--c-ink) !important;
+}
+html body.home-v2 .gcard-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  margin: 0 !important;
+}
+
+html body.home-v2 .soon-pill {
+  background: #ffdc00 !important;
+  color: var(--c-ink) !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 3px 8px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 0 #d9a800 !important;
+}
+
+html body.home-v2 .btn-violet {
+  background: var(--c-blue-deep) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 0 #0050b0 !important;
+  font-weight: 700 !important;
+}
+html body.home-v2 .btn-violet:hover {
+  background: #005fcc !important;
+  color: #ffffff !important;
+}
+html body.home-v2 .btn-ghost {
+  background: #ffffff !important;
+  color: var(--c-blue-deep) !important;
+  box-shadow: 0 3px 0 rgba(0, 43, 80, 0.10) !important;
+}
+
+html body.home-v2 .site-footer,
+html[data-theme="dark"] body.home-v2 .site-footer {
+  background: #ffffff !important;
+  color: var(--c-ink-soft) !important;
+  border-top: 1px solid rgba(0, 43, 80, 0.08) !important;
+}
+html body.home-v2 .site-footer .sf-title,
+html[data-theme="dark"] body.home-v2 .site-footer .sf-title {
+  color: var(--c-ink) !important;
+  font-family: Fredoka, "Sora", system-ui, sans-serif !important;
+}
+html body.home-v2 .site-footer .sf-item,
+html body.home-v2 .sf-item.current {
+  background: #f2f8ff !important;
+  color: var(--c-ink) !important;
+  border-color: rgba(0, 43, 80, 0.10) !important;
+  text-decoration: none !important;
+}
+html body.home-v2 .site-footer .sf-item.current {
+  background: #d5f8f2 !important;
+  border-color: rgba(18, 196, 139, 0.30) !important;
+}
+html body.home-v2 .site-footer .sf-item:hover {
+  border-color: rgba(0, 116, 224, 0.35) !important;
+}
+html body.home-v2 .site-footer .sf-cross {
+  background: #f2f8ff !important;
+  border-color: rgba(0, 43, 80, 0.08) !important;
+  border-radius: 16px !important;
+}
+html body.home-v2 .site-footer .sf-cross b {
+  color: var(--c-ink) !important;
+}
+html body.home-v2 .site-footer .sf-cross span {
+  color: var(--c-ink-soft) !important;
+  opacity: 1 !important;
+}
+html body.home-v2 .site-footer .sf-cross-cta {
+  background: var(--c-blue-deep) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 0 #0050b0 !important;
+}
+html body.home-v2 .site-footer .sf-links a {
+  color: var(--c-blue-deep) !important;
+}
+html body.home-v2 .site-footer .sf-links a:hover {
+  color: #005fcc !important;
+}
+html body.home-v2 .site-footer .sf-copy,
+html[data-theme="dark"] body.home-v2 .site-footer .sf-copy {
+  color: var(--c-ink-soft) !important;
+  border-top-color: rgba(0, 43, 80, 0.10) !important;
+}
+
+html[data-arena="match"] body.home-v2 .ttt-board {
+  --ttt-bg: #ffffff;
+  --ttt-grid: rgba(0, 116, 224, .34);
+  --ttt-x: #0074e0;
+  --ttt-o: #d97706;
+}
