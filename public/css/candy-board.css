@@ -1,0 +1,961 @@
+/* ==========================================================================
+   DuelFolk Candy Skin — BoardDuel Pilot (public/css/candy-board.css)
+   Loaded LAST via vite.config.ts transformIndexHtml (order: 'post').
+   Scope:
+     1) 保留 DOM/布局几何（不改按钮宽高/padding/margin/border 宽度，厚底边用 box-shadow）
+     2) 对齐主站 Poki 糖果语言：冰蓝 #f2f8ff、薄荷 #d5f8f2 / #7ef5d8、明黄 #ffdc00（#d9a800 厚底）、
+        墨蓝 #002b50 / 软墨 #3b5373、深紫扁平卡 #312e81、Fredoka 标题 + Sora 正文
+     3) Board 品类点缀色：薄荷青（#d5f8f2 底 + #12c48b 图形点缀）
+     4) 亮色默认糖果风；即使 html[data-theme="dark"]（系统深色/切换按钮）也呈现明亮糖果视觉，
+        保留主题按钮 JS 行为与存储契约不变。
+   ========================================================================== */
+
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/fredoka-latin.woff2") format("woff2");
+}
+
+:root {
+  --c-ink: #002b50;
+  --c-ink-soft: #3b5373;
+  --c-blue: #009cff;
+  --c-blue-deep: #0074e0;
+  --c-blue-btn-shadow: #0050b0;
+  --c-mint: #7ef5d8;
+  --c-mint-soft: #d5f8f2;
+  --c-mint-deep: #12c48b;
+  --c-teal-ink: #0b7a60;
+  --c-yellow: #ffdc00;
+  --c-yellow-hover: #ffe22e;
+  --c-yellow-shadow: #d9a800;
+  --c-ice: #f2f8ff;
+  --c-tile: #312e81;
+  --c-pink-soft: #ffc7d9;
+  --c-font-display: "Fredoka", "Sora", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --c-font-body: "Sora", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --c-card-shadow: 0 7px 14px rgba(0, 43, 80, 0.10), 0 3px 0 rgba(0, 43, 80, 0.06);
+  --c-card-shadow-hover: 0 16px 26px rgba(0, 43, 80, 0.16), 0 6px 0 rgba(0, 43, 80, 0.07);
+  --c-pill-shadow: 0 5px 0 rgba(0, 43, 80, 0.12), 0 8px 20px rgba(0, 43, 80, 0.08);
+  --c-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --------------------------------------------------------------------------
+   A. 页面底色与通用字体（非对局舞台，及对局浅色底兜底）
+   -------------------------------------------------------------------------- */
+html body.home-v2,
+html[data-theme="dark"] body.home-v2 {
+  background-color: var(--c-ice) !important;
+  color: var(--c-ink) !important;
+  font-family: var(--c-font-body);
+}
+html body.home-v2 .main,
+html body.home-v2 .bd-main,
+html[data-theme="dark"] body.home-v2 .main,
+html[data-theme="dark"] body.home-v2 .bd-main {
+  background-color: transparent !important;
+  color: var(--c-ink) !important;
+}
+html body.home-v2 h1,
+html body.home-v2 h2,
+html body.home-v2 h3,
+html[data-theme="dark"] body.home-v2 h1,
+html[data-theme="dark"] body.home-v2 h2,
+html[data-theme="dark"] body.home-v2 h3 {
+  color: var(--c-ink);
+}
+
+/* --------------------------------------------------------------------------
+   B. 左侧边栏（含 data-shell="arcade" 深色变体 → 统一白色糖果侧栏）
+   -------------------------------------------------------------------------- */
+html body.home-v2 .sidebar,
+html body.home-v2[data-shell="arcade"] #sidebar,
+html[data-theme="dark"] body.home-v2 .sidebar,
+html[data-theme="dark"] body.home-v2[data-shell="arcade"] #sidebar {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-right: 1px solid #e1edf9 !important;
+  box-shadow: 0 12px 32px rgba(0, 43, 80, 0.07) !important;
+  color: var(--c-ink-soft) !important;
+}
+html body.home-v2 .sidebar .logo,
+html body.home-v2[data-shell="arcade"] #sidebar .sb-top .logo,
+html[data-theme="dark"] body.home-v2 .sidebar .logo,
+html[data-theme="dark"] body.home-v2[data-shell="arcade"] #sidebar .sb-top .logo {
+  font-family: var(--c-font-display) !important;
+  color: var(--c-ink) !important;
+  font-weight: 700 !important;
+}
+html body.home-v2[data-shell="arcade"] #sidebar .sb-top .logo b,
+html body.home-v2 .sidebar .logo b {
+  color: var(--c-blue-deep) !important;
+}
+html body.home-v2 .sb-collapse,
+html body.home-v2 .sb-theme,
+html body.home-v2 .lsw-btn,
+html body.home-v2[data-shell="arcade"] #sidebar .sb-collapse,
+html body.home-v2[data-shell="arcade"] #sidebar .sb-theme,
+html body.home-v2[data-shell="arcade"] #sidebar .lang-switcher .lsw-btn,
+html[data-theme="dark"] body.home-v2 .sb-collapse,
+html[data-theme="dark"] body.home-v2 .sb-theme {
+  background: var(--c-ice) !important;
+  border-color: rgba(0, 43, 80, 0.12) !important;
+  color: var(--c-ink) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+html body.home-v2 .sb-collapse:hover,
+html body.home-v2 .sb-theme:hover,
+html body.home-v2[data-shell="arcade"] #sidebar .sb-collapse:hover,
+html body.home-v2[data-shell="arcade"] #sidebar .sb-theme:hover,
+html body.home-v2[data-shell="arcade"] #sidebar .lang-switcher .lsw-btn:hover {
+  background: var(--c-mint-soft) !important;
+  border-color: rgba(18, 196, 139, 0.4) !important;
+  color: var(--c-ink) !important;
+}
+html body.home-v2[data-shell="arcade"] #sidebar .btn-login,
+html body.home-v2 .sb-login .btn-login {
+  background: var(--c-blue-deep) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 0 var(--c-blue-btn-shadow) !important;
+  font-weight: 700 !important;
+}
+html body.home-v2[data-shell="arcade"] #sidebar .btn-login:hover,
+html body.home-v2 .sb-login .btn-login:hover {
+  background: #005fcc !important;
+  color: #ffffff !important;
+}
+html body.home-v2[data-shell="arcade"] #sidebar .sb-login,
+html body.home-v2 .sb-login {
+  border-bottom-color: rgba(0, 43, 80, 0.08) !important;
+}
+
+html body.home-v2 .nav-item,
+html body.home-v2 .sb-nav .nav-item,
+html body.home-v2[data-shell="arcade"] .sb-nav .nav-item,
+html[data-theme="dark"] body.home-v2 .nav-item,
+html[data-theme="dark"] body.home-v2[data-shell="arcade"] .sb-nav .nav-item {
+  color: var(--c-ink-soft) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+html body.home-v2 .nav-item label,
+html body.home-v2 .sb-nav .nav-item label {
+  color: inherit !important;
+}
+html body.home-v2 .nav-item svg,
+html body.home-v2 .sb-nav .nav-item svg {
+  color: #5b7694 !important;
+}
+html body.home-v2 .nav-item:hover,
+html body.home-v2 .sb-nav .nav-item:hover,
+html body.home-v2[data-shell="arcade"] .sb-nav .nav-item:hover,
+html[data-theme="dark"] body.home-v2 .nav-item:hover,
+html[data-theme="dark"] body.home-v2[data-shell="arcade"] .sb-nav .nav-item:hover {
+  background: #eaf4ff !important;
+  color: var(--c-ink) !important;
+}
+html body.home-v2 .nav-item.active,
+html body.home-v2 .sb-nav .nav-item.active,
+html body.home-v2[data-shell="arcade"] .sb-nav .nav-item.active,
+html[data-theme="dark"] body.home-v2 .nav-item.active,
+html[data-theme="dark"] body.home-v2[data-shell="arcade"] .sb-nav .nav-item.active {
+  background: var(--c-mint-soft) !important;
+  color: var(--c-ink) !important;
+  box-shadow: inset 0 0 0 2px rgba(18, 196, 139, 0.30) !important;
+  font-weight: 700 !important;
+}
+html body.home-v2 .nav-item.active svg,
+html body.home-v2 .sb-nav .nav-item.active svg,
+html body.home-v2[data-shell="arcade"] .sb-nav .nav-item.active svg {
+  color: var(--c-teal-ink) !important;
+}
+html body.home-v2 .nav-group,
+html body.home-v2 .mx-drawer-label,
+html body.home-v2[data-shell="arcade"] .sb-nav .nav-group,
+html[data-theme="dark"] body.home-v2 .nav-group {
+  color: #4f6884 !important;
+  font-weight: 700 !important;
+}
+html body.home-v2[data-shell="arcade"] #sidebar .nav-foot,
+html body.home-v2 .nav-foot {
+  border-top-color: rgba(0, 43, 80, 0.08) !important;
+}
+html body.home-v2 .nav-foot .sb-copy,
+html body.home-v2[data-shell="arcade"] #sidebar .nav-foot .sb-copy {
+  color: #4f6884 !important;
+}
+html body.home-v2[data-shell="arcade"] #sidebar .lang-pill,
+html body.home-v2 .lang-pill {
+  background: var(--c-ice) !important;
+  border-color: rgba(0, 43, 80, 0.10) !important;
+  color: var(--c-ink) !important;
+}
+html body.home-v2[data-shell="arcade"] #sidebar .lang-pill b,
+html body.home-v2 .lang-pill b {
+  color: var(--c-ink) !important;
+}
+html body.home-v2[data-shell="arcade"] #sidebar .sb-profile-btn,
+html[data-theme="dark"] body.home-v2 .sb-profile-btn,
+.sb-profile-pop {
+  background: #ffffff !important;
+  border-color: rgba(0, 43, 80, 0.12) !important;
+  color: var(--c-ink) !important;
+}
+
+/* --------------------------------------------------------------------------
+   C. 通用 CTA 按钮（主站明黄厚底 + 白胶囊次按钮）
+   -------------------------------------------------------------------------- */
+html body.home-v2 a.arena-cta-primary,
+html body.home-v2 button.arena-cta-primary,
+html body.home-v2 .arena-cta-primary {
+  background: var(--c-yellow) !important;
+  color: var(--c-ink) !important;
+  border-color: transparent !important;
+  box-shadow: 0 5px 0 var(--c-yellow-shadow), 0 10px 20px rgba(0, 43, 80, 0.12) !important;
+  font-family: var(--c-font-display) !important;
+  font-weight: 700 !important;
+}
+html body.home-v2 .arena-cta-primary:hover {
+  background: var(--c-yellow-hover) !important;
+  color: var(--c-ink) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 7px 0 var(--c-yellow-shadow), 0 14px 24px rgba(0, 43, 80, 0.15) !important;
+}
+html body.home-v2 .arena-cta-primary:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 2px 0 var(--c-yellow-shadow) !important;
+}
+html body.home-v2 a.arena-cta-ghost,
+html body.home-v2 button.arena-cta-ghost,
+html body.home-v2 .arena-cta-ghost {
+  background: #ffffff !important;
+  color: var(--c-ink) !important;
+  border-color: transparent !important;
+  box-shadow: var(--c-pill-shadow) !important;
+  font-weight: 700 !important;
+}
+html body.home-v2 .arena-cta-ghost:hover {
+  background: #f4faff !important;
+  color: var(--c-ink) !important;
+}
+
+/* --------------------------------------------------------------------------
+   D. 首页 Featured Hero → 主站薄荷几何横幅 + 右侧扁平棋类插画
+   -------------------------------------------------------------------------- */
+html body.home-v2 .arena-feature-card,
+html[data-theme="dark"] body.home-v2 .arena-feature-card {
+  background-color: var(--c-mint-soft) !important;
+  background-image: url("/assets/bg-facets.svg") !important;
+  background-size: 560px 560px !important;
+  background-repeat: repeat !important;
+  color: var(--c-ink) !important;
+  border: 0 !important;
+  border-radius: 26px !important;
+  box-shadow: var(--c-card-shadow) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+html body.home-v2 .arena-feature-card::before,
+html[data-theme="dark"] body.home-v2 .arena-feature-card::before {
+  background: linear-gradient(90deg, rgba(213, 248, 242, 0.95) 0%, rgba(213, 248, 242, 0.82) 46%, rgba(213, 248, 242, 0.12) 100%) !important;
+}
+html body.home-v2 .arena-feature-card .arena-feature-bg,
+html body.home-v2 .g-hero.arena-ghero .arena-ghero-bg {
+  opacity: 0 !important;
+}
+html body.home-v2 .arena-feature-card::after {
+  content: "";
+  position: absolute;
+  right: clamp(18px, 4vw, 48px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(150px, 24vw, 260px);
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
+  background: url("/games/chess/cover.svg") no-repeat center / 100% 100%;
+  box-shadow: 0 16px 28px rgba(49, 46, 129, 0.24), 0 4px 0 rgba(0, 43, 80, 0.10);
+  z-index: 1;
+  pointer-events: none;
+}
+html body.home-v2 .arena-feature-content {
+  position: relative !important;
+  z-index: 2 !important;
+  max-width: 62% !important;
+}
+html body.home-v2 .arena-feature-eyebrow,
+html body.home-v2 .arena-ghero .arena-ghero-eyebrow,
+html[data-theme="dark"] body.home-v2 .arena-feature-eyebrow,
+html[data-theme="dark"] body.home-v2 .arena-ghero .arena-ghero-eyebrow {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: var(--c-ink) !important;
+  border-color: transparent !important;
+  box-shadow: 0 3px 0 rgba(0, 43, 80, 0.10) !important;
+  font-weight: 800 !important;
+}
+html body.home-v2 .arena-feature-title,
+html[data-theme="dark"] body.home-v2 .arena-feature-title {
+  font-family: var(--c-font-display) !important;
+  color: var(--c-ink) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+html body.home-v2 .arena-feature-sub,
+html[data-theme="dark"] body.home-v2 .arena-feature-sub {
+  color: var(--c-ink-soft) !important;
+  font-weight: 500 !important;
+}
+
+/* --------------------------------------------------------------------------
+   E. 首页游戏卡墙 → 白卡 + 深紫扁平 SVG 封面 + 明黄 1v1 徽章 + 墨蓝标题
+   -------------------------------------------------------------------------- */
+html body.home-v2 .arena-sec-head h2,
+html[data-theme="dark"] body.home-v2 .arena-sec-head h2,
+html body.home-v2 .sec-h,
+html[data-theme="dark"] body.home-v2 .sec-h {
+  font-family: var(--c-font-display) !important;
+  color: var(--c-ink) !important;
+}
+html body.home-v2 .wall-grid .gcard,
+html body.home-v2 .gcard,
+html[data-theme="dark"] body.home-v2 .wall-grid .gcard,
+html[data-theme="dark"] body.home-v2 .gcard {
+  background: #ffffff !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  box-shadow: var(--c-card-shadow) !important;
+  overflow: hidden !important;
+  transition: transform 0.3s var(--c-bounce), box-shadow 0.25s ease !important;
+}
+html body.home-v2 .wall-grid .gcard:hover,
+html body.home-v2 .gcard:hover {
+  transform: translateY(-5px) scale(1.02) !important;
+  border-color: transparent !important;
+  box-shadow: var(--c-card-shadow-hover) !important;
+}
+html body.home-v2 .gcard-art,
+html body.home-v2 .wall-grid .gcard-art,
+html[data-theme="dark"] body.home-v2 .gcard-art {
+  position: relative !important;
+  background-color: var(--c-tile) !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 100% 100% !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+html body.home-v2 .gcard-art img {
+  opacity: 0 !important;
+}
+html body.home-v2 .gcard-art::after {
+  content: "1v1";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  font-family: var(--c-font-body);
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 43, 80, 0.22);
+  pointer-events: none;
+}
+html body.home-v2 a.gcard[href^="/games/gomoku"] .gcard-art { background-image: url("/games/gomoku/cover.svg") !important; }
+html body.home-v2 a.gcard[href^="/games/tictactoe"] .gcard-art { background-image: url("/games/tictactoe/cover.svg") !important; }
+html body.home-v2 a.gcard[href^="/games/connect4"] .gcard-art { background-image: url("/games/connect4/cover.svg") !important; }
+html body.home-v2 a.gcard[href^="/games/reversi"] .gcard-art { background-image: url("/games/reversi/cover.svg") !important; }
+html body.home-v2 a.gcard[href^="/games/chess"] .gcard-art { background-image: url("/games/chess/cover.svg") !important; }
+html body.home-v2 a.gcard[href^="/games/go"] .gcard-art { background-image: url("/games/go/cover.svg") !important; }
+html body.home-v2 a.gcard[href^="/games/xiangqi"] .gcard-art { background-image: url("/games/xiangqi/cover.svg") !important; }
+html body.home-v2 a.gcard[href^="/games/checkers"] .gcard-art { background-image: url("/games/checkers/cover.svg") !important; }
+
+html body.home-v2 .gcard-body,
+html body.home-v2 .wall-grid .gcard-body,
+html[data-theme="dark"] body.home-v2 .gcard-body {
+  background: transparent !important;
+}
+html body.home-v2 .gcard-name,
+html body.home-v2 .wall-grid .gcard-name,
+html[data-theme="dark"] body.home-v2 .gcard-name {
+  font-family: var(--c-font-display) !important;
+  color: var(--c-ink) !important;
+  text-shadow: none !important;
+}
+html body.home-v2 .gcard-tags i,
+html body.home-v2 .wall-grid .gcard-tags i,
+html[data-theme="dark"] body.home-v2 .gcard-tags i {
+  background: var(--c-mint-soft) !important;
+  color: var(--c-ink) !important;
+  border-color: transparent !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+
+/* 首页其他卡片/信息区（why 网格、跨站推荐、说明文字） */
+html body.home-v2 .why-card,
+html body.home-v2 .why-grid > div,
+html[data-theme="dark"] body.home-v2 .why-card {
+  background: #ffffff !important;
+  border-color: rgba(0, 43, 80, 0.08) !important;
+  color: var(--c-ink) !important;
+  box-shadow: var(--c-card-shadow) !important;
+}
+html body.home-v2 p,
+html body.home-v2 .why-card p {
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   F. 模式选择大厅 Hero（.arena-ghero）与模式卡（.mode）
+   -------------------------------------------------------------------------- */
+html body.home-v2 .g-hero.arena-ghero,
+html[data-theme="dark"] body.home-v2 .g-hero.arena-ghero {
+  background-color: var(--c-mint-soft) !important;
+  background-image: url("/assets/bg-facets.svg") !important;
+  background-size: 560px 560px !important;
+  background-repeat: repeat !important;
+  color: var(--c-ink) !important;
+  border: 0 !important;
+  border-radius: 26px !important;
+  box-shadow: var(--c-card-shadow) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+html body.home-v2 .g-hero.arena-ghero::before,
+html[data-theme="dark"] body.home-v2 .g-hero.arena-ghero::before,
+html[data-theme="dark"] body.home-v2 .g-hero.arena-ghero[data-game]::before,
+html body.home-v2 .g-hero.arena-ghero[data-game]::before {
+  background: linear-gradient(90deg, rgba(213, 248, 242, 0.94) 0%, rgba(213, 248, 242, 0.80) 46%, rgba(213, 248, 242, 0.18) 100%) !important;
+}
+html body.home-v2 .g-hero.arena-ghero > .wrap {
+  position: relative !important;
+  z-index: 2 !important;
+}
+/* 原本被隐藏的 .gcover 恰好内含主站同款 cover.svg —— 直接显示为右侧紫底扁平插画 */
+html body.home-v2 .g-hero.arena-ghero .gcover {
+  display: block !important;
+  position: absolute !important;
+  right: clamp(20px, 4vw, 48px) !important;
+  left: auto !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: clamp(130px, 18vw, 200px) !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  background: var(--c-tile) !important;
+  box-shadow: 0 16px 28px rgba(49, 46, 129, 0.24), 0 4px 0 rgba(0, 43, 80, 0.10) !important;
+  z-index: 2 !important;
+}
+html body.home-v2 .g-hero.arena-ghero .gcover img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: inherit !important;
+}
+html body.home-v2 .g-hero.arena-ghero h1,
+html[data-theme="dark"] body.home-v2 .g-hero.arena-ghero h1,
+html body.home-v2 .g-hero.arena-ghero h1 em,
+html[data-theme="dark"] body.home-v2 .g-hero.arena-ghero h1 em {
+  font-family: var(--c-font-display) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+html body.home-v2 .g-hero.arena-ghero h1,
+html[data-theme="dark"] body.home-v2 .g-hero.arena-ghero h1 {
+  color: var(--c-ink) !important;
+}
+html body.home-v2 .g-hero.arena-ghero h1 em,
+html[data-theme="dark"] body.home-v2 .g-hero.arena-ghero h1 em {
+  color: var(--c-blue-deep) !important;
+}
+html body.home-v2 .g-hero.arena-ghero .sub,
+html[data-theme="dark"] body.home-v2 .g-hero.arena-ghero .sub {
+  color: var(--c-ink-soft) !important;
+  font-weight: 500 !important;
+}
+html body.home-v2 .g-hero.arena-ghero .chip,
+html[data-theme="dark"] body.home-v2 .g-hero.arena-ghero .chip {
+  background: #ffffff !important;
+  color: var(--c-ink) !important;
+  border-color: transparent !important;
+  box-shadow: 0 3px 0 rgba(0, 43, 80, 0.09) !important;
+  font-weight: 600 !important;
+}
+html body.home-v2 .g-hero.arena-ghero .chip .dot {
+  background: var(--c-mint-deep) !important;
+  box-shadow: 0 0 0 3px rgba(18, 196, 139, 0.2) !important;
+}
+
+html body.home-v2 .modes .mode,
+html[data-theme="dark"] body.home-v2 .modes .mode,
+html[data-theme="dark"] body.home-v2 .mode {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(0, 43, 80, 0.10) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 5px 0 rgba(0, 43, 80, 0.08), 0 12px 24px rgba(0, 43, 80, 0.05) !important;
+  color: var(--c-ink) !important;
+}
+html body.home-v2 .modes .mode:hover,
+html[data-theme="dark"] body.home-v2 .mode:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(18, 196, 139, 0.65) !important;
+  box-shadow: 0 7px 0 rgba(18, 196, 139, 0.28), 0 16px 28px rgba(0, 43, 80, 0.10) !important;
+}
+html body.home-v2 .mode .mi,
+html body.home-v2 .modes .mode .mi,
+html[data-theme="dark"] body.home-v2 .mode .mi,
+html[data-theme="dark"] body.home-v2 .modes .mode .mi {
+  background: #e6f4ff !important;
+  color: var(--c-blue-deep) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html body.home-v2 .mode:nth-child(2n) .mi {
+  background: var(--c-mint-soft) !important;
+  color: var(--c-teal-ink) !important;
+}
+html body.home-v2 .mode:nth-child(3n) .mi {
+  background: #fff4c2 !important;
+  color: #9a5b00 !important;
+}
+html body.home-v2 .mode .mt,
+html[data-theme="dark"] body.home-v2 .mode .mt {
+  font-family: var(--c-font-display) !important;
+  color: var(--c-ink) !important;
+  font-weight: 700 !important;
+}
+html body.home-v2 .mode .md,
+html[data-theme="dark"] body.home-v2 .mode .md {
+  color: var(--c-ink-soft) !important;
+}
+html body.home-v2 .lobby-soon-strip,
+html[data-theme="dark"] body.home-v2 .lobby-soon-strip {
+  color: var(--c-ink-soft) !important;
+}
+html body.home-v2 .lobby-soon-strip .soon-pill,
+html[data-theme="dark"] body.home-v2 .lobby-soon-strip .soon-pill {
+  background: var(--c-mint-soft) !important;
+  color: var(--c-teal-ink) !important;
+}
+
+/* --------------------------------------------------------------------------
+   G. 对局舞台（data-arena="match"）→ 明亮糖果舞台 + 白玻璃胶囊 HUD/Dock
+   -------------------------------------------------------------------------- */
+html[data-arena="match"],
+html[data-arena="match"][data-theme="dark"] {
+  background-color: var(--c-ice) !important;
+  color: var(--c-ink) !important;
+  color-scheme: light !important;
+}
+html[data-arena="match"] body.home-v2,
+html[data-arena="match"] body.home-v2.home-v2,
+[data-arena="match"] .arena-stage-root {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--c-ink) !important;
+}
+[data-arena="match"] .arena-ambient {
+  background:
+    radial-gradient(46vmax 46vmax at 14% 12%, rgba(126, 245, 216, 0.55), transparent 70%),
+    radial-gradient(50vmax 50vmax at 88% 85%, rgba(255, 199, 217, 0.55), transparent 72%),
+    radial-gradient(38vmax 38vmax at 85% 12%, rgba(255, 225, 105, 0.36), transparent 70%),
+    var(--c-ice) !important;
+}
+
+/* HUD / Dock / 顶部胶囊 */
+[data-arena="match"] .arena-hud,
+[data-arena="match"] .arena-dock,
+[data-arena="match"] .arena-pill,
+[data-arena] .arena-hud,
+[data-arena] .arena-dock {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: var(--c-ink) !important;
+  border-color: rgba(0, 43, 80, 0.10) !important;
+  box-shadow: 0 4px 0 rgba(0, 43, 80, 0.08), 0 12px 28px rgba(0, 43, 80, 0.10) !important;
+  backdrop-filter: blur(10px);
+}
+[data-arena="match"] .arena-pill.is-muted,
+[data-arena] .arena-pill.is-muted {
+  color: var(--c-ink-soft) !important;
+}
+[data-arena="match"] .arena-pill.is-accent {
+  color: var(--arena-accent) !important;
+}
+[data-arena="match"] .arena-pill.is-amber {
+  color: var(--arena-amber) !important;
+}
+[data-arena="match"] .arena-btn,
+[data-arena="match"] .arena-icon-btn {
+  background: #eef6ff !important;
+  color: var(--c-ink) !important;
+  box-shadow: 0 3px 0 rgba(0, 43, 80, 0.10) !important;
+  font-weight: 700 !important;
+}
+[data-arena="match"] .arena-btn:hover,
+[data-arena="match"] .arena-icon-btn:hover {
+  background: #dff0ff !important;
+  color: var(--c-ink) !important;
+}
+[data-arena="match"] .arena-btn.is-primary {
+  background: var(--arena-cta-bg) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 0 var(--c-blue-btn-shadow) !important;
+}
+[data-arena="match"] .arena-btn.is-primary:hover {
+  background: var(--arena-cta-bg-hover) !important;
+  color: #ffffff !important;
+}
+[data-arena="match"] .arena-btn.is-accent {
+  background: var(--arena-accent) !important;
+  color: #ffffff !important;
+}
+[data-arena="match"] .arena-btn.is-danger {
+  background: rgba(220, 38, 38, 0.10) !important;
+  color: var(--arena-danger) !important;
+}
+
+/* 底部控制区与状态卡（非 arena-shell 包裹的原生 go-* 元素） */
+html[data-arena="match"] body.home-v2 .go-btn,
+html body.home-v2 .go-btn,
+html[data-theme="dark"] body.home-v2 .go-btn {
+  background: #ffffff !important;
+  color: var(--c-ink) !important;
+  border-color: rgba(0, 43, 80, 0.14) !important;
+  box-shadow: 0 3px 0 rgba(0, 43, 80, 0.10) !important;
+}
+html[data-arena="match"] body.home-v2 .go-btn:hover,
+html body.home-v2 .go-btn:hover {
+  background: #eef6ff !important;
+  border-color: rgba(0, 116, 224, 0.4) !important;
+}
+html[data-arena="match"] body.home-v2 .go-btn.is-primary,
+html[data-arena="match"] body.home-v2 .go-leave-acts .go-btn.is-primary,
+html body.home-v2 .go-btn.is-primary {
+  background: var(--arena-cta-bg) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 0 var(--c-blue-btn-shadow) !important;
+}
+html[data-arena="match"] body.home-v2 .go-btn.is-danger,
+html[data-arena="match"] body.home-v2 .go-leave-acts .go-btn.is-danger,
+html body.home-v2 .go-btn.is-danger {
+  background: rgba(220, 38, 38, 0.10) !important;
+  color: var(--arena-danger) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html body.home-v2 .go-status-card,
+html body.home-v2 .go-chat,
+html[data-theme="dark"] body.home-v2 .go-status-card,
+html[data-theme="dark"] body.home-v2 .go-chat {
+  background: #ffffff !important;
+  border-color: rgba(0, 43, 80, 0.10) !important;
+  color: var(--c-ink) !important;
+  box-shadow: var(--c-card-shadow) !important;
+}
+html body.home-v2 .go-status-row span,
+html body.home-v2 .go-end-line,
+html body.home-v2 .go-leave-note,
+html[data-theme="dark"] body.home-v2 .go-status-row span {
+  color: var(--c-ink-soft) !important;
+}
+html body.home-v2 .go-chat-h,
+html body.home-v2 .go-chat-row b,
+html[data-theme="dark"] body.home-v2 .go-chat-row b {
+  color: var(--c-ink) !important;
+}
+html body.home-v2 .go-chat-row span,
+html[data-theme="dark"] body.home-v2 .go-chat-row span {
+  color: var(--c-ink-soft) !important;
+}
+html body.home-v2 .go-chat-form input,
+html[data-theme="dark"] body.home-v2 .go-chat-form input {
+  background: var(--c-ice) !important;
+  border-color: rgba(0, 43, 80, 0.14) !important;
+  color: var(--c-ink) !important;
+}
+
+/* 计时卡、棋盘外框、状态信息 */
+html[data-arena="match"] body.home-v2 .go-clock,
+html[data-arena="match"] body.home-v2 .go-clock.go-clock {
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 43, 80, 0.12) !important;
+  box-shadow: 0 4px 0 rgba(0, 43, 80, 0.08), 0 8px 20px rgba(0, 43, 80, 0.07) !important;
+}
+html[data-arena="match"] body.home-v2 .go-clock.is-active {
+  border-color: var(--c-mint-deep) !important;
+  background: #ffffff !important;
+  box-shadow: 0 4px 0 rgba(18, 196, 139, 0.38), 0 10px 24px rgba(18, 196, 139, 0.18) !important;
+}
+html[data-arena="match"] body.home-v2 .go-clock-who {
+  color: var(--c-ink-soft) !important;
+}
+html[data-arena="match"] body.home-v2 .go-clock-time {
+  color: var(--c-ink) !important;
+}
+html[data-arena="match"] body.home-v2 .go-clock.is-active .go-clock-time {
+  color: var(--c-blue-deep) !important;
+}
+html[data-arena="match"] body.home-v2 .bd-board-wrap {
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 43, 80, 0.12) !important;
+  box-shadow: 0 18px 38px rgba(0, 43, 80, 0.15), 0 6px 0 rgba(0, 43, 80, 0.08) !important;
+}
+html[data-arena="match"] body.home-v2 .go-invite {
+  background: #ffffff !important;
+  color: var(--c-ink) !important;
+  border-color: rgba(0, 43, 80, 0.12) !important;
+}
+
+/* 回放条 / 提示卡 / 设置面板 */
+html[data-arena="match"] body.home-v2 .go-replaybar,
+html[data-arena="match"] body.home-v2 .go-hint-legend {
+  background: #ffffff !important;
+  color: var(--c-ink) !important;
+  border-color: rgba(0, 43, 80, 0.10) !important;
+}
+html[data-arena="match"] body.home-v2 .go-rp-btn {
+  background: #eef6ff !important;
+  color: var(--c-ink) !important;
+  border-color: rgba(0, 43, 80, 0.12) !important;
+}
+html[data-arena="match"] body.home-v2 .go-rp-pos {
+  color: var(--c-ink-soft) !important;
+}
+html[data-arena="match"] body.home-v2 .go-level-panel,
+html[data-arena="match"] body.home-v2 #go-hintcard:not([hidden]),
+html[data-arena="match"] body.home-v2 .go-queue .go-queue-inner,
+html[data-arena="match"] body.home-v2 #go-end .go-endbar,
+html[data-arena="match"] body.home-v2 #go-end .go-endbar.go-endbar,
+html[data-arena="match"] body.home-v2 #go-match .go-scorepanel:not([hidden]),
+html[data-arena="match"] body.home-v2 #go-match .go-countbar:not([hidden]) {
+  background: #ffffff !important;
+  color: var(--c-ink) !important;
+  border-color: rgba(0, 43, 80, 0.12) !important;
+}
+html[data-arena="match"] body.home-v2 .go-hintcard-h,
+html[data-arena="match"] body.home-v2 .go-end-verdict,
+html[data-arena="match"] body.home-v2 .go-hint-row,
+html[data-arena="match"] body.home-v2 #go-end .go-end-main {
+  color: var(--c-ink) !important;
+}
+html[data-arena="match"] body.home-v2 .go-levelcard:not([hidden]),
+html[data-arena="match"] body.home-v2 .go-queue:not([hidden]),
+html[data-arena="match"] body.home-v2 #go-end:not([hidden]),
+html[data-arena="match"] body.home-v2 #ch-end:not([hidden]) {
+  background: rgba(0, 43, 80, 0.38) !important;
+}
+html[data-arena="match"] body.home-v2 .go-level-panel .go-hintcard-h button,
+html[data-arena="match"] body.home-v2 #go-queue-cancel,
+html[data-arena="match"] body.home-v2 #go-end .go-end-acts .go-btn,
+html[data-arena="match"] body.home-v2 .go-countbar .go-count-acts .go-btn,
+html[data-arena="match"] body.home-v2 .go-countbar .go-count-acts .go-btn.go-btn {
+  background: #eef6ff !important;
+  color: var(--c-ink) !important;
+  border-color: rgba(0, 43, 80, 0.12) !important;
+}
+html[data-arena="match"] body.home-v2 #go-end .go-end-acts .go-btn.is-primary {
+  background: var(--arena-cta-bg) !important;
+  color: #ffffff !important;
+}
+html[data-arena="match"] body.home-v2 .go-level-opt,
+html[data-arena="match"] body.home-v2 .go-level-opt.go-level-opt {
+  background: var(--c-ice) !important;
+  border: 1px solid rgba(0, 43, 80, 0.12) !important;
+  color: var(--c-ink) !important;
+}
+html[data-arena="match"] body.home-v2 .go-level-opt.is-cur {
+  border-color: var(--arena-interactive-hi) !important;
+  background: var(--c-mint-soft) !important;
+}
+html[data-arena="match"] body.home-v2 #go-hintcard .go-hint-bar {
+  background: rgba(0, 43, 80, 0.10) !important;
+}
+html[data-arena="match"] body.home-v2 #go-hintcard .go-hint-bar i {
+  background: var(--c-blue-deep) !important;
+}
+html[data-arena="match"] body.home-v2 .bd-toast-item {
+  background: #ffffff !important;
+  color: var(--c-ink) !important;
+  border-color: rgba(0, 43, 80, 0.12) !important;
+}
+html[data-arena="match"] body.home-v2 #go-match #go-kg-load {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: var(--c-ink) !important;
+  border-color: rgba(0, 43, 80, 0.12) !important;
+}
+html[data-arena="match"] body.home-v2 .go-scorepanel-close {
+  background: #eef6ff !important;
+  color: var(--c-ink) !important;
+}
+html[data-arena="match"] body.home-v2 .go-end-verdict.is-loss {
+  color: var(--arena-danger) !important;
+}
+html[data-arena="match"] body.home-v2 .go-end-verdict.is-draw {
+  color: var(--arena-amber) !important;
+}
+
+/* 设置底部弹窗 Sheet */
+[data-arena] .arena-sheet,
+[data-arena] .arena-sheet.arena-sheet {
+  background: #ffffff !important;
+  color: var(--c-ink) !important;
+  border-color: rgba(0, 43, 80, 0.12) !important;
+}
+[data-arena] .arena-sheet-backdrop {
+  background: rgba(0, 43, 80, 0.38) !important;
+}
+[data-arena] .arena-sheet-title,
+[data-arena] .arena-sheet-row,
+[data-arena] .arena-sheet-item {
+  color: var(--c-ink) !important;
+}
+[data-arena] .arena-sheet-body {
+  color: var(--c-ink-soft) !important;
+}
+[data-arena] .arena-sheet-grabber {
+  background: rgba(0, 43, 80, 0.18) !important;
+}
+[data-arena] .arena-sheet-item {
+  background: var(--c-ice) !important;
+  border-color: rgba(0, 43, 80, 0.08) !important;
+}
+[data-arena] .arena-sheet-item:hover {
+  background: #e6f4ff !important;
+}
+[data-arena] .arena-sheet-item.is-danger {
+  color: var(--arena-danger) !important;
+}
+[data-arena] .arena-switch {
+  background: #9aa9bd !important;
+}
+
+/* 围棋精细落子工具条（硬编码深底白字组件 → 浅底） */
+html[data-arena="match"] body.home-v2 .go-precision-bar,
+body.bd-in-match .go-precision-bar {
+  background: #ffffff !important;
+  border-color: rgba(0, 43, 80, 0.12) !important;
+  box-shadow: 0 14px 32px rgba(0, 43, 80, 0.16) !important;
+  color: var(--c-ink) !important;
+}
+html[data-arena="match"] body.home-v2 .go-prec-head {
+  color: var(--c-ink-soft) !important;
+}
+.go-prec-coord {
+  color: #9a5b00 !important;
+}
+.go-prec-nudge,
+html[data-arena="match"] body.home-v2 .go-prec-nudge {
+  background: #eef6ff !important;
+  color: var(--c-ink) !important;
+  border-color: rgba(0, 43, 80, 0.12) !important;
+}
+.go-prec-cancel,
+html[data-arena="match"] body.home-v2 .go-prec-cancel {
+  background: #ffffff !important;
+  color: var(--c-ink-soft) !important;
+  border-color: rgba(0, 43, 80, 0.14) !important;
+}
+.ch-promo-ico {
+  background: #eef6ff !important;
+}
+
+/* --------------------------------------------------------------------------
+   H. 响应式：窄屏隐藏右侧装饰插画，Hero 文案全宽清爽可读
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  html body.home-v2 .arena-feature-content {
+    max-width: 72% !important;
+  }
+}
+@media (max-width: 768px) {
+  html body.home-v2 .arena-feature-card::after {
+    display: none !important;
+  }
+  html body.home-v2 .arena-feature-content {
+    max-width: 100% !important;
+  }
+  html body.home-v2 .arena-feature-card::before,
+  html body.home-v2 .g-hero.arena-ghero::before,
+  html[data-theme="dark"] body.home-v2 .g-hero.arena-ghero::before {
+    background: linear-gradient(180deg, rgba(213, 248, 242, 0.94) 0%, rgba(213, 248, 242, 0.90) 100%) !important;
+  }
+  html body.home-v2 .g-hero.arena-ghero .gcover {
+    display: none !important;
+  }
+}
+
+/* 键盘可达焦点环：与浅色底高对比蓝 */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline-color: var(--c-blue-deep);
+}
+
+/* 深红危险色与跨站推荐条糖果化补丁 */
+[data-arena="match"] .arena-btn.is-danger {
+  background: #fff1f2 !important;
+  color: #b91c1c !important;
+}
+html body.home-v2 .go-btn.is-danger,
+html[data-arena="match"] body.home-v2 .go-btn.is-danger,
+html[data-arena="match"] body.home-v2 .go-leave-acts .go-btn.is-danger {
+  background: #fff1f2 !important;
+  color: #b91c1c !important;
+}
+html body.home-v2 .mx-strip,
+html[data-theme="dark"] body.home-v2 .mx-strip {
+  background: #ffffff !important;
+  border-color: rgba(0, 43, 80, 0.08) !important;
+  box-shadow: 0 5px 0 rgba(0, 43, 80, 0.06), var(--c-card-shadow) !important;
+  color: var(--c-ink) !important;
+}
+html body.home-v2 .mx-strip .mx-eyebrow {
+  color: #0a6b54 !important;
+}
+html body.home-v2 .mx-strip .mx-title,
+html body.home-v2 .mx-strip .mx-name,
+html[data-theme="dark"] body.home-v2 .mx-strip .mx-title,
+html[data-theme="dark"] body.home-v2 .mx-strip .mx-name {
+  color: var(--c-ink) !important;
+  font-family: Fredoka, "Sora", system-ui, sans-serif !important;
+}
+html body.home-v2 .mx-strip .mx-card {
+  background: #f2f8ff !important;
+  border-color: rgba(0, 43, 80, 0.08) !important;
+  box-shadow: 0 3px 0 rgba(0, 43, 80, 0.06) !important;
+}
+html body.home-v2 .mx-strip .mx-card:hover {
+  background: #d5f8f2 !important;
+  border-color: rgba(18, 196, 139, 0.30) !important;
+}
+html body.home-v2 .mx-strip .mx-desc {
+  color: var(--c-ink-soft) !important;
+}
+html body.home-v2 .mx-strip .mx-cta {
+  color: var(--c-blue-deep) !important;
+}
+html body.home-v2 .mx-strip .mx-badge {
+  border-color: #ffffff !important;
+}
+html body.home-v2 .mx-strip .mx-thumb {
+  background: #312e81 !important;
+}
+html body.home-v2 .mx-drawer-label,
+html body.home-v2 .mx-drawer-link,
+html[data-theme="dark"] body.home-v2 .mx-drawer-link {
+  color: var(--c-ink) !important;
+}
