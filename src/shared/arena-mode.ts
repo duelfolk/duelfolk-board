@@ -4,7 +4,7 @@
  */
 export type ArenaSurface = 'match' | 'lobby';
 export const ARENA_STORAGE_KEY = 'bd-arena';
-export const ARENA_MATCH_THEME_COLOR = '#0B0D1A';
+export const ARENA_MATCH_THEME_COLOR = '#F2F8FF';
 export const ARENA_DEFAULT_LIGHT_THEME_COLOR = '#F4F5F9';
 
 export interface ArenaResolveOptions {

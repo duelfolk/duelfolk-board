@@ -7,31 +7,31 @@
  *   - z-index 标尺：Dock 1100 / HUD 1120 / Sheet 1200,1210（旧确认卡/toast 更高）
  * ============================================================ */
 :root {
-  --arena-bg: #0B0D1A;
-  --arena-bg-elev: #12131F;
-  --ambient-1: rgba(56, 189, 248, .22);
-  --ambient-2: rgba(99, 102, 241, .20);
-  --ambient-3: rgba(20, 184, 166, .14);
+  --arena-bg: #f2f8ff;
+  --arena-bg-elev: #ffffff;
+  --ambient-1: rgba(126, 245, 216, .45);
+  --ambient-2: rgba(255, 199, 217, .50);
+  --ambient-3: rgba(255, 225, 105, .32);
 
-  --arena-glass: rgba(20, 22, 38, .88);
-  --arena-scrim-dark: rgba(18, 19, 31, .88);
-  --arena-glass-border: rgba(255, 255, 255, .12);
+  --arena-glass: rgba(255, 255, 255, .94);
+  --arena-scrim-dark: rgba(255, 255, 255, .95);
+  --arena-glass-border: rgba(0, 43, 80, .12);
 
-  --arena-text: #F4F6FF;
-  --arena-text-muted: #C7CBE0;
-  --arena-accent: #38BDF8;
-  --arena-accent-ink: #0B0D1A;
-  --arena-amber: #FBBF24;
-  --arena-danger: #FCA5A5;
-  --arena-danger-bg: rgba(248, 113, 113, .16);
-  --arena-ok: #34D399;
-  --arena-cta-bg: #4F46E5;
-  --arena-cta-bg-hover: #4338CA;
+  --arena-text: #002b50;
+  --arena-text-muted: #3b5373;
+  --arena-accent: #0069cc;
+  --arena-accent-ink: #ffffff;
+  --arena-amber: #b45309;
+  --arena-danger: #b91c1c;
+  --arena-danger-bg: rgba(220, 38, 38, .10);
+  --arena-ok: #047857;
+  --arena-cta-bg: #0074e0;
+  --arena-cta-bg-hover: #005fcc;
   --arena-cta-text: #FFFFFF;
 
   /* E2-07 对局交互强调色「家族色」：开关 on / 选项选中描边 / tab 激活 / 焦点环同源（--brand-600 锁定不动） */
   --arena-interactive: #4F46E5;
-  --arena-interactive-hi: #818CF8;
+  --arena-interactive-hi: #0074e0;
 
   --arena-radius-hud: 999px;
   --arena-radius-card: 24px;

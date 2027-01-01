@@ -33,10 +33,10 @@ const read = (p) => fs.readFileSync(p, 'utf8');
 test('E2-07 BD --arena-interactive 与 --arena-interactive-hi 在本地 token 层定义且 --brand-600 锁定', () => {
   const tokens = read('src/styles/arena-tokens.css');
   assert.ok(tokens.includes('--arena-interactive: #4F46E5;'));
-  assert.ok(tokens.includes('--arena-interactive-hi: #818CF8;'));
+  assert.ok(tokens.includes('--arena-interactive-hi: #0074e0;'));
   const root = parseRootTokens(tokens);
   assert.equal(root['--arena-interactive'].toUpperCase(), '#4F46E5');
-  assert.equal(root['--arena-interactive-hi'].toUpperCase(), '#818CF8');
+  assert.equal(root['--arena-interactive-hi'].toUpperCase(), '#0074E0');
   // 锁定的共享品牌主色不改
   assert.ok(read('src/styles/_shared-tokens.css').includes('--brand-600: #4F46E5'));
 });

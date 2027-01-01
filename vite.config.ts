@@ -81,6 +81,15 @@ export default defineConfig({
         return out.replace(ANY_MARKER, '').replace(BLANK_RUN, '\n');
       },
     },
+    {
+      name: 'candy-skin-css',
+      transformIndexHtml: {
+        order: 'post' as const,
+        handler(html: string) {
+          return html.replace(/<\/head>/i, '  <link rel="stylesheet" href="/css/candy-board.css?v=candy2">\n</head>');
+        },
+      },
+    },
   ],
   build: {
     outDir: 'dist',
