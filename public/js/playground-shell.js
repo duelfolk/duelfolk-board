@@ -532,7 +532,7 @@
   function refreshAll() {
     applyPgDict();
     syncStartBar();
-    if (document.querySelector('[data-pg-lb-fallback="1"]')) checkLbFallback();
+    checkLbFallback();
   }
 
   function boot() {
@@ -540,9 +540,9 @@
     initNavActions();
     initDirectory();
     initLobbyCards();
+    var delays = [1200, 2500, 4500, 8000, 12000];
+    for (var i = 0; i < delays.length; i++) setTimeout(checkLbFallback, delays[i]);
   }
-
-  setTimeout(checkLbFallback, 5000);
   window.addEventListener('i18n:ready', function () { setTimeout(refreshAll, 0); });
   window.addEventListener('i18n:change', function () { setTimeout(refreshAll, 0); });
   window.addEventListener('language-changed', function () { setTimeout(refreshAll, 0); });

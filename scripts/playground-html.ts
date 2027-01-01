@@ -869,7 +869,7 @@ function transformPortalBody(html: string, mode: 'home' | 'lobby' | 'content', s
     : '';
 
   let out = html.slice(0, bodyStart) + newBodyTag + '\n' + navHtml + '\n' + legacyHtml + rebuiltMiddle + html.slice(bodyCloseStart);
-  out = out.replace('</body>', '<script src="/js/playground-shell.js?v=1" defer></script>\n</body>');
+  out = out.replace('</body>', '<script src="/js/playground-shell.js?v=2" defer></script>\n</body>');
   out = injectHead(out, true);
   return out;
 }
