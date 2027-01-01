@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="gt gd">
+  <title id="gt">Go — BoardDuel</title>
+  <desc id="gd">Square indigo icon with a six by six white tile grid; black and white stones divide the board into two territories and the last black stone sits on an amber tile at the centre.</desc>
+
+  <rect width="512" height="512" fill="#312E81"/>
+  <g fill="#FFFFFF" fill-opacity="0.16">
+    <rect x="69" y="69" width="54" height="54" rx="13"/>
+    <rect x="133" y="69" width="54" height="54" rx="13"/>
+    <rect x="197" y="69" width="54" height="54" rx="13"/>
+    <rect x="261" y="69" width="54" height="54" rx="13"/>
+    <rect x="325" y="69" width="54" height="54" rx="13"/>
+    <rect x="389" y="69" width="54" height="54" rx="13"/>
+    <rect x="69" y="133" width="54" height="54" rx="13"/>
+    <rect x="133" y="133" width="54" height="54" rx="13"/>
+    <rect x="197" y="133" width="54" height="54" rx="13"/>
+    <rect x="261" y="133" width="54" height="54" rx="13"/>
+    <rect x="325" y="133" width="54" height="54" rx="13"/>
+    <rect x="389" y="133" width="54" height="54" rx="13"/>
+    <rect x="69" y="197" width="54" height="54" rx="13"/>
+    <rect x="133" y="197" width="54" height="54" rx="13"/>
+    <rect x="197" y="197" width="54" height="54" rx="13"/>
+    <rect x="261" y="197" width="54" height="54" rx="13"/>
+    <rect x="325" y="197" width="54" height="54" rx="13"/>
+    <rect x="389" y="197" width="54" height="54" rx="13"/>
+    <rect x="69" y="261" width="54" height="54" rx="13"/>
+    <rect x="133" y="261" width="54" height="54" rx="13"/>
+    <rect x="197" y="261" width="54" height="54" rx="13"/>
+    <rect x="261" y="261" width="54" height="54" rx="13"/>
+    <rect x="325" y="261" width="54" height="54" rx="13"/>
+    <rect x="389" y="261" width="54" height="54" rx="13"/>
+    <rect x="69" y="325" width="54" height="54" rx="13"/>
+    <rect x="133" y="325" width="54" height="54" rx="13"/>
+    <rect x="197" y="325" width="54" height="54" rx="13"/>
+    <rect x="261" y="325" width="54" height="54" rx="13"/>
+    <rect x="325" y="325" width="54" height="54" rx="13"/>
+    <rect x="389" y="325" width="54" height="54" rx="13"/>
+    <rect x="69" y="389" width="54" height="54" rx="13"/>
+    <rect x="133" y="389" width="54" height="54" rx="13"/>
+    <rect x="197" y="389" width="54" height="54" rx="13"/>
+    <rect x="261" y="389" width="54" height="54" rx="13"/>
+    <rect x="325" y="389" width="54" height="54" rx="13"/>
+    <rect x="389" y="389" width="54" height="54" rx="13"/>
+  </g>
+  <rect x="261" y="261" width="54" height="54" rx="13" fill="#F59E0B"/>
+  <!-- white stones (outlined to read on faint tiles) -->
+  <g fill="#FFFFFF" stroke="#1E1B39" stroke-width="3">
+    <circle cx="352" cy="96" r="20"/>
+    <circle cx="352" cy="160" r="20"/>
+    <circle cx="352" cy="224" r="20"/>
+    <circle cx="352" cy="288" r="20"/>
+    <circle cx="352" cy="352" r="20"/>
+    <circle cx="352" cy="416" r="20"/>
+    <circle cx="416" cy="96" r="20"/>
+    <circle cx="416" cy="160" r="20"/>
+    <circle cx="416" cy="224" r="20"/>
+    <circle cx="416" cy="288" r="20"/>
+    <circle cx="416" cy="352" r="20"/>
+    <circle cx="416" cy="416" r="20"/>
+    <circle cx="288" cy="96" r="20"/>
+    <circle cx="288" cy="160" r="20"/>
+    <circle cx="288" cy="224" r="20"/>
+  </g>
+  <!-- black stones -->
+  <g fill="#1E1B39">
+    <circle cx="96" cy="96" r="20"/>
+    <circle cx="96" cy="160" r="20"/>
+    <circle cx="96" cy="224" r="20"/>
+    <circle cx="160" cy="96" r="20"/>
+    <circle cx="160" cy="160" r="20"/>
+    <circle cx="160" cy="224" r="20"/>
+    <circle cx="224" cy="96" r="20"/>
+    <circle cx="224" cy="160" r="20"/>
+    <circle cx="224" cy="224" r="20"/>
+    <circle cx="288" cy="288" r="20"/>
+  </g>
+</svg>
