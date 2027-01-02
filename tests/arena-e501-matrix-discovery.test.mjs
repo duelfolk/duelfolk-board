@@ -90,3 +90,16 @@ test('E5-01: shared link-sync script maps a[data-mx-link] to portal category hub
   assert.ok(posters.length >= 2);
   for (const p of posters) assert.ok(Buffer.byteLength(read('public/assets/matrix/' + p)) < 4096, p + ' poster budget <4KB');
 });
+
+test('Playground lobby cards keep native anchor navigation (no preventDefault) and cache-busted shell version', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { strict: assert } = await import('node:assert');
+  const shell = readFileSync('public/js/playground-shell.js', 'utf8');
+  const ts = readFileSync('scripts/playground-html.ts', 'utf8');
+  const fn = (shell.match(/function initLobbyCards\(\) \{[\s\S]*?\n  \}/) || [''])[0];
+  assert.ok(fn.includes("addEventListener('click'"), 'lobby card click handler exists');
+  assert.ok(!fn.includes('preventDefault'), 'lobby card click must not preventDefault native navigation');
+  assert.ok(ts.includes('/js/playground-shell.js?v=3'), 'TS generator references bumped /js/playground-shell.js?v=3');
+  assert.ok(!ts.includes('from the bar below'), 'stale launch-from-bar copy removed from TS');
+  assert.ok(!shell.includes('from the bar below'), 'stale launch-from-bar copy removed from shell DICT');
+});

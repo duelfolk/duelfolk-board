@@ -43,7 +43,7 @@
       lobby_float_a: 'Friend rooms open',
       free_noreg: 'Free · No signup',
       choose_duel: 'Choose your duel',
-      choose_duel_sub: 'Tap a card to pick your mode, then launch from the bar below.',
+      choose_duel_sub: 'Tap a card to play that duel right away.',
       start_cta: 'Start game',
       lb_title: 'Weekly leaderboard',
       chip_ai: '3 levels · Instant',
@@ -97,7 +97,7 @@
       lobby_float_a: '好友房随时开',
       free_noreg: '免费 · 免注册',
       choose_duel: '选择你的对战方式',
-      choose_duel_sub: '点击卡片选中玩法，在下方启动条一键开局。',
+      choose_duel_sub: '点击卡片立即开始该玩法对决。',
       start_cta: '立即开局',
       lb_title: '本周高手榜',
       chip_ai: '3 档难度 · 秒开',
@@ -151,7 +151,7 @@
       lobby_float_a: 'フレンドルーム開放中',
       free_noreg: '無料 · 登録不要',
       choose_duel: '対戦モードを選ぶ',
-      choose_duel_sub: 'カードをタップして選び、下のバーからスタート。',
+      choose_duel_sub: 'カードをタップするとすぐに対局が始まります。',
       start_cta: '対局開始',
       lb_title: '週間ランキング',
       chip_ai: '3段階 · 即開始',
@@ -205,7 +205,7 @@
       lobby_float_a: 'Salas de amigos abiertas',
       free_noreg: 'Gratis · Sin registro',
       choose_duel: 'Elige tu modo de juego',
-      choose_duel_sub: 'Toca una tarjeta para elegir y pulsa iniciar abajo.',
+      choose_duel_sub: 'Toca una tarjeta para jugar esa partida al instante.',
       start_cta: 'Empezar partida',
       lb_title: 'Clasificación semanal',
       chip_ai: '3 niveles · Al instante',
@@ -259,7 +259,7 @@
       lobby_float_a: 'Salons d\'amis ouverts',
       free_noreg: 'Gratuit · Sans inscription',
       choose_duel: 'Choisissez votre duel',
-      choose_duel_sub: 'Touchez une carte pour la sélectionner, puis lancez la partie.',
+      choose_duel_sub: 'Touchez une carte pour lancer immédiatement cette partie.',
       start_cta: 'Lancer la partie',
       lb_title: 'Classement hebdo',
       chip_ai: '3 niveaux · Immédiat',
@@ -313,7 +313,7 @@
       lobby_float_a: 'Freundesräume offen',
       free_noreg: 'Kostenlos · Ohne Anmeldung',
       choose_duel: 'Wähle deinen Modus',
-      choose_duel_sub: 'Karte antippen zum Auswählen, unten auf Start tippen.',
+      choose_duel_sub: 'Tippe auf eine Karte, um die Partie sofort zu starten.',
       start_cta: 'Spiel starten',
       lb_title: 'Wochenrangliste',
       chip_ai: '3 Stufen · Sofort',
@@ -421,7 +421,7 @@
         if (card.classList.contains('is-selected')) selectedCard = card;
         card.addEventListener('click', function (e) {
           if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          e.preventDefault();
+          // Direct entry: let the native <a class="mode-card" href="..."> navigate into the mode.
           selectCard(card);
         });
       })(cards[i]);

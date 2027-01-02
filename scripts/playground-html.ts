@@ -400,7 +400,7 @@ const PG_EN_FALLBACK: Record<string, string> = {
   reset_filters: 'Reset filters', other_cat_t: 'In the mood for something else?', games_unit: 'games',
   lobby_eyebrow: 'BoardDuel Arena · Free to play', quick_play: 'Play vs AI', all_modes: 'All modes below',
   lobby_float_a: 'Friend rooms open', free_noreg: 'Free · No signup',
-  choose_duel: 'Choose your duel', choose_duel_sub: 'Tap a card to pick your mode, then launch from the bar below.',
+  choose_duel: 'Choose your duel', choose_duel_sub: 'Tap a card to play that duel right away.',
   start_cta: 'Start game', lb_title: 'Weekly leaderboard',
   chip_ai: '3 levels · Instant', chip_friend: 'Invite link · Code', chip_pass: 'Same screen · 2P',
   chip_master: 'Hard AI · Tough', chip_tournament: 'Bracket · Hub', chip_ranked: 'Rated · Elo',
@@ -869,7 +869,7 @@ function transformPortalBody(html: string, mode: 'home' | 'lobby' | 'content', s
     : '';
 
   let out = html.slice(0, bodyStart) + newBodyTag + '\n' + navHtml + '\n' + legacyHtml + rebuiltMiddle + html.slice(bodyCloseStart);
-  out = out.replace('</body>', '<script src="/js/playground-shell.js?v=2" defer></script>\n</body>');
+  out = out.replace('</body>', '<script src="/js/playground-shell.js?v=3" defer></script>\n</body>');
   out = injectHead(out, true);
   return out;
 }
